@@ -372,3 +372,9 @@ Knopf „Datenbank“ unter dem Kosmos (`view.js`) → Glas-Fläche `datenbank.j
 Unabhängig von der Mindmap. Dateien: `lernzettel/physio/*.md` + `index.json` (`[{ datei, titel, kurz, thema, datum }]`, neueste oben).
 Anlegen: Lukas gibt Datei + Prompt „Lernzettel → Physio“ (Einstellungen → Prompts, Stil steht im Prompt) an Claude Code → Datei + Index + Commit → `git push`.
 `sw.js`: `/lernzettel/` Netz zuerst, sonst Cache (offline lesbar, nachdem einmal geöffnet); kein Versionswechsel für neue Zettel nötig.
+
+## Lernzettel-App im Vault (30.11.2026, `sw.js` `v162`)
+Eintrag „Meine Lernzettel (komplett)“ in `lernzettel/physio/index.json` (Feld `html`) öffnet die ganze statische Lernzettel-App
+(`lernzettel/physio/app/`: Lernzettel, Zusammenhänge, Quiz, Großer Test, Karteikarten) als iframe in `datenbank.js`.
+Bearbeiten per `assets/edit.js` (localStorage). „⬇ Offline speichern“ lädt alle Dateien aus `app/dateien.json` in den Cache.
+Aktualisieren: im Projekt `lernzettel` `tools/sync-system0.sh`, dann hier committen + pushen. Quellen-PDFs (57 MB) werden nicht kopiert.

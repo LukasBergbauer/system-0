@@ -179,3 +179,6 @@
 .lernzettel__text blockquote { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); border-radius: var(--radius-klein); background: var(--surface-2); }
 .lernzettel__text blockquote p { margin: 0; }
 .lernzettel__zurueck { justify-self: start; }
+
+.lernzettel-app__leiste { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.lernzettel-app { width: 100%; height: calc(100dvh - 11rem); border: 0; border-radius: var(--radius-gross); background: #fff; }

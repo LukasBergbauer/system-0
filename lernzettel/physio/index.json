@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "html": "app/index.html",
+  "titel": "Meine Lernzettel (komplett)",
+  "kurz": "Lymphfortbildung: Lernzettel, Zusammenhänge, Quiz, Großer Test, Karteikarten – bearbeitbar",
+  "thema": "Lernzettel-Agent",
+  "datum": "2026-11-30"
+ }
+]

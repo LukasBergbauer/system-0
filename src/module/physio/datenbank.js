@@ -36,7 +36,7 @@ export function oeffneDatenbank({ ausBubble, signal }) {
         z.kurz ? el('span', { class: 'tief__zeile-kurz', text: z.kurz }) : null,
       ]);
       k.style.setProperty('--i', Math.min(i, 12));
-      k.addEventListener('click', () => zeigeZettel(z));
+      k.addEventListener('click', () => (z.html ? zeigeApp(z) : zeigeZettel(z)));
       return k;
     }));
     if (!treffer.length) liste.append(el('p', { class: 'tief__leer', text: alle.length ? 'Nichts gefunden.' : 'Noch keine Lernzettel. Datei + Prompt „Lernzettel → Physio“ an Claude Code geben.' }));
@@ -53,6 +53,27 @@ export function oeffneDatenbank({ ausBubble, signal }) {
       liste.replaceChildren(zurueck, el('p', { class: 'tief__leer', text: 'Lernzettel nicht erreichbar (offline noch nie geöffnet?).' }));
     }
     zurueck.scrollIntoView({ block: 'center' });
+  }
+
+  // Komplette HTML-Lernzettel-App (Lernzettel-Agent, Ordner app/): als Seite in der Seite, bearbeitbar, mit „Offline speichern“
+  function zeigeApp(z) {
+    const zurueck = el('button', { class: 'chip lernzettel__zurueck', text: '‹ Alle Lernzettel', attrs: { type: 'button' } });
+    const offline = el('button', { class: 'chip', text: '⬇ Offline speichern', attrs: { type: 'button' } });
+    zurueck.addEventListener('click', () => { feld.hidden = false; zeichne(); });
+    offline.addEventListener('click', async () => {
+      try {
+        const dateien = await lade(`${z.html.replace(/[^/]*$/, '')}dateien.json`, 'json');
+        const basis = new URL(z.html.replace(/[^/]*$/, ''), ORDNER);
+        for (let i = 0; i < dateien.length; i++) {
+          offline.textContent = `Lädt ${i + 1}/${dateien.length}`;
+          await fetch(new URL(dateien[i], basis), { cache: 'no-cache' });
+        }
+        offline.textContent = '✓ Offline da';
+      } catch { offline.textContent = 'Fehler – nochmal'; }
+    });
+    feld.hidden = true;
+    const rahmen = el('iframe', { class: 'lernzettel-app', attrs: { src: new URL(z.html, ORDNER).href, title: z.titel } });
+    liste.replaceChildren(el('div', { class: 'lernzettel-app__leiste' }, [zurueck, offline]), rahmen);
   }
 
   feld.addEventListener('input', zeichne);
