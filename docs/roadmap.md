@@ -28,4 +28,5 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 
 ## Einzelaufgabe – HYROX-Plan (30.11.2026)
 - [x] Plan 29.11.–12.12. übernommen: Plan-Einheiten mit Datum (Migration 027), Hinweise je Schritt, Ganztags-Termine per SQL.
+      02.12. ergänzt: SkiErg 2 × 250 m, Sled Push/Pull je 4 × 12,5 m (Zusatz-SQL nach dem Daten-SQL).
       Lukas: 027 + Daten-SQL ausführen. Nach dem 12.12. alten Wochenplan wieder auf „Aktiv“ stellen.
