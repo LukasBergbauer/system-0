@@ -1,36 +1,55 @@
-// Modal „Posten“: Art (Einnahme / Ausgabe / Kredit), Name, Betrag pro Monat, Löschen. p = null → neuer Posten.
+// Fenster „Fester Posten“: Art, Name, Betrag, Rhythmus, Konto, Ab/Bis; bei Kredit Restschuld, Stand am, Zins. p = null → neu.
+import { el } from '../../ui/dom.js';
 import { modal } from '../../ui/modal.js';
 import { button } from '../../ui/button.js';
-import { input } from '../../ui/input.js';
 import { segment } from '../../ui/segment.js';
-import { ARTEN, speichere, loesche } from './data.js';
+import { T, ARTEN, RHYTHMEN, speichere, loesche, heuteISO } from './data.js';
+import { zahlFeld, datumFeld, textFeld, kontoWahl, paar } from './felder.js';
 
-export function oeffnePosten(p, startArt = 'ausgabe') {
+export function oeffnePosten(p, konten, startArt = 'ausgabe') {
   let art = p?.art || startArt;
-  const titel = input({ label: 'Name', placeholder: 'z. B. Miete', value: p?.titel || '' });
-  const betrag = input({ label: 'Betrag pro Monat (€)', type: 'text', placeholder: '0', value: p ? String(p.betrag).replace('.', ',') : '' });
-  const feld = betrag.querySelector('input');
-  feld.inputMode = 'decimal';
+  let rhythmus = p?.rhythmus || 'monatlich';
+  const titel = textFeld('Name', p?.titel, 'z. B. Miete');
+  const betrag = zahlFeld('Betrag (€)', p?.betrag);
+  const konto = kontoWahl(konten, p?.konto_id);
+  const ab = datumFeld('Ab', p?.ab);
+  const bis = datumFeld('Bis (leer = offen)', p?.bis);
+  const rest = zahlFeld('Restschuld (€)', p?.restschuld, '');
+  const restAm = datumFeld('Stand am', p?.restschuld_am || heuteISO());
+  const zins = zahlFeld('Zins (% pro Jahr)', p?.zins, '');
+  const kredit = el('div', { class: 'fin-kredit' }, [paar(rest, restAm), zins]);
+  const zeigeKredit = () => { kredit.hidden = art !== 'kredit'; };
+  zeigeKredit();
 
   const m = modal({
-    title: p ? 'Posten' : 'Neuer Posten',
+    title: p ? 'Fester Posten' : 'Neuer fester Posten',
     content: [
-      segment({ items: ARTEN.map((a) => ({ id: a.id, label: a.label })), active: art, onChange: (id) => { art = id; } }),
+      segment({ items: ARTEN.map((a) => ({ id: a.id, label: a.label })), active: art, onChange: (id) => { art = id; zeigeKredit(); } }),
       titel, betrag,
+      segment({ items: RHYTHMEN.map((r) => ({ id: r.id, label: r.label })), active: rhythmus, onChange: (id) => { rhythmus = id; } }),
+      konto, paar(ab, bis), kredit,
     ],
     actions: [
-      p && button({ text: 'Löschen', variant: 'ghost', onClick: async () => { await loesche(p); m.close(); } }),
+      p && button({ text: 'Löschen', variant: 'ghost', onClick: async () => { await loesche(T.posten, p); m.close(); } }),
       button({ text: 'Abbrechen', variant: 'ghost', onClick: () => m.close() }),
       button({ text: 'Speichern', variant: 'primary', onClick: speichern }),
     ].filter(Boolean),
   });
 
   async function speichern() {
-    const name = titel.querySelector('input').value.trim();
-    const zahl = Number(feld.value.replace(/\s|€/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'));
-    if (!name) return titel.querySelector('input').focus();
-    if (!Number.isFinite(zahl) || zahl < 0 || feld.value.trim() === '') return feld.focus();
-    await speichere({ ...(p ? { id: p.id } : {}), titel: name, art, betrag: Math.round(zahl * 100) / 100 });
+    const zahl = betrag.wert();
+    if (!titel.wert()) return titel.fokus();
+    if (zahl == null || !Number.isFinite(zahl) || zahl < 0) return betrag.fokus();
+    const istKredit = art === 'kredit';
+    const restWert = istKredit ? rest.wert() : null;
+    const zinsWert = istKredit ? zins.wert() : null;
+    if (Number.isNaN(restWert)) return rest.fokus();
+    if (Number.isNaN(zinsWert)) return zins.fokus();
+    await speichere(T.posten, {
+      ...(p ? { id: p.id } : {}), titel: titel.wert(), art, betrag: Math.round(zahl * 100) / 100, rhythmus,
+      konto_id: konto.wert(), ab: ab.wert(), bis: bis.wert(),
+      restschuld: restWert, restschuld_am: restWert == null ? null : restAm.wert() || heuteISO(), zins: zinsWert,
+    });
     m.close();
   }
 

@@ -1,36 +1,61 @@
-// Daten der Finanzen: nur über core/store.js. finanz_posten (titel, art einnahme/ausgabe/kredit, betrag €/Monat, reihenfolge).
+// Daten der Finanzen: nur über core/store.js.
+// finanz_posten (feste Posten: art, betrag, rhythmus, konto_id, ab, bis, Kredit: restschuld, restschuld_am, zins),
+// finanz_konten (name, art), finanz_staende (konto_id, datum, betrag), finanz_buchungen (datum, titel, art, betrag, konto_id).
 import { getAll, save, remove } from '../../core/store.js';
 
-export const TABELLE = 'finanz_posten';
+export const T = { posten: 'finanz_posten', konten: 'finanz_konten', staende: 'finanz_staende', buchungen: 'finanz_buchungen' };
+export const TABELLEN = Object.values(T);
+
 export const ARTEN = [
-  { id: 'einnahme', label: 'Einnahme', mehrzahl: 'Einnahmen' },
-  { id: 'ausgabe', label: 'Ausgabe', mehrzahl: 'Ausgaben' },
-  { id: 'kredit', label: 'Kredit', mehrzahl: 'Kredite' },
+  { id: 'einnahme', label: 'Einnahme' },
+  { id: 'ausgabe', label: 'Ausgabe' },
+  { id: 'kredit', label: 'Kredit' },
+];
+export const RHYTHMEN = [
+  { id: 'monatlich', label: 'Monatlich', teiler: 1 },
+  { id: 'quartal', label: 'Vierteljährlich', teiler: 3 },
+  { id: 'jaehrlich', label: 'Jährlich', teiler: 12 },
+];
+export const KONTO_ARTEN = [
+  { id: 'bar', label: 'Bar' },
+  { id: 'giro', label: 'Girokonto' },
+  { id: 'spar', label: 'Sparkonto' },
+  { id: 'depot', label: 'Depot' },
 ];
 
-// Je Art größte Posten zuerst.
-export async function ladeAlle() {
-  const liste = (await getAll(TABELLE)).map((p) => ({ ...p, betrag: Number(p.betrag) || 0 }));
-  return liste.sort((a, b) => b.betrag - a.betrag || a.reihenfolge - b.reihenfolge);
+const zahl = (x) => Number(x) || 0;
+
+export async function ladeAlles() {
+  const [posten, konten, staende, buchungen] = await Promise.all(TABELLEN.map((t) => getAll(t)));
+  return {
+    posten: posten.map((p) => ({ ...p, betrag: zahl(p.betrag), rhythmus: p.rhythmus || 'monatlich' }))
+      .sort((a, b) => b.betrag - a.betrag || a.reihenfolge - b.reihenfolge),
+    konten: konten.sort((a, b) => a.reihenfolge - b.reihenfolge),
+    staende: staende.map((s) => ({ ...s, betrag: zahl(s.betrag) })),
+    buchungen: buchungen.map((b) => ({ ...b, betrag: zahl(b.betrag) }))
+      .sort((a, b) => (b.datum || '').localeCompare(a.datum || '') || (b.created_at || '').localeCompare(a.created_at || '')),
+  };
 }
 
-export const speichere = (felder) => save(TABELLE, felder.id ? felder : { reihenfolge: Date.now(), ...felder });
-export const loesche = (p) => remove(TABELLE, p.id);
-
-// Alles, was die Ansicht ausrechnet: Summen, Rest, Anteil am Einkommen.
-export function rechne(liste) {
-  const summe = (art) => liste.filter((p) => p.art === art).reduce((s, p) => s + p.betrag, 0);
-  const einnahmen = summe('einnahme');
-  const ausgaben = summe('ausgabe');
-  const kredite = summe('kredit');
-  const raus = ausgaben + kredite;
-  const anteil = (betrag) => (einnahmen > 0 ? (betrag / einnahmen) * 100 : null);
-  return { einnahmen, ausgaben, kredite, raus, uebrig: einnahmen - raus, anteil };
-}
+// Posten und Konten bekommen beim Anlegen eine Reihenfolge, Stände und Buchungen haben keine.
+export const speichere = (tabelle, felder) => save(tabelle,
+  felder.id || (tabelle !== T.posten && tabelle !== T.konten) ? felder : { reihenfolge: Date.now(), ...felder });
+export const loesche = (tabelle, x) => remove(tabelle, x.id);
 
 export function euro(betrag) {
   const cent = Math.round(Math.abs(betrag) * 100) % 100 !== 0;
   return betrag.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: cent ? 2 : 0 });
 }
-
+export const plusMinus = (betrag) => `${betrag > 0 ? '+' : betrag < 0 ? '−' : '±'} ${euro(Math.abs(betrag))}`;
 export const prozent = (wert) => (wert == null ? '' : `${wert.toLocaleString('de-DE', { maximumFractionDigits: wert < 10 ? 1 : 0 })} %`);
+
+export const heuteISO = () => new Date().toLocaleDateString('sv');
+export const monatJetzt = () => heuteISO().slice(0, 7);
+export function monatPlus(monat, n) {
+  const [j, m] = monat.split('-').map(Number);
+  const d = new Date(j, m - 1 + n, 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+export const monatName = (monat) => new Date(`${monat}-01T12:00:00`).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+export const monatKurz = (monat) => `${monat.slice(5, 7)}/${monat.slice(0, 4)}`;
+export const datumKurz = (tag) => (tag ? new Date(`${tag}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');

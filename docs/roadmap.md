@@ -28,7 +28,8 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 
 ## Einzelaufgabe – Finanzen (30.11.2026)
 - [x] Modul „Finanzen“: Ring (Variante B) mit Einnahmen, Ausgaben, Krediten, Rest (`docs/module/finanzen.md`, Migration 028).
-      Lukas: 028 ausführen.
+- [x] Ausbau: Monat / Bestand, Buchungen mit Datum, Konten + Bestandsaufnahme, Rhythmus, Kredit-Details (Migration 029).
+      Lukas: 029 ausführen.
 
 ## Einzelaufgabe – HYROX-Plan (30.11.2026)
 - [x] Plan 29.11.–12.12. übernommen: Plan-Einheiten mit Datum (Migration 027), Hinweise je Schritt, Ganztags-Termine per SQL.

@@ -2,7 +2,7 @@
 Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG.
 
 ## Idee
-- Lukas trägt monatliche **Einnahmen**, **Ausgaben** und **Kredite** ein (Name + Betrag €/Monat). Startet leer, Posten trägt er selbst ein.
+- Lukas trägt feste **Einnahmen**, **Ausgaben** und **Kredite** ein, dazu einzelne Buchungen mit Datum und Kontostände (Bestandsaufnahme). Startet leer.
 - Die App rechnet: Summen je Art, Anteil jedes Postens am Einkommen, was übrig bleibt (bzw. fehlt).
 - Kein Bezug zu anderen Modulen.
 
@@ -13,4 +13,12 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG.
 - [x] Modul gebaut (30.11.): `src/module/finanzen/` (data = Rechnen + Euro-Format, ring, view, bearbeiten, kennzahlen), Symbol `finanzen`, `styles/finanzen.css`.
       Ansicht: Ring + Legende (antippbar = bearbeiten), Kacheln Einnahmen/Ausgaben/Kredite/Übrig mit %, Einnahmen-Liste, „+ Posten“ (Modal mit Art, Name, Betrag, Löschen).
       Kopf: „übrig“ und „geht raus“ in %. Mac: Ring links, Legende rechts; iPhone untereinander. In `tests/vorschau.html` geprüft. `sw.js` `v164`.
-- [ ] Lukas: Migration 028 im Supabase-SQL-Editor ausführen, dann Posten eintragen.
+- [x] 028 ausgeführt (30.11.).
+- [x] Ausbau (30.11., Migration `029_finanzen_bestand.sql`): Umschalter **Monat / Bestand**.
+      **Monat:** Monat mit ‹ › wählen. Feste Posten gelten jeden Monat (zwischen ab/bis), vierteljährlich/jährlich auf den Monat umgerechnet;
+      dazu **Buchungen** (einzelne Ein-/Ausgaben mit Datum + Konto), im Ring als ein Stück „Einzelne Ausgaben“.
+      Feste Posten: Konto, Rhythmus, Ab/Bis; Kredit: Restschuld + „Stand am“ + Zins → Rest heute und Ende (bis oder geschätzt, `rechnen.js`).
+      **Bestand:** Konten (Bar, Girokonto, Sparkonto, Depot), „Bestandsaufnahme“ = Stand aller Konten an einem Datum (gleicher Tag ersetzt),
+      Gesamt = letzter Stand je Konto, Veränderung zur vorigen Aufnahme, Verlauf als Linie (`verlauf.js`). Kopf: übrig diesen Monat + Bestand.
+      Dateien: data, rechnen, ring, monat, bestand, verlauf, felder, bearbeiten (fester Posten), buchung, konten. Vorschau Mac + iPhone geprüft. `sw.js` `v165`.
+- [ ] Lukas: Migration 029 ausführen, Konten anlegen, erste Bestandsaufnahme, feste Posten ergänzen.

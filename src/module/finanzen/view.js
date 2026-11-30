@@ -1,60 +1,31 @@
-// Ansicht „Finanzen“: Ring mit Legende (Ausgaben, Kredite, Übrig), Summen-Kacheln, Einnahmen-Liste, „+ Posten“.
+// Ansicht „Finanzen“: Umschalter Monat / Bestand. Gewählter Teil und Monat bleiben beim Bereichswechsel erhalten.
 import { el } from '../../ui/dom.js';
-import { button } from '../../ui/button.js';
-import { list, listRow } from '../../ui/list.js';
-import { kacheln, kachel } from '../../ui/kachel.js';
-import { abschnitt } from '../../ui/abschnitt.js';
+import { segment } from '../../ui/segment.js';
 import { on } from '../../core/events.js';
-import { TABELLE, ladeAlle, rechne, euro, prozent } from './data.js';
-import { ring, segmente } from './ring.js';
-import { oeffnePosten } from './bearbeiten.js';
+import { TABELLEN, ladeAlles, monatJetzt, monatPlus } from './data.js';
+import { monatTeil } from './monat.js';
+import { bestandTeil } from './bestand.js';
 
-const punkt = (farbe) => el('span', { class: 'fin-punkt', attrs: { style: `background:${farbe}` } });
-
-function zeile(p, r, farbe) {
-  const sub = [p.art === 'kredit' && 'Kredit', prozent(r.anteil(p.betrag))].filter(Boolean).join(' · ');
-  return listRow({
-    title: p.titel || 'Ohne Namen', sub, start: farbe && punkt(farbe),
-    end: el('span', { class: 'fin-betrag', text: euro(p.betrag) }),
-    onClick: p.uebrig ? null : () => oeffnePosten(p),
-  });
-}
+let teil = 'monat';
+let monat = monatJetzt();
 
 export function finanzenAnsicht({ signal }) {
   const box = el('div', { class: 'fin' });
+  const umschalter = segment({ items: [{ id: 'monat', label: 'Monat' }, { id: 'bestand', label: 'Bestand' }], active: teil,
+    onChange: (id) => { teil = id; zeichne(); } });
   let stand = 0;
 
   async function zeichne() {
     const nr = ++stand;
-    const liste = await ladeAlle();
+    const daten = await ladeAlles();
     if (nr !== stand || signal.aborted) return;
-    const r = rechne(liste);
-    const teile = segmente(liste, r);
-    const einnahmen = liste.filter((p) => p.art === 'einnahme');
-    const neu = button({ text: '+ Posten', variant: liste.length ? 'ghost' : 'primary', onClick: () => oeffnePosten(null, einnahmen.length ? 'ausgabe' : 'einnahme') });
-
-    box.replaceChildren(...[
-      el('article', { class: 'fin-karte fin-karte--ring' }, [
-        ring(teile, r),
-        teile.length
-          ? list(teile.map((t) => zeile(t.p, r, t.farbe)))
-          : el('p', { class: 'app__note', text: 'Trag Einnahmen, Ausgaben und Kredite pro Monat ein. Der Ring zeigt, wohin dein Geld geht.' }),
-      ]),
-      kacheln([
-        kachel({ titel: 'Einnahmen', wert: euro(r.einnahmen), text: r.einnahmen ? '100 %' : '' }),
-        kachel({ titel: 'Ausgaben', wert: euro(r.ausgaben), text: prozent(r.anteil(r.ausgaben)) }),
-        kachel({ titel: 'Kredite', wert: euro(r.kredite), text: prozent(r.anteil(r.kredite)) }),
-        kachel({ titel: r.uebrig < 0 ? 'Fehlt' : 'Übrig', wert: euro(Math.abs(r.uebrig)), text: prozent(r.anteil(Math.abs(r.uebrig))) }),
-      ]),
-      einnahmen.length > 0 && el('section', { class: 'fin-karte' }, [
-        abschnitt({ titel: 'Einnahmen', zahl: einnahmen.length }),
-        list(einnahmen.map((p) => zeile(p, r))),
-      ]),
-      neu,
-    ].filter(Boolean));
+    const inhalt = teil === 'monat'
+      ? monatTeil(daten, monat, (n) => { monat = monatPlus(monat, n); zeichne(); })
+      : bestandTeil(daten);
+    box.replaceChildren(umschalter, ...inhalt.filter(Boolean));
   }
 
-  on('daten', ({ table }) => table === TABELLE && zeichne(), { signal });
+  on('daten', ({ table }) => TABELLEN.includes(table) && zeichne(), { signal });
   zeichne();
   return box;
 }

@@ -9,10 +9,16 @@ const R_INNEN = 66;
 const LUECKE = 0.014; // Winkel zwischen zwei Stücken
 
 // Farbe je Posten: Ausgaben hell abgestuft, Kredite zum Dunklen hin.
-export function segmente(liste, r) {
+// r = rechneMonat(…): feste Posten mit Monatsbetrag, Einzel-Ausgaben als ein Stück.
+export function segmente(r) {
   const stufe = (i, n, von, bis) => (n < 2 ? von : von - ((von - bis) * i) / (n - 1));
-  const ausgaben = liste.filter((p) => p.art === 'ausgabe' && p.betrag > 0);
-  const kredite = liste.filter((p) => p.art === 'kredit' && p.betrag > 0);
+  const alsStueck = (p) => ({ ...p, betrag: p.monatlich });
+  const ausgaben = r.feste.filter((p) => p.art === 'ausgabe' && p.monatlich > 0).map(alsStueck);
+  if (r.ausgabenEinzeln > 0) {
+    ausgaben.push({ titel: 'Einzelne Ausgaben', betrag: r.ausgabenEinzeln, einzeln: true, anzahl: r.gebucht.filter((b) => b.art === 'ausgabe').length });
+    ausgaben.sort((a, b) => b.betrag - a.betrag);
+  }
+  const kredite = r.feste.filter((p) => p.art === 'kredit' && p.monatlich > 0).map(alsStueck);
   const teile = [
     ...ausgaben.map((p, i) => ({ p, farbe: `color-mix(in oklch, var(--accent) ${stufe(i, ausgaben.length, 100, 38)}%, white)` })),
     ...kredite.map((p, i) => ({ p, farbe: `color-mix(in oklch, var(--accent) ${stufe(i, kredite.length, 72, 50)}%, var(--dunkel))` })),
