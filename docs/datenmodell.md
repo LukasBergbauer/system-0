@@ -55,7 +55,7 @@ Nach jeder Änderung kommt das Ereignis `daten` mit `{ table }` (`src/core/event
 | Bücher | `buecher` (titel, autor, status, cover, zusammenfassung als Markdown) |
 | Insta | `insta_ideen`, `insta_posts` (datum, caption, hashtags, status) |
 | Pyramide | `pyramiden` (titel, art dauerhaft/tag, tag, ebenen text[] – Index 0 = unten, reihenfolge) – in `026_pyramiden.sql` |
-| Finanzen | `finanz_posten` (titel, art einnahme/ausgabe/kredit, betrag, rhythmus monatlich/quartal/jaehrlich, konto_id, ab, bis, restschuld, restschuld_am, zins, reihenfolge), `finanz_konten` (name, art bar/giro/spar/depot), `finanz_staende` (konto_id, datum, betrag), `finanz_buchungen` (datum, titel, art einnahme/ausgabe, betrag, konto_id) – in `028_finanzen.sql`, `029_finanzen_bestand.sql` |
+| Finanzen | `finanz_posten` (titel, art einnahme/ausgabe/kredit, betrag, art auch umbuchung, rhythmus monatlich/quartal/jaehrlich, tag, konto_id, nach_konto_id, ab, bis, restschuld/restschuld_am/zins ungenutzt, reihenfolge), `finanz_konten` (name, art bar/giro/spar/depot/kredit – Kredit = Schuld positiv), `finanz_staende` (konto_id, datum, betrag), `finanz_buchungen` (datum, titel, art einnahme/ausgabe, betrag, konto_id) – in `028_finanzen.sql`, `029_finanzen_bestand.sql`, `030_finanzen_ausblick.sql` |
 | Mitteilungen | `push_abos` (endpoint, p256dh, auth, geraet; id = Hash des endpoint), `erinnerungen` (zeit, titel, text, ziel, gesendet_am; id = Hash aus Quelle + Zeit) – in `020_erinnerungen.sql`. Die App plant (`src/core/erinnerungen.js`), die Edge Function `erinnerungen` schickt (pg_cron jede Minute) |
 
 ## Speicher

@@ -34,7 +34,7 @@ export function textFeld(label, wert, placeholder = '') {
 }
 
 let nr = 0;
-export function kontoWahl(konten, gewaehlt) {
+export function kontoWahl(konten, gewaehlt, label = 'Konto oder Bar') {
   const id = `fin-konto-${++nr}`;
   const art = (k) => KONTO_ARTEN.find((a) => a.id === k.art)?.label;
   const wahl = el('select', { class: 'field__input', attrs: { id } }, [
@@ -42,8 +42,9 @@ export function kontoWahl(konten, gewaehlt) {
     ...konten.map((k) => el('option', { text: `${k.name || art(k)}${k.name && art(k) ? ` (${art(k)})` : ''}`, attrs: { value: k.id } })),
   ]);
   wahl.value = konten.some((k) => k.id === gewaehlt) ? gewaehlt : '';
-  const box = el('div', { class: 'field' }, [el('label', { class: 'field__label', text: 'Konto oder Bar', attrs: { for: id } }), wahl]);
+  const box = el('div', { class: 'field' }, [el('label', { class: 'field__label', text: label, attrs: { for: id } }), wahl]);
   box.wert = () => wahl.value || null;
+  box.label = (t) => { box.querySelector('label').textContent = t; };
   return box;
 }
 

@@ -1,5 +1,5 @@
 # Modul: Finanzen (monatliche Posten)
-Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG.
+Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Keine echten Zahlen ins Repo** (öffentlich), Daten nur per SQL im Chat.
 
 ## Idee
 - Lukas trägt feste **Einnahmen**, **Ausgaben** und **Kredite** ein, dazu einzelne Buchungen mit Datum und Kontostände (Bestandsaufnahme). Startet leer.
@@ -21,4 +21,14 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG.
       **Bestand:** Konten (Bar, Girokonto, Sparkonto, Depot), „Bestandsaufnahme“ = Stand aller Konten an einem Datum (gleicher Tag ersetzt),
       Gesamt = letzter Stand je Konto, Veränderung zur vorigen Aufnahme, Verlauf als Linie (`verlauf.js`). Kopf: übrig diesen Monat + Bestand.
       Dateien: data, rechnen, ring, monat, bestand, verlauf, felder, bearbeiten (fester Posten), buchung, konten. Vorschau Mac + iPhone geprüft. `sw.js` `v165`.
-- [ ] Lukas: Migration 029 ausführen, Konten anlegen, erste Bestandsaufnahme, feste Posten ergänzen.
+- [x] 029 ausgeführt (30.11.).
+- [x] Umbau (30.11., Lukas: „Der Kreis soll das sein, was ich ALLES habe“, Migration `030_finanzen_ausblick.sql`): eine Seite statt Monat/Bestand.
+      **Oben:** Ring aller Konten (Guthaben-Konten hell abgestuft, Kredit-Konten dunkel; 100 % = Guthaben + Schulden),
+      Mitte Guthaben, darunter Schulden; Legende je Konto (Kredit: Rate + „frei ca.“), Netto, Verlauf, Bestandsaufnahme / + Konto.
+      Konto-Art `kredit`: Schuld wird positiv eingetragen, gerechnet mit Minus (`data.wert`).
+      **Ausblick** (Monat ‹ ›, ab dem 25. zuerst der nächste): alle Termine mit Datum, Guthaben danach, Rein/Raus, Guthaben am Monatsende je Konto.
+      Rechnet ab der letzten Bestandsaufnahme durch (`rechnen.ausblick`); Termine bis dahin = erledigt.
+      **Feste Posten:** neu Art `umbuchung` (Konto → Konto, zählt nicht als Raus) und `kredit` = Rate von Konto auf Kredit-Konto (Schuld sinkt), Tag im Monat.
+      Felder restschuld/zins der Posten ungenutzt. Dateien: uebersicht, ausblick, posten (statt monat, bestand). `sw.js` `v166`.
+- [x] Lukas' Konten und Zahlen per Daten-SQL im Chat (nicht im Repo, Repo ist öffentlich).
+- [ ] Lukas nennt die einzelnen Positionen (Kredit-Raten, weitere Ausgaben) → eintragen.

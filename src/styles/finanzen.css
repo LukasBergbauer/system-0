@@ -1,11 +1,11 @@
-/* Modul „Finanzen“: Ring (Variante B) mit Legende, Summen-Kacheln. Nur Werte aus tokens.css. */
+/* Modul „Finanzen“: Ring aller Konten (Variante B) mit Legende, Ausblick, feste Posten. Nur Werte aus tokens.css. */
 .fin { display: flex; flex-direction: column; align-items: flex-start; gap: var(--luft); max-width: 760px; }
 .fin > .kacheln, .fin-karte { align-self: stretch; }
 .fin-karte { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--innen); border-radius: var(--radius-gross);
   background: var(--glas-verlauf); border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(160%); backdrop-filter: blur(var(--blur)) saturate(160%); }
 .fin-karte--ring { align-items: center; }
-.fin-karte--ring > .list, .fin-karte--ring > .app__note { align-self: stretch; }
+.fin-karte--ring > .app__note { align-self: stretch; }
 .fin-ring { position: relative; width: min(260px, 72vw); aspect-ratio: 1; }
 .fin-ring__svg { width: 100%; height: 100%; display: block; }
 .fin-ring__mitte { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; }
@@ -19,14 +19,13 @@
 /* Mac: Ring links, Legende rechts */
 @media (min-width: 768px) {
   .fin-karte--ring { flex-direction: row; align-items: center; gap: var(--space-6); }
-  .fin-karte--ring > .list, .fin-karte--ring > .app__note { flex: 1; min-width: 0; }
+  .fin-karte--ring > .fin-legende, .fin-karte--ring > .app__note { flex: 1; min-width: 0; }
   .fin-ring { width: 240px; flex: none; }
 }
 
 /* Umschalter, Monat wählen, Knöpfe, Felder nebeneinander */
 .fin > .segment, .fin > .fin-monat, .fin > .fin-karte { align-self: stretch; }
 .fin-monat { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.fin-monat strong { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; }
 .fin-pfeil { width: var(--tap); height: var(--tap); border: none; border-radius: 999px; background: var(--surface-2); color: var(--text);
   font-size: var(--fs-title); line-height: 1; cursor: pointer; transition: transform var(--duration) var(--ease); }
 .fin-pfeil:active { transform: scale(.94); }
@@ -35,10 +34,17 @@
 .fin-kredit, .fin-aufnahme { display: flex; flex-direction: column; gap: var(--space-3); }
 .fin-kredit[hidden] { display: none; }
 
-/* Bestand: Gesamt + Verlauf */
-.fin-gesamt { gap: var(--space-1); }
-.fin-gesamt__zahl { font-size: var(--fs-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-.fin-gesamt__sub { color: var(--text-2); font-size: var(--fs-small); }
-.fin-verlauf { margin-top: var(--space-3); }
+/* Legende, Netto, Ausblick */
+.fin-legende { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-2); }
+.fin-netto { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding: var(--space-2) var(--space-1) 0;
+  border-top: 1px solid var(--line); color: var(--text-2); font-size: var(--fs-small); }
+.fin-netto strong { color: var(--text); font-size: var(--fs-large); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fin-betrag--schuld, .fin-betrag--ausgabe, .fin-betrag--kredit { color: var(--text); }
+.fin-betrag--einnahme { color: var(--gut); }
+.fin-betrag--umbuchung { color: var(--text-2); }
+.fin-erledigt { opacity: .5; }
+.fin-monat__titel { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fin-monat__titel strong { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; }
+.fin-verlauf { margin-top: var(--space-2); }
 .fin-verlauf__svg { display: block; width: 100%; height: 90px; }
 .fin-verlauf__achse { display: flex; justify-content: space-between; color: var(--text-3); font-size: var(--fs-label); margin-top: var(--space-1); }

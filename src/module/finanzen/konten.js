@@ -1,4 +1,4 @@
-// Fenster „Konto“ (Bar, Girokonto, Sparkonto, Depot) und „Bestandsaufnahme“ (Stand aller Konten an einem Datum).
+// Fenster „Konto“ (Bar, Girokonto, Sparkonto, Depot, Kredit = Schuld positiv eingetragen) und „Bestandsaufnahme“ (Stand aller Konten an einem Datum).
 import { el } from '../../ui/dom.js';
 import { modal } from '../../ui/modal.js';
 import { button } from '../../ui/button.js';
@@ -33,7 +33,7 @@ export function oeffneKonto(k) {
 export function oeffneAufnahme(konten, staende) {
   const datum = datumFeld('Datum', heuteISO());
   const letzter = (id) => staende.filter((s) => s.konto_id === id).sort((a, b) => b.datum.localeCompare(a.datum))[0];
-  const felder = konten.map((k) => ({ k, feld: zahlFeld(`${kontoName(konten, k.id)} (€)`, letzter(k.id)?.betrag, '') }));
+  const felder = konten.map((k) => ({ k, feld: zahlFeld(`${kontoName(konten, k.id)} (${k.art === 'kredit' ? 'Schuld ' : ''}€)`, letzter(k.id)?.betrag, '') }));
   const m = modal({
     title: 'Bestandsaufnahme',
     content: [datum, el('div', { class: 'fin-aufnahme' }, felder.map((f) => f.feld))],

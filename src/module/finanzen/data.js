@@ -1,5 +1,6 @@
 // Daten der Finanzen: nur über core/store.js.
-// finanz_posten (feste Posten: art, betrag, rhythmus, konto_id, ab, bis, Kredit: restschuld, restschuld_am, zins),
+// finanz_posten (feste Posten: art, betrag, rhythmus, tag, konto_id, nach_konto_id, ab, bis; restschuld/zins ungenutzt seit 030),
+// finanz_konten art kredit = Schuld positiv,
 // finanz_konten (name, art), finanz_staende (konto_id, datum, betrag), finanz_buchungen (datum, titel, art, betrag, konto_id).
 import { getAll, save, remove } from '../../core/store.js';
 
@@ -9,7 +10,8 @@ export const TABELLEN = Object.values(T);
 export const ARTEN = [
   { id: 'einnahme', label: 'Einnahme' },
   { id: 'ausgabe', label: 'Ausgabe' },
-  { id: 'kredit', label: 'Kredit' },
+  { id: 'kredit', label: 'Kredit-Rate' },
+  { id: 'umbuchung', label: 'Umbuchung' },
 ];
 export const RHYTHMEN = [
   { id: 'monatlich', label: 'Monatlich', teiler: 1 },
@@ -21,14 +23,18 @@ export const KONTO_ARTEN = [
   { id: 'giro', label: 'Girokonto' },
   { id: 'spar', label: 'Sparkonto' },
   { id: 'depot', label: 'Depot' },
+  { id: 'kredit', label: 'Kredit' },
 ];
+
+// Kredit-Konten speichern die Schuld positiv; gerechnet wird mit Vorzeichen.
+export const wert = (konto, betrag) => (konto?.art === 'kredit' ? -betrag : betrag);
 
 const zahl = (x) => Number(x) || 0;
 
 export async function ladeAlles() {
   const [posten, konten, staende, buchungen] = await Promise.all(TABELLEN.map((t) => getAll(t)));
   return {
-    posten: posten.map((p) => ({ ...p, betrag: zahl(p.betrag), rhythmus: p.rhythmus || 'monatlich' }))
+    posten: posten.map((p) => ({ ...p, betrag: zahl(p.betrag), tag: Number(p.tag) || null, rhythmus: p.rhythmus || 'monatlich' }))
       .sort((a, b) => b.betrag - a.betrag || a.reihenfolge - b.reihenfolge),
     konten: konten.sort((a, b) => a.reihenfolge - b.reihenfolge),
     staende: staende.map((s) => ({ ...s, betrag: zahl(s.betrag) })),
