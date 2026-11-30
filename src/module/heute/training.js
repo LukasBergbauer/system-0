@@ -14,7 +14,7 @@ export function rechneTraining({ einheiten: alle, saetze, plaene, planEinheiten 
   const tag = ((heute.getDay() + 6) % 7) + 1;
   const mo = tagISO(plusTage(heute, 1 - tag));
   const aktiv = plaene.find((p) => p.aktiv);
-  const geplant = aktiv ? planEinheiten.filter((pe) => pe.plan_id === aktiv.id && pe.wochentag === tag)
+  const geplant = aktiv ? planEinheiten.filter((pe) => pe.plan_id === aktiv.id && (pe.datum ? pe.datum === h : pe.wochentag === tag))
     .sort((a, b) => a.reihenfolge - b.reihenfolge)
     .map((pe) => ({ ...pe, fertig: einheiten.some((e) => e.plan_einheit_id === pe.id && e.datum === h) })) : [];
   const offen = geplant.find((pe) => !pe.fertig);

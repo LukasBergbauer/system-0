@@ -53,6 +53,13 @@
 und `trainingsplaene` (Name, Titel der Plan-Einheiten). Zusatz `uebung:<id>` / `plaene:<id>` öffnet in view.js Übung bzw. Plan
 (eigener Verlaufseintrag, Zurück → Liste). Lokal geprüft.
 
+**Plan mit Datum (30.11.2026).** Migration `027_training_datum.sql`; `sw.js` `v161`.
+- `plan_einheiten.datum` (gesetzt → gilt nur an dem Tag, `giltAm` in plan-daten.js; Heute rechnet gleich), `plan_einheiten.notiz`
+  (Hinweis zur Einheit, steht über „Start“ in der Einheit), Ziel-Feld `hinweis` → `saetze.hinweis` (Durchlauf zeigt ihn je Schritt).
+- Plan-Seite: Einheiten mit Datum als Liste „Nach Datum“; Wochentage nur bei Wochen-Einheiten. Plan-Einheit: Datum statt Wochentag.
+- Durchlauf aus Plan folgt der geplanten Reihenfolge (Hyrox: Lauf/Station abwechselnd), sonst wie bisher nach Übung.
+- Daten: Plan „HYROX Frankfurt“ (29.11.–12.12.) + 14 Ganztags-Termine per SQL (nur im Chat, nicht im Repo).
+
 ## Nächster Schritt (Plan)
 - Erste Fassung fertig (v2 + Suche von Lukas geprüft). Weiteres nur nach Rückmeldung.
 

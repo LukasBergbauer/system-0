@@ -68,6 +68,7 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
     zurueck();
   }
 
+  const planNotiz = e.plan_einheit_id && alles.planEinheiten.find((pe) => pe.id === e.plan_einheit_id)?.notiz;
   const los = () => starteDurchlauf(e, alles, { signal, onEnde: neuZeichnen });
   const element = el('div', { class: 'training__seite' }, [
     button({ text: '‹ Training', variant: 'ghost', onClick: zurueck }),
@@ -75,6 +76,7 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
       textFeld('Titel', 'titel', { placeholder: 'z. B. Oberkörper' }),
       textFeld('Datum', 'datum', { type: 'date', lesen: (v) => v || e.datum }),
     ]),
+    planNotiz && el('p', { class: 'training__letztes', text: planNotiz }),
     e.saetze.length > 0 && el('button', { class: 'btn btn--primary training__start', text: 'Start', attrs: { type: 'button' }, on: { click: los } }),
     uebungenBox,
     button({ text: '+ Übung', variant: 'normal', onClick: plusUebung }),

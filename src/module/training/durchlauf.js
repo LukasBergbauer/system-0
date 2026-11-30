@@ -12,7 +12,12 @@ const SCHRITT = { wdh: 1, gewicht: 2.5, distanz: 50, zeit: 5 };
 const reihe = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, label: String(i + 1) }));
 
 export function starteDurchlauf(einheit, daten, { signal, onEnde } = {}) {
-  const schritte = gruppen(einheit).flatMap((g) => g.saetze.map((satz, k) => ({ satz, k, n: g.saetze.length, uebung_id: g.uebung_id })));
+  // Aus Plan: Reihenfolge wie geplant (Hyrox wechselt Übungen ab), sonst nach Übung gruppiert.
+  const folge = einheit.plan_einheit_id ? einheit.saetze : gruppen(einheit).flatMap((g) => g.saetze);
+  const schritte = folge.map((satz) => {
+    const gleich = folge.filter((s) => s.uebung_id === satz.uebung_id);
+    return { satz, k: gleich.indexOf(satz), n: gleich.length, uebung_id: satz.uebung_id };
+  });
   if (!schritte.length) return;
   let i = schritte.findIndex((s) => s.satz.rir == null);
   if (i < 0) i = schritte.length; // alles erfasst → gleich „Wie war's?“
@@ -45,6 +50,7 @@ export function starteDurchlauf(einheit, daten, { signal, onEnde } = {}) {
       el('div', { class: 'durchlauf__mitte tdl__mitte', attrs: { 'aria-live': 'polite' } }, [
         el('span', { class: 'durchlauf__zahl', text: `Satz ${k + 1} / ${n}` }),
         el('h2', { class: 'durchlauf__text tdl__name', text: u.name }),
+        satz.hinweis && el('p', { class: 'training__letztes', text: satz.hinweis }),
         zuletzt && el('p', { class: 'tdl__zuletzt', text: zuletzt }),
         ...messung.map((key) => wertFeld(satz, key)),
         messung.includes('wdh') && el('div', { class: 'tdl__feld' }, [

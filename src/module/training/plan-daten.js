@@ -1,5 +1,6 @@
 // Wochenpläne: Daten. trainingsplaene (name, aktiv, notiz), plan_einheiten (plan_id, wochentag 1–7, titel, art,
-// uebungen [{ uebung_id, saetze, wdh, gewicht, zeit, distanz }], reihenfolge). Einheit aus Plan: einheiten.plan_einheit_id.
+// uebungen [{ uebung_id, saetze, wdh, gewicht, zeit, distanz, hinweis }], reihenfolge, datum, notiz). Einheit aus Plan: einheiten.plan_einheit_id.
+// datum gesetzt → gilt nur an diesem Tag (statt jede Woche). hinweis landet in saetze.hinweis (Durchlauf zeigt ihn).
 import { save, remove } from '../../core/store.js';
 import { EINHEITEN, SAETZE, tagISO } from './daten.js';
 
@@ -24,10 +25,13 @@ export async function loeschePlan(plan, planEinheiten) {
 }
 export const loeschePlanEinheit = (id) => remove(PLAN_EINHEITEN, id);
 
+// Gilt eine Plan-Einheit am Tag d? Mit Datum nur an diesem Tag, sonst jede Woche am Wochentag.
+export const giltAm = (pe, d = new Date()) => (pe.datum ? pe.datum === tagISO(d) : pe.wochentag === wochentag(d));
+
 // Plan-Einheiten des aktiven Plans für einen Tag (Standard heute).
-export function planFuerTag({ plaene, planEinheiten }, tag = wochentag()) {
+export function planFuerTag({ plaene, planEinheiten }, d = new Date()) {
   const aktiv = plaene.find((p) => p.aktiv);
-  return aktiv ? planEinheiten.filter((pe) => pe.plan_id === aktiv.id && pe.wochentag === tag) : [];
+  return aktiv ? planEinheiten.filter((pe) => pe.plan_id === aktiv.id && giltAm(pe, d)) : [];
 }
 
 // Heute schon aus dieser Plan-Einheit gestartet?
@@ -42,7 +46,8 @@ export async function starte(pe, einheiten) {
   for (const z of pe.uebungen) {
     for (let i = 0; i < Math.max(1, z.saetze || 1); i++) {
       await save(SAETZE, { einheit_id: e.id, uebung_id: z.uebung_id, reihenfolge: r++,
-        wdh: z.wdh ?? null, gewicht: z.gewicht ?? null, zeit: z.zeit ?? null, distanz: z.distanz ?? null });
+        wdh: z.wdh ?? null, gewicht: z.gewicht ?? null, zeit: z.zeit ?? null, distanz: z.distanz ?? null,
+        ...(z.hinweis ? { hinweis: z.hinweis } : {}) });
     }
   }
   return e;

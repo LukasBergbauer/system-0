@@ -9,7 +9,7 @@ import { MESSUNG, aendere, ladeAlles } from './daten.js';
 import { zeigen, lesen, PLATZ } from './saetze.js';
 import { waehleUebung } from './wahl.js';
 import { zuletztText } from './rechnen.js';
-import { PLAN_EINHEITEN, TAGE, loeschePlanEinheit } from './plan-daten.js';
+import { PLAN_EINHEITEN, TAGE, loeschePlanEinheit, wochentag } from './plan-daten.js';
 
 function feld(label, kind) {
   return el('div', { class: 'field', attrs: { role: 'group', 'aria-label': label } }, [el('span', { class: 'field__label', text: label }), kind]);
@@ -23,6 +23,16 @@ export function planEinheitSeite(id, { daten, zurueck, oeffne }) {
 
   const titel = input({ label: 'Titel', value: pe.titel, placeholder: 'z. B. Oberkörper' });
   titel.querySelector('input').addEventListener('change', (ev) => speichere({ titel: ev.target.value.trim() }));
+
+  const notiz = el('textarea', { class: 'field__input training__notiz', attrs: { rows: 3, placeholder: 'Hinweis zur Einheit' } });
+  notiz.value = pe.notiz || '';
+  notiz.addEventListener('change', () => speichere({ notiz: notiz.value.trim() }));
+  function datumFeld() {
+    const f = input({ label: 'Datum', value: pe.datum, type: 'date' });
+    f.querySelector('input').addEventListener('change', (ev) => ev.target.value
+      && speichere({ datum: ev.target.value, wochentag: wochentag(new Date(`${ev.target.value}T12:00`)) }));
+    return f;
+  }
 
   const box = el('div', { class: 'training__uebungen' });
 
@@ -59,6 +69,7 @@ export function planEinheitSeite(id, { daten, zurueck, oeffne }) {
           el('button', { class: 'satz__weg', text: '×', attrs: { type: 'button', 'aria-label': `${u.name} entfernen` },
             on: { click: () => { pe.uebungen.splice(i, 1); speichereUebungen(); zeige(); } } }),
         ]),
+        z.hinweis && el('p', { class: 'training__zuletzt', text: z.hinweis }),
         zuletztText(u.id, daten.einheiten) && el('p', { class: 'training__letztes', text: zuletztText(u.id, daten.einheiten) }),
         ...zielZeile(z, messung),
       ]);
@@ -85,8 +96,9 @@ export function planEinheitSeite(id, { daten, zurueck, oeffne }) {
     button({ text: '‹ Plan', variant: 'ghost', onClick: zurueck }),
     el('section', { class: 'card training__kopf' }, [
       titel,
-      feld('Wochentag', chips({ items: TAGE.map((t, i) => ({ id: i + 1, label: t.slice(0, 2) })), active: pe.wochentag,
+      pe.datum ? datumFeld() : feld('Wochentag', chips({ items: TAGE.map((t, i) => ({ id: i + 1, label: t.slice(0, 2) })), active: pe.wochentag,
         onChange: (wochentag) => speichere({ wochentag }) })),
+      notiz,
     ]),
     box,
     button({ text: '+ Übung', variant: 'ghost', onClick: plusUebung }),
