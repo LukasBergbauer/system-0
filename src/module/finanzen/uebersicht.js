@@ -3,23 +3,25 @@ import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { list, listRow } from '../../ui/list.js';
 import { KONTO_ARTEN, euro, plusMinus, datumKurz, monatKurz } from './data.js';
-import { bestand, kreditPlan } from './rechnen.js';
+import { bestand, freiAb, kreditRate } from './rechnen.js';
 import { ring, segmente } from './ring.js';
 import { verlauf } from './verlauf.js';
 import { oeffneKonto, oeffneAufnahme } from './konten.js';
 
 const punkt = (farbe) => el('span', { class: 'fin-punkt', attrs: { style: `background:${farbe}` } });
 
-export function uebersichtTeil({ konten, staende, posten }) {
+export function uebersichtTeil(daten) {
+  const { konten, staende, posten } = daten;
   const b = bestand(konten, staende);
+  const frei = freiAb(daten);
   const teile = segmente(b);
   const farbe = new Map(teile.map((t) => [t.k.id, t.farbe]));
   const artName = (k) => KONTO_ARTEN.find((a) => a.id === k.art)?.label;
   const sub = ({ k, stand, vorher }) => {
-    const plan = k.art === 'kredit' && stand && kreditPlan(k, stand.betrag, posten);
+    const rate = k.art === 'kredit' && kreditRate(k, posten);
     return [
       k.name && artName(k),
-      plan?.rate > 0 && `Rate ${euro(plan.rate)}`, plan?.frei && `frei ca. ${monatKurz(plan.frei)}`,
+      rate > 0 && `${euro(rate)} im Monat`, k.art === 'kredit' && stand?.betrag > 0 && frei.has(k.id) && `abbezahlt ${monatKurz(frei.get(k.id))}`,
       !stand && 'noch kein Stand',
       vorher && plusMinus(k.art === 'kredit' ? vorher.betrag - stand.betrag : stand.betrag - vorher.betrag),
     ].filter(Boolean).join(' · ');

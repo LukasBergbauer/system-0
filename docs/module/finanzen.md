@@ -33,4 +33,8 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
 - [x] Lukas' Konten und Zahlen per Daten-SQL im Chat (nicht im Repo, Repo ist öffentlich).
 - [x] Kredite als Minus (30.11., Lukas: kein Zugriff, muss abbezahlt werden): Ring-Mitte und Kopf zeigen **Gesamt** = Guthaben − Kredite, darunter „verfügbar“.
       Ausblick: **Übertrag aus dem Vormonat** (Kachel + erste Zeile), Monatsende verfügbar + gesamt, je Termin „danach … · gesamt …“, Monatsende je Konto inkl. Kredite. Minus mit „−“.
-- [ ] Lukas nennt die einzelnen Positionen (Kredit-Raten, weitere Ausgaben) → eintragen.
+- [x] Positionen eingeplant (30.11., per Daten-SQL im Chat): Raten TF Bank, Klarna, PayPal (Sparkasse → Kredit-Konto), einzelne Klarna-Zahlungen.
+      Migration `031_finanzen_buchung_ziel.sql`: Buchungen auch als Kredit-Zahlung / Umbuchung (`nach_konto_id`).
+      Zahlungen auf ein Kredit-Konto höchstens bis Schuld 0 → offene Raten enden von selbst; „abbezahlt MM/JJJJ“ per Vorausrechnung (`rechnen.freiAb`, max. 10 Jahre).
+      Ausblick warnt, wenn ein Konto (ohne Kredite) ins Minus rutscht (Datum + tiefster Stand), Zeilen dann mit Kontostand in `--warn`. `sw.js` `v168`.
+- [ ] Nächster Schritt: nach Lukas' Test Feinschliff; Bestandsaufnahme regelmäßig (dann rechnet der Ausblick ab dort neu).

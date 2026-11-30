@@ -49,50 +49,75 @@ export function termine({ posten, buchungen }, monat) {
   return [...fest, ...einzeln].sort((a, b) => a.datum.localeCompare(b.datum) || (a.art === 'einnahme' ? -1 : 0) - (b.art === 'einnahme' ? -1 : 0));
 }
 
-// Wirkung auf die Konten: Einnahme +, Ausgabe −, Kredit-Rate / Umbuchung: vom Konto runter, aufs Ziel drauf (Kredit-Schuld sinkt).
-function buche(stand, t) {
+// Wirkung auf die Konten: Einnahme +, Ausgabe −, Kredit-Rate / Umbuchung: vom Konto runter, aufs Ziel drauf.
+// Zahlung auf ein Kredit-Konto höchstens bis die Schuld 0 ist (danach hört die Rate von selbst auf). Gibt den gebuchten Betrag zurück.
+function buche(stand, t, kredit) {
   const plus = (id, x) => stand.set(id || '', (stand.get(id || '') || 0) + x);
-  if (t.art === 'einnahme') plus(t.konto_id, t.betrag);
-  else plus(t.konto_id, -t.betrag);
-  if ((t.art === 'kredit' || t.art === 'umbuchung') && t.nach_konto_id) plus(t.nach_konto_id, t.betrag);
+  let betrag = t.betrag;
+  if (kredit.has(t.nach_konto_id) && (t.art === 'kredit' || t.art === 'umbuchung')) {
+    betrag = Math.round(Math.min(betrag, Math.max(0, -(stand.get(t.nach_konto_id) || 0))) * 100) / 100;
+  }
+  if (!betrag) return 0;
+  plus(t.konto_id, t.art === 'einnahme' ? betrag : -betrag);
+  if ((t.art === 'kredit' || t.art === 'umbuchung') && t.nach_konto_id) plus(t.nach_konto_id, betrag);
+  return betrag;
+}
+
+// Startpunkt jeder Rechnung: letzter Stand je Konto ab der letzten Bestandsaufnahme.
+function startStand(daten) {
+  const b = bestand(daten.konten, daten.staende);
+  return { b, start: b.zuletzt || heuteISO(), stand: new Map(b.proKonto.map((x) => [x.k.id, x.wert])), kredit: new Set(daten.konten.filter(istKredit).map((k) => k.id)) };
 }
 
 // Ausblick: ab der letzten Bestandsaufnahme alle Termine bis Ende des Monats durchrechnen.
 // Termine bis zur Aufnahme gelten als erledigt (stecken schon im Stand). Übertrag = Stand am Monatsanfang (Ende Vormonat).
-// Kredit-Konten zählen als Minus: Netto = Guthaben − Schulden.
+// Kredit-Konten zählen als Minus: Netto = Guthaben − Schulden. Abbezahlte Raten fallen weg.
 export function ausblick(daten, monat) {
   const { konten } = daten;
-  const b = bestand(konten, daten.staende);
-  const start = b.zuletzt || heuteISO();
-  const stand = new Map(b.proKonto.map((x) => [x.k.id, x.wert]));
-  const kredit = new Set(konten.filter(istKredit).map((k) => k.id));
+  const { b, start, stand, kredit } = startStand(daten);
   const guthaben = () => [...stand].reduce((s, [id, w]) => s + (kredit.has(id) ? 0 : w), 0);
   const netto = () => [...stand].reduce((s, [, w]) => s + w, 0);
   const liste = [];
   let anfang = null;
   let anfangNetto = null;
+  let minus = null; // erstes Konto (ohne Kredite), das im Monat unter 0 fällt, mit tiefstem Stand
   for (let m = start.slice(0, 7); m <= monat; m = monatPlus(m, 1)) {
     if (m === monat) { anfang = guthaben(); anfangNetto = netto(); }
     for (const t of termine(daten, m)) {
       const offen = t.datum > start;
-      if (offen) buche(stand, t);
-      if (m === monat) liste.push({ ...t, erledigt: !offen, guthaben: guthaben(), netto: netto() });
+      const betrag = offen ? buche(stand, t, kredit) : t.betrag;
+      if (m !== monat || !betrag) continue;
+      const konto = t.art === 'einnahme' || kredit.has(t.konto_id) ? null : stand.get(t.konto_id || '');
+      if (offen && konto < -0.005 && (!minus || (minus.konto_id === (t.konto_id || '') && konto < minus.tief))) {
+        minus = { konto_id: t.konto_id || '', datum: minus?.datum || t.datum, tief: konto };
+      }
+      liste.push({ ...t, betrag, erledigt: !offen, guthaben: guthaben(), netto: netto(), konto: offen ? konto : null });
     }
   }
   if (anfang == null) for (const t of termine(daten, monat)) liste.push({ ...t, erledigt: true });
   const summe = (arten) => liste.filter((t) => arten.includes(t.art) && !(t.art === 'umbuchung' && !kredit.has(t.nach_konto_id) && t.nach_konto_id))
     .reduce((s, t) => s + t.betrag, 0);
-  const ende = guthaben();
   return {
     liste, rein: summe(['einnahme']), raus: summe(['ausgabe', 'kredit', 'umbuchung']),
-    anfang: anfang ?? b.guthaben, ende, anfangNetto: anfangNetto ?? b.netto, endeNetto: netto(), schulden: -[...stand].reduce((s, [id, w]) => s + (kredit.has(id) ? w : 0), 0),
-    proKonto: konten.map((k) => ({ k, wert: stand.get(k.id) || 0 })), vergangen: anfang == null,
+    anfang: anfang ?? b.guthaben, ende: guthaben(), anfangNetto: anfangNetto ?? b.netto, endeNetto: netto(),
+    proKonto: konten.map((k) => ({ k, wert: stand.get(k.id) || 0 })), vergangen: anfang == null, minus,
   };
 }
 
-// Kredit-Konto: Monatsrate (alle Kredit-Raten auf dieses Konto) und wann es ungefähr abbezahlt ist.
-export function kreditPlan(konto, schuld, posten) {
-  const rate = posten.filter((p) => p.art === 'kredit' && p.nach_konto_id === konto.id && aktiv(p, heuteISO().slice(0, 7)))
+// Je Kredit-Konto: Monat der letzten Zahlung (bis zu 10 Jahre vorausgerechnet), sonst nicht drin.
+export function freiAb(daten) {
+  const { start, stand, kredit } = startStand(daten);
+  const frei = new Map();
+  for (let m = start.slice(0, 7), n = 0; n < 120 && frei.size < kredit.size; m = monatPlus(m, 1), n++) {
+    for (const t of termine(daten, m)) if (t.datum > start) buche(stand, t, kredit);
+    for (const id of kredit) if (!frei.has(id) && (stand.get(id) || 0) > -0.005) frei.set(id, m);
+  }
+  return frei;
+}
+
+// Monatsrate eines Kredit-Kontos (alle laufenden Kredit-Raten darauf), ab dem 25. für den nächsten Monat.
+export function kreditRate(konto, posten) {
+  const monat = new Date().getDate() >= 25 ? monatPlus(heuteISO().slice(0, 7), 1) : heuteISO().slice(0, 7);
+  return posten.filter((p) => p.art === 'kredit' && p.nach_konto_id === konto.id && aktiv(p, monat))
     .reduce((s, p) => s + p.betrag / (RHYTHMEN.find((r) => r.id === p.rhythmus)?.teiler || 1), 0);
-  return { rate, frei: rate > 0 && schuld > 0 ? monatPlus(heuteISO().slice(0, 7), Math.ceil(schuld / rate)) : null };
 }
