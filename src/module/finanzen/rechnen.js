@@ -13,7 +13,7 @@ const monateZwischen = (von, bis) => {
 const letzterTag = (monat) => new Date(Number(monat.slice(0, 4)), Number(monat.slice(5, 7)), 0).getDate();
 export const tagIn = (monat, tag) => `${monat}-${String(Math.min(tag || 1, letzterTag(monat))).padStart(2, '0')}`;
 
-// Vierteljährlich / jährlich: fällig im Monat von „ab“ (sonst Anlage-Monat) und dann alle 3 / 12 Monate.
+// Vierteljährlich / halbjährlich / jährlich: fällig im Monat von „ab“ (sonst Anlage-Monat) und dann alle 3 / 6 / 12 Monate.
 function faellig(p, monat) {
   if (!aktiv(p, monat)) return false;
   const teiler = RHYTHMEN.find((r) => r.id === p.rhythmus)?.teiler || 1;

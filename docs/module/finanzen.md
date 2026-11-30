@@ -37,4 +37,6 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       Migration `031_finanzen_buchung_ziel.sql`: Buchungen auch als Kredit-Zahlung / Umbuchung (`nach_konto_id`).
       Zahlungen auf ein Kredit-Konto höchstens bis Schuld 0 → offene Raten enden von selbst; „abbezahlt MM/JJJJ“ per Vorausrechnung (`rechnen.freiAb`, max. 10 Jahre).
       Ausblick warnt, wenn ein Konto (ohne Kredite) ins Minus rutscht (Datum + tiefster Stand), Zeilen dann mit Kontostand in `--warn`. `sw.js` `v168`.
+- [x] Rhythmus „halbjährlich“ (`halbjahr`, Migration `032_finanzen_halbjahr.sql`). Weitere feste Ausgaben + Konto Trade Republic (freies Geld) per Daten-SQL (30.11.). `sw.js` `v169`.
+      Lebenskosten (Essen usw.) fehlen noch, daher wächst die Sparkasse ab Feb. 2027 im Ausblick zu stark.
 - [ ] Nächster Schritt: nach Lukas' Test Feinschliff; Bestandsaufnahme regelmäßig (dann rechnet der Ausblick ab dort neu).

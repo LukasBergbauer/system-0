@@ -16,6 +16,7 @@ export const ARTEN = [
 export const RHYTHMEN = [
   { id: 'monatlich', label: 'Monatlich', teiler: 1 },
   { id: 'quartal', label: 'Vierteljährlich', teiler: 3 },
+  { id: 'halbjahr', label: 'Halbjährlich', teiler: 6 },
   { id: 'jaehrlich', label: 'Jährlich', teiler: 12 },
 ];
 export const KONTO_ARTEN = [
