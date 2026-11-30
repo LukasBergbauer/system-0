@@ -48,3 +48,4 @@
 .fin-verlauf { margin-top: var(--space-2); }
 .fin-verlauf__svg { display: block; width: 100%; height: 90px; }
 .fin-verlauf__achse { display: flex; justify-content: space-between; color: var(--text-3); font-size: var(--fs-label); margin-top: var(--space-1); }
+.fin-konten-ende { align-self: stretch; margin: calc(var(--space-2) * -1) var(--space-1) 0; color: var(--text-2); font-size: var(--fs-small); }

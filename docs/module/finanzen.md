@@ -31,4 +31,6 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       **Feste Posten:** neu Art `umbuchung` (Konto → Konto, zählt nicht als Raus) und `kredit` = Rate von Konto auf Kredit-Konto (Schuld sinkt), Tag im Monat.
       Felder restschuld/zins der Posten ungenutzt. Dateien: uebersicht, ausblick, posten (statt monat, bestand). `sw.js` `v166`.
 - [x] Lukas' Konten und Zahlen per Daten-SQL im Chat (nicht im Repo, Repo ist öffentlich).
+- [x] Kredite als Minus (30.11., Lukas: kein Zugriff, muss abbezahlt werden): Ring-Mitte und Kopf zeigen **Gesamt** = Guthaben − Kredite, darunter „verfügbar“.
+      Ausblick: **Übertrag aus dem Vormonat** (Kachel + erste Zeile), Monatsende verfügbar + gesamt, je Termin „danach … · gesamt …“, Monatsende je Konto inkl. Kredite. Minus mit „−“.
 - [ ] Lukas nennt die einzelnen Positionen (Kredit-Raten, weitere Ausgaben) → eintragen.

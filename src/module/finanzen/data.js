@@ -50,7 +50,8 @@ export const loesche = (tabelle, x) => remove(tabelle, x.id);
 
 export function euro(betrag) {
   const cent = Math.round(Math.abs(betrag) * 100) % 100 !== 0;
-  return betrag.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: cent ? 2 : 0 });
+  const text = Math.abs(betrag).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: cent ? 2 : 0 });
+  return betrag <= -0.005 ? `−${text}` : text;
 }
 export const plusMinus = (betrag) => `${betrag > 0 ? '+' : betrag < 0 ? '−' : '±'} ${euro(Math.abs(betrag))}`;
 export const prozent = (wert) => (wert == null ? '' : `${wert.toLocaleString('de-DE', { maximumFractionDigits: wert < 10 ? 1 : 0 })} %`);

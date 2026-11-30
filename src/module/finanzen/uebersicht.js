@@ -1,4 +1,4 @@
-// Übersicht: Ring aller Konten (Guthaben + Kredite) mit Legende, Netto, Verlauf, Knöpfe Bestandsaufnahme / + Konto.
+// Übersicht: Ring aller Konten (Guthaben + Kredite als Minus) mit Legende, Summe Kredite, Verlauf, Knöpfe Bestandsaufnahme / + Konto.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { list, listRow } from '../../ui/list.js';
@@ -36,8 +36,8 @@ export function uebersichtTeil({ konten, staende, posten }) {
             onClick: () => oeffneKonto(x.k),
           }))),
           el('div', { class: 'fin-netto' }, [
-            el('span', { text: b.zuletzt ? `Netto · Stand ${datumKurz(b.zuletzt)}` : 'Noch keine Bestandsaufnahme' }),
-            el('strong', { text: euro(b.netto) }),
+            el('span', { text: b.zuletzt ? `Kredite (abzuzahlen) · Stand ${datumKurz(b.zuletzt)}` : 'Noch keine Bestandsaufnahme' }),
+            el('strong', { text: euro(-b.schulden) }),
           ]),
         ])
         : el('p', { class: 'app__note', text: 'Leg deine Konten an: Bar, Girokonto, Sparkonto, Depot und Kredite. Dann trägst du per Bestandsaufnahme ein, was drauf ist.' }),

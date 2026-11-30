@@ -58,7 +58,8 @@ function buche(stand, t) {
 }
 
 // Ausblick: ab der letzten Bestandsaufnahme alle Termine bis Ende des Monats durchrechnen.
-// Termine bis zur Aufnahme gelten als erledigt (stecken schon im Stand).
+// Termine bis zur Aufnahme gelten als erledigt (stecken schon im Stand). Übertrag = Stand am Monatsanfang (Ende Vormonat).
+// Kredit-Konten zählen als Minus: Netto = Guthaben − Schulden.
 export function ausblick(daten, monat) {
   const { konten } = daten;
   const b = bestand(konten, daten.staende);
@@ -66,14 +67,16 @@ export function ausblick(daten, monat) {
   const stand = new Map(b.proKonto.map((x) => [x.k.id, x.wert]));
   const kredit = new Set(konten.filter(istKredit).map((k) => k.id));
   const guthaben = () => [...stand].reduce((s, [id, w]) => s + (kredit.has(id) ? 0 : w), 0);
+  const netto = () => [...stand].reduce((s, [, w]) => s + w, 0);
   const liste = [];
   let anfang = null;
+  let anfangNetto = null;
   for (let m = start.slice(0, 7); m <= monat; m = monatPlus(m, 1)) {
-    if (m === monat) anfang = guthaben();
+    if (m === monat) { anfang = guthaben(); anfangNetto = netto(); }
     for (const t of termine(daten, m)) {
       const offen = t.datum > start;
       if (offen) buche(stand, t);
-      if (m === monat) liste.push({ ...t, erledigt: !offen, guthaben: guthaben() });
+      if (m === monat) liste.push({ ...t, erledigt: !offen, guthaben: guthaben(), netto: netto() });
     }
   }
   if (anfang == null) for (const t of termine(daten, monat)) liste.push({ ...t, erledigt: true });
@@ -82,7 +85,7 @@ export function ausblick(daten, monat) {
   const ende = guthaben();
   return {
     liste, rein: summe(['einnahme']), raus: summe(['ausgabe', 'kredit', 'umbuchung']),
-    anfang: anfang ?? b.guthaben, ende, schulden: -[...stand].reduce((s, [id, w]) => s + (kredit.has(id) ? w : 0), 0),
+    anfang: anfang ?? b.guthaben, ende, anfangNetto: anfangNetto ?? b.netto, endeNetto: netto(), schulden: -[...stand].reduce((s, [id, w]) => s + (kredit.has(id) ? w : 0), 0),
     proKonto: konten.map((k) => ({ k, wert: stand.get(k.id) || 0 })), vergangen: anfang == null,
   };
 }

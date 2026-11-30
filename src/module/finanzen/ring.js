@@ -1,5 +1,5 @@
 // Ring (Variante B): alles, was Lukas hat. 100 % = Guthaben + Schulden aller Konten.
-// Guthaben-Konten in Akzent-Abstufungen, Kredit-Konten dunkel. Mitte: Guthaben groß, darunter Schulden.
+// Guthaben-Konten in Akzent-Abstufungen, Kredit-Konten dunkel. Mitte: Gesamt (Kredite als Minus), darunter verfügbar.
 import { el } from '../../ui/dom.js';
 import { euro } from './data.js';
 
@@ -49,15 +49,15 @@ export function ring(teile, b) {
   }
   svg.innerHTML = pfade;
 
-  const minus = b.guthaben < 0;
+  const minus = b.netto < 0;
   const mitte = !gesamt
     ? [el('span', { class: 'fin-ring__label', text: 'Noch leer' })]
     : [
-      el('span', { class: 'fin-ring__label', text: 'Guthaben' }),
-      el('strong', { class: `fin-ring__zahl${minus ? ' fin-ring__zahl--minus' : ''}`, text: euro(b.guthaben) }),
-      b.schulden > 0 && el('span', { class: 'fin-ring__sub', text: `Schulden ${euro(b.schulden)}` }),
+      el('span', { class: 'fin-ring__label', text: 'Gesamt' }),
+      el('strong', { class: `fin-ring__zahl${minus ? ' fin-ring__zahl--minus' : ''}`, text: euro(b.netto) }),
+      el('span', { class: 'fin-ring__sub', text: `verfügbar ${euro(b.guthaben)}` }),
     ];
-  return el('div', { class: 'fin-ring', attrs: { role: 'img', 'aria-label': `Guthaben ${euro(b.guthaben)}, Schulden ${euro(b.schulden)}` } }, [
+  return el('div', { class: 'fin-ring', attrs: { role: 'img', 'aria-label': `Gesamt ${euro(b.netto)}, verfügbar ${euro(b.guthaben)}` } }, [
     svg, el('div', { class: 'fin-ring__mitte' }, mitte),
   ]);
 }
