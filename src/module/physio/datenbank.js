@@ -6,6 +6,7 @@ import { el } from '../../ui/dom.js';
 import { zeigeMarkdown } from '../../ui/markdown.js';
 import { oeffneFlaeche } from './glas-flaeche.js';
 import { norm } from './daten.js';
+import { lernzettelBruecke } from './lernzettel-edits.js';
 
 const ORDNER = new URL('../../../lernzettel/physio/', import.meta.url);
 const datum = (d) => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -72,6 +73,7 @@ export function oeffneDatenbank({ ausBubble, signal }) {
       } catch { offline.textContent = 'Fehler – nochmal'; }
     });
     feld.hidden = true;
+    lernzettelBruecke();
     const rahmen = el('iframe', { class: 'lernzettel-app', attrs: { src: new URL(z.html, ORDNER).href, title: z.titel } });
     liste.replaceChildren(el('div', { class: 'lernzettel-app__leiste' }, [zurueck, offline]), rahmen);
   }

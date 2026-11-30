@@ -378,3 +378,5 @@ Eintrag „Meine Lernzettel (komplett)“ in `lernzettel/physio/index.json` (Fel
 (`lernzettel/physio/app/`: Lernzettel, Zusammenhänge, Quiz, Großer Test, Karteikarten) als iframe in `datenbank.js`.
 Bearbeiten per `assets/edit.js` (localStorage). „⬇ Offline speichern“ lädt alle Dateien aus `app/dateien.json` in den Cache.
 Aktualisieren: im Projekt `lernzettel` `tools/sync-system0.sh`, dann hier committen + pushen. Quellen-PDFs (57 MB) werden nicht kopiert.
+**Änderungen an Lernzetteln (30.11.2026, `sw.js` `v163`):** ✏️ in der App speichert über `lernzettel-edits.js` (Brücke `parent.lzSpeicher`)
+in Tabelle `lernzettel_edits` (Migration 026, einmal im SQL-Editor ausführen) → synchron auf Mac und iPhone. Ohne Migration: Fehler 404 im Abgleich, Bearbeiten geht trotzdem lokal.
