@@ -6,7 +6,7 @@
 const TAB_REIHENFOLGE = ['heute', 'todos', 'kalender', 'training'];
 const TAB_PLAETZE = 5;
 const ABSCHNITTE = [
-  { titel: 'ALLTAG', ids: ['heute', 'kalender', 'todos', 'routinen'] },
+  { titel: 'ALLTAG', ids: ['heute', 'kalender', 'todos', 'routinen', 'finanzen'] },
   { titel: 'KÖRPER & KOPF', ids: ['physio', 'training', 'pyramide', 'ziele', 'gewohnheiten', 'quiz', 'buecher', 'insta'] },
 ];
 

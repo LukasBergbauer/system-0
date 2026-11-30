@@ -55,6 +55,7 @@ Nach jeder Änderung kommt das Ereignis `daten` mit `{ table }` (`src/core/event
 | Bücher | `buecher` (titel, autor, status, cover, zusammenfassung als Markdown) |
 | Insta | `insta_ideen`, `insta_posts` (datum, caption, hashtags, status) |
 | Pyramide | `pyramiden` (titel, art dauerhaft/tag, tag, ebenen text[] – Index 0 = unten, reihenfolge) – in `026_pyramiden.sql` |
+| Finanzen | `finanz_posten` (titel, art einnahme/ausgabe/kredit, betrag €/Monat, reihenfolge) – in `028_finanzen.sql` |
 | Mitteilungen | `push_abos` (endpoint, p256dh, auth, geraet; id = Hash des endpoint), `erinnerungen` (zeit, titel, text, ziel, gesendet_am; id = Hash aus Quelle + Zeit) – in `020_erinnerungen.sql`. Die App plant (`src/core/erinnerungen.js`), die Edge Function `erinnerungen` schickt (pg_cron jede Minute) |
 
 ## Speicher

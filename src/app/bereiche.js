@@ -13,6 +13,7 @@ import '../module/gewohnheiten/index.js';
 import '../module/wissen/index.js';
 import '../module/buecher/index.js';
 import '../module/insta/index.js';
+import '../module/finanzen/index.js';
 import { einstellungenBereich } from './einstellungen.js';
 import { mehrBereich } from './mehr.js';
 

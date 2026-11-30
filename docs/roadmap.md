@@ -26,6 +26,10 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 - [x] 5. Abschluss-Prüfung: im Browser (Mac + iPhone-Breite) alle Module durchklicken, Animationen auf Ruckeln prüfen (Dauer, Einblenden, Übergänge), ALLE Funktionen testen (anlegen, abhaken, bearbeiten, löschen, Sync), Fehler beheben, Ergebnis in Chat + Doku. [Sonnet, mittel]
       Stand 25.11.: Vorschau (`tests/vorschau.html`) Mac + iPhone-Breite: alle 13 Seiten laden, kein Überlauf, keine Konsolenfehler; To-do anlegen/abhaken/bearbeiten/löschen ok. Animationen ≤ 420 ms, nur Seitenleiste + Routinen-Balken animieren Breite (bewusst), 2 Unschärfe-Elemente. Lukas: Login/Sync, Scrollen und Routinen/Training/Ziele mit echten Daten auf dem iPhone ansehen; Migration 019 ausführen.
 
+## Einzelaufgabe – Finanzen (30.11.2026)
+- [x] Modul „Finanzen“: Ring (Variante B) mit Einnahmen, Ausgaben, Krediten, Rest (`docs/module/finanzen.md`, Migration 028).
+      Lukas: 028 ausführen.
+
 ## Einzelaufgabe – HYROX-Plan (30.11.2026)
 - [x] Plan 29.11.–12.12. übernommen: Plan-Einheiten mit Datum (Migration 027), Hinweise je Schritt, Ganztags-Termine per SQL.
       02.12. ergänzt: SkiErg 2 × 250 m, Sled Push/Pull je 4 × 12,5 m (Zusatz-SQL nach dem Daten-SQL).
