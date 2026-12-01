@@ -1,13 +1,20 @@
 /* Modul „Bücher“: Cover-Raster, Vollbild (Leseansicht + Bearbeiten), Editor. Nur Werte aus tokens.css. */
-.buecher { display: flex; flex-direction: column; align-items: flex-start; gap: var(--luft); }
-.buecher__liste { width: 100%; }
-.buecher__raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--luft) var(--space-4); }
-.buch-kachel { display: flex; flex-direction: column; gap: var(--space-1); cursor: pointer; transition: transform 200ms var(--ease); }
-@media (hover: hover) { .buch-kachel:hover .buch-cover { box-shadow: var(--schatten-hoch); } }
-.buch-kachel:active { transform: scale(.98); }
-.buch-kachel__cover, .buch-kopf__cover { position: relative; margin-bottom: var(--space-2); }
-.buch-kachel__auf { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-klein); }
-.buch-kachel .buch-cover { width: 100%; }
+.buecher { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); }
+.buecher > .btn { align-self: flex-start; }
+.buch-kopf__cover { position: relative; margin-bottom: var(--space-2); }
+/* Muster C: Band mit großem Cover, Zeilen mit Cover-Plättchen, Cover-Reihe „Will lesen“ */
+.buch-band__kopf { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.buch-band .buch-cover { width: 72px; flex: none; }
+.buch-band .tband__text small { opacity: .75; }
+.buch-zeile .tcock__ico { height: 60px; padding: 0; background: none; overflow: visible; }
+.buch-zeile .buch-cover { width: 40px; height: 60px; box-shadow: 0 2px 6px rgba(0,0,0,.16); }
+.buch-zeile .buch-cover--leer { padding: 3px; font-size: 8px; }
+.buch-regal { display: flex; gap: var(--space-3); overflow-x: auto; padding: var(--space-1) var(--space-1) var(--space-2); margin: 0 calc(-1 * var(--space-1)); scrollbar-width: none; }
+.buch-regal__buch { flex: none; width: 92px; display: flex; flex-direction: column; gap: var(--space-1); padding: 0; font: inherit; font-size: var(--fs-small);
+  font-weight: 600; color: var(--text); text-align: left; background: none; border: 0; cursor: pointer; transition: transform 200ms var(--ease); }
+.buch-regal__buch:active { transform: scale(.97); }
+.buch-regal__buch > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buch-regal .buch-cover { width: 100%; }
 
 /* Seiten-Kreis unten rechts am Cover */
 .buch-kreis { position: absolute; right: calc(-1 * var(--space-2)); bottom: calc(-1 * var(--space-2)); display: grid; place-items: center;
@@ -38,8 +45,6 @@
 blockquote.buch-notiz__text { padding-left: var(--space-4); border-left: 2px solid var(--accent); font-style: italic; font-size: var(--fs-title); line-height: 1.5; }
 .buch-seiten-feld--klein { flex: 0 0 110px; }
 .buch-notiz-feld { width: 100%; margin-top: var(--space-3); padding: var(--space-3); min-height: 160px; resize: vertical; font: inherit; line-height: 1.55; }
-.buch-kachel__titel { font-weight: 600; line-height: 1.25; }
-.buch-kachel small { color: var(--text-2); font-size: var(--fs-small); }
 
 /* Cover: Buchformat 2:3, leicht gerundet; ohne Bild ein ruhiges Glasfeld mit Titel */
 .buch-cover { display: block; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-klein); box-shadow: var(--schatten); background: var(--surface-2); transition: box-shadow var(--duration) var(--ease); }
@@ -107,6 +112,5 @@ blockquote.buch-notiz__text { padding-left: var(--space-4); border-left: 2px sol
   background: none; border: 0; resize: none; overflow: hidden; outline: none; }
 
 @media (max-width: 600px) {
-  .buecher__raster { grid-template-columns: repeat(2, 1fr); }
   .buch-kopf .buch-cover { width: 104px; }
 }

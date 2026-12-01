@@ -1,4 +1,4 @@
-// Physio-Datenbank (Knopf „Datenbank“ unter dem Kosmos): Vault mit Lernzetteln, unabhängig von der Mindmap.
+// Physio-Datenbank (Startseite, Zeile „Lernzettel“): Vault mit Lernzetteln, unabhängig von der Mindmap.
 // Lernzettel sind Markdown-Dateien in lernzettel/physio/, Liste in lernzettel/physio/index.json
 // ([{ datei, titel, kurz, thema, datum }], neueste oben). Claude Code legt sie über den Prompt „Lernzettel → Physio“ an.
 // Offline: sw.js merkt sich jede geladene Datei (Netz zuerst, sonst Cache).

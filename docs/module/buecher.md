@@ -9,6 +9,10 @@
 ## Stand „Klar“ (24.11.2026)
 - Cover-Raster ohne Kartenrahmen: Cover mit Schatten, darunter Titel/Autor; Seiten-Kreis weiß.
 
+## Stand Listen-Kriterien (01.12.2026, Muster C)
+- Kein Umschalter mehr: erstes „Lese gerade“ als dunkles Band mit großem Cover, Seite, „✎ Seite“ und Stück-Balken; weitere als Zeilen mit %.
+  „Will lesen“ als wischbare Cover-Reihe, „Gelesen“ als Zeilen (Cover-Plättchen, Sterne). „+ Buch“ legt „Will lesen“ an.
+
 ## Stand
 - [x] Erste Fassung (09.11.2026). Migration `015_buecher.sql` (Tabelle `buecher`, Bucket `buch-cover`); `sw.js` `v67`. Router-id `buecher`, Ordner `src/module/buecher/`:
       `data.js` (Laden/Speichern, Cover-Datei `buch-cover/<user>/<id>-<zeit>.jpg`), `cover.js` (verkleinern 600 px, Open-Library-Suche ohne Key),

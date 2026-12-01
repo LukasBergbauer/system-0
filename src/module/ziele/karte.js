@@ -1,12 +1,15 @@
-// Karte eines Bereichs: Name, Vision, Ziele (aktiv/pausiert) mit Balken, erreichte eingeklappt, „+ Ziel“.
+// Karte eines Bereichs: Name, Vision, Schritte (aktiv/pausiert) als Zeilen mit Affirmationen, erreichte eingeklappt, „+ Schritt“.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { symbol } from '../../ui/symbol.js';
+import { zeile as tzeile } from '../../ui/zeile.js';
 import { fortschritt } from './data.js';
+import { speichereAff } from './affirmationen.js';
 
 const DATUM = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' });
 
-// Schritt als Block: Zeile (öffnet den Schritt) und darunter seine Affirmationen (antippen → bearbeiten).
+// Schritt als Block (Listen-Kriterien): Zeile mit Fortschritt im Plättchen (öffnet den Schritt), darunter seine Affirmationen
+// als Zeilen; antippen → bearbeiten, Kreis rechts = „auf Heute“ an/aus.
 function zeile(z, onZiel, onAff) {
   const erledigt = z.schritte.filter((s) => s.erledigt_am).length;
   const sub = [
@@ -14,18 +17,12 @@ function zeile(z, onZiel, onAff) {
     z.zieldatum && `bis ${DATUM.format(new Date(`${z.zieldatum}T12:00`))}`,
     z.schritte.length ? `${erledigt} / ${z.schritte.length} Teilschritte` : 'noch keine Teilschritte',
   ].filter(Boolean).join(' · ');
-  const knopf = el('button', { class: 'ziel-zeile', attrs: { type: 'button' }, on: { click: () => onZiel(z) } }, [
-    el('span', { class: 'ziel-zeile__titel', text: z.titel || 'Ohne Titel' }),
-    el('small', { text: sub }),
-    z.status !== 'erreicht' && el('span', { class: 'routine__balken', attrs: { 'aria-hidden': 'true' } }, [
-      el('i', { attrs: { style: `width:${fortschritt(z) * 100}%` } }),
-    ]),
-  ]);
-  return el('div', { class: `ziel-block ziel-block--${z.status}` }, [
-    knopf,
-    ...z.affirmationen.map((a) => el('button', {
-      class: `ziel-aff${a.aktiv ? '' : ' ziel-aff--aus'}`, attrs: { type: 'button' }, on: { click: () => onAff(z, a) },
-    }, [symbol('affirmation'), el('span', { text: a.text })])),
+  return el('div', { class: `ziel-block ziel-block--${z.status} tzeilen` }, [
+    tzeile({ ico: z.status === 'erreicht' ? '✓' : `${Math.round(fortschritt(z) * 100)} %`, titel: z.titel || 'Ohne Titel', sub, onOpen: () => onZiel(z) }),
+    ...z.affirmationen.map((a) => tzeile({
+      ico: symbol('affirmation'), titel: a.text, sub: a.aktiv ? 'auf Heute' : 'nicht auf Heute', status: a.aktiv ? 'ja' : 'offen',
+      onOpen: () => onAff(z, a), onStatus: () => speichereAff({ id: a.id, aktiv: !a.aktiv }),
+    })),
   ]);
 }
 

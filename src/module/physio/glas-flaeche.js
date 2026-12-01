@@ -1,5 +1,5 @@
-// Glas-Fläche (Kugel in der Mitte antippen): wächst als Kreis aus der Kugel über den ganzen Bildschirm,
-// schrumpft beim Schließen zurück hinein. Raus: „‹ Kosmos“, Esc oder Zurück-Wischen (eigener Verlaufseintrag).
+// Glas-Fläche (Kachel/Zeile der Startseite antippen): wächst als Kreis aus dem Knopf über den ganzen Bildschirm,
+// schrumpft beim Schließen zurück hinein. Raus: „‹ Physio“, Esc oder Zurück-Wischen (eigener Verlaufseintrag).
 // Glas-Unschärfe erst nach dem Aufgehen (tief--ruhig), damit der Kreis flüssig wächst. Stile: physio-tiefe.css.
 // const f = oeffneFlaeche({ name, ausBubble, inhalt, signal }); f.ende = AbortSignal (zu); f.schliessen()
 import { el } from '../../ui/dom.js';
@@ -13,7 +13,7 @@ export function oeffneFlaeche({ name, ausBubble, inhalt, signal }) {
   offen = true;
   const ende = new AbortController();
   const kennung = crypto.randomUUID();
-  const zurueck = el('button', { class: 'tief__zurueck', text: '‹ Kosmos', attrs: { type: 'button' } });
+  const zurueck = el('button', { class: 'tief__zurueck', text: '‹ Physio', attrs: { type: 'button' } });
   const flaeche = el('div', { class: 'tief tief--erst', attrs: { role: 'dialog', 'aria-label': name } }, [
     el('div', { class: 'tief__innen' }, [zurueck, ...inhalt]),
   ]);

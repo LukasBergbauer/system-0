@@ -1,5 +1,5 @@
-// Schwebende Notiz (Notizen-Fenster → „Im Kosmos“): klein über dem Kosmos, am Griff verschiebbar,
-// Text direkt bearbeitbar, × schließt. Liegt über Kosmos und Glas-Flächen (z. B. Verknüpfen),
+// Schwebende Notiz (Notizen-Fenster → „Schweben“): klein über der Seite, am Griff verschiebbar,
+// Text direkt bearbeitbar, × schließt. Liegt über Seite und Glas-Flächen (z. B. Verknüpfen),
 // damit man mit der Notiz weiterarbeiten kann. Immer nur eine; Notiz + Platz merkt sich das Gerät.
 import { el } from '../../ui/dom.js';
 import { save } from '../../core/store.js';
@@ -54,7 +54,7 @@ export function schwebeNotiz(n, signal, platz = { x: innerWidth - 256, y: 150 })
   schreib({ id: n.id, platz });
 }
 
-// Beim Öffnen des Kosmos: zuletzt schwebende Notiz wieder zeigen (falls noch da).
+// Beim Öffnen von Physio: zuletzt schwebende Notiz wieder zeigen (falls noch da).
 export async function schwebeGemerkte(signal) {
   const w = lies();
   if (!w) return;

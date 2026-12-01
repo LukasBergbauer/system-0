@@ -18,6 +18,15 @@ Vorgezogen nach Phase 1 (Datenbank + Mindmap), **Phase 5** (Lernpfade). Notion g
 - Kosmos und Mindmap bleiben (Bedienung von Lukas als „sehr gut“ bestätigt). Pfad-Zeile auf der Startebene ausgeblendet,
   „Lücken · N“ steht neben Suche und Notizen. iPhone: Suchzeile passt, keine seitliche Überbreite mehr (`.shell__main` `overflow-x: clip`).
 
+## Stand „Pfad + Als Nächstes“ (01.12.2026, ersetzt Kosmos und Kugel-Karte)
+- Startseite (`view.js`): dunkles Band „Dein Pfad“ (zuletzt gegangene Punkte, „Weiter ›“), „Als Nächstes“ (Nachbarn, die im Pfad fehlen, „über X“),
+  Suchfeld (öffnet Overlay-Suche), Bereiche als Kacheln mit Anzahl (→ `tiefe.js`), Balken „Lernzettel · Notizen · Lücken“, „+ Neuer Punkt“, „Bereiche bearbeiten“.
+- Punkt (`punkt.js`, im Overlay statt Fokus-Karte): Pfad oben (antippen = zurück), großer Name + „✎ Bearbeiten“ (→ `eintrag.js`),
+  „Weiter zu“ (verknüpfte Punkte nicht im Pfad, nach Art sortiert, Unterzeile = Notiz der Verknüpfung), „Schon gesehen“ eingeklappt, „+ Verknüpfen“.
+  Zeile lange drücken/Rechtsklick → `verbindung.js` (Modal: Notiz, Lösen).
+- Pfad als Einstellung `physio_pfad` ({ ids (max. 8), zeit }), aus der Suche beginnt er neu. Lernpfad-Modus entfällt.
+- Entfernt: `kosmos.js`, `fokus.js`, `fokus-layout.js`, `knoten.js`, `gleiten.js`, `wabbeln.js`, `tipps.js`, `lernpfad.js`, CSS `physio-kosmos/-karte/-baelle/-pfad.css`.
+
 ## Stand
 **Erste Fassung fertig (05.11.2026).** Teile a bis e und g (Bilder) gebaut und von Lukas auf iPhone und Mac geprüft;
 Gleiten fühlt sich nach dem Umbau (`gleiten.js`) „sehr gut“ an. Teil f (Feinschliff) wird nicht mehr als eigener Block

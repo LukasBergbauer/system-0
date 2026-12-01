@@ -3,7 +3,7 @@
 // damit Geräte die neue Fassung laden.
 // Supabase-Anfragen (Daten, Login) werden nie gecacht.
 
-const VERSION = 'v177';
+const VERSION = 'v178';
 const CACHE = `system0-${VERSION}`;
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
 // Auf dem eigenen Mac (localhost) immer zuerst das Netz fragen, damit Änderungen sofort sichtbar sind.
@@ -129,6 +129,7 @@ const APP_FILES = [
   './src/module/ziele/kennzahlen.js',
   './src/module/ziele/data.js',
   './src/module/ziele/view.js',
+  './src/module/ziele/aff-band.js',
   './src/module/ziele/karte.js',
   './src/module/ziele/bereich.js',
   './src/module/ziele/ziel.js',
@@ -208,7 +209,6 @@ const APP_FILES = [
   './src/module/physio/index.js',
   './src/module/physio/kennzahlen.js',
   './src/module/physio/view.js',
-  './src/module/physio/kosmos.js',
   './src/module/physio/tiefe.js',
   './src/module/physio/datenbank.js',
   './src/module/physio/lernzettel-edits.js',
@@ -218,19 +218,13 @@ const APP_FILES = [
   './src/module/physio/luecken.js',
   './src/module/physio/verbindung.js',
   './src/module/physio/schwebend.js',
-  './src/module/physio/wabbeln.js',
-  './src/module/physio/lernpfad.js',
   './src/module/physio/daten.js',
   './src/module/physio/arten.js',
   './src/module/physio/overlay.js',
   './src/module/physio/suche.js',
   './src/module/physio/anlegen.js',
   './src/module/physio/mindmap-inhalt.js',
-  './src/module/physio/fokus.js',
-  './src/module/physio/tipps.js',
-  './src/module/physio/fokus-layout.js',
-  './src/module/physio/knoten.js',
-  './src/module/physio/gleiten.js',
+  './src/module/physio/punkt.js',
   './src/module/physio/mm-verlauf.js',
   './src/module/physio/verknuepfen.js',
   './src/module/physio/eintrag.js',
@@ -240,14 +234,10 @@ const APP_FILES = [
   './src/module/physio/galerie.js',
   './src/module/physio/bild-gross.js',
   './src/styles/physio-bilder.css',
-  './src/styles/physio-baelle.css',
-  './src/styles/physio-kosmos.css',
   './src/styles/physio-tiefe.css',
-  './src/styles/physio-pfad.css',
   './src/styles/physio-bereiche.css',
   './src/core/dateien.js',
   './src/styles/physio-eintrag.css',
-  './src/styles/physio-karte.css',
   './src/styles/physio.css',
   './src/core/router.js',
   './src/app/abgleich-kachel.js',

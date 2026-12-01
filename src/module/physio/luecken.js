@@ -1,6 +1,6 @@
-// Lücken finden (Kosmos, Physio in der Mitte, Knopf „Lücken“): zeigt, wo in der Datenbank noch etwas fehlt.
+// Lücken finden (Startseite, Zeile „Lücken“): zeigt, wo in der Datenbank noch etwas fehlt.
 // Gruppen: ohne Verknüpfung, ohne Inhalt (nur Titel), Krankheitsbild/Muskel ohne verknüpfte Übung.
-// Punkt antippen → Fenster zu, Ball fliegt im Kosmos in die Mitte (hin(id)).
+// Punkt antippen → Fenster zu, Punkt öffnet sich (hin(id)).
 import { el } from '../../ui/dom.js';
 import { art } from './arten.js';
 import { nachbarn } from './daten.js';

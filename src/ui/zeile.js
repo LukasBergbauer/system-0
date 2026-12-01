@@ -29,3 +29,15 @@ export function zeile({ tag, ico, titel, sub, status = 'offen', onOpen, onStatus
     onStatus && statusKnopf(status, onStatus),
   ]);
 }
+
+// Aufklapp-Zeile: Plättchen, Titel + Text, rechts Pille und Pfeil ›; antippen ruft onKlapp (Aufrufer merkt sich „auf“
+// und zeichnet neu). detail = Elemente unter der Zeile, nur wenn auf. Stil `.tue` in zeile.css.
+export const klappZeile = ({ ico, titel, sub, rechts, auf, onKlapp, detail = [] }) => el('div', { class: `tue${auf ? ' tue--auf' : ''}` }, [
+  el('button', { class: 'tue__kopf', attrs: { type: 'button', 'aria-expanded': String(!!auf) }, on: { click: onKlapp } }, [
+    plaettchen(ico),
+    el('span', { class: 'list__text' }, [el('span', { class: 'list__title', text: titel }), sub && el('span', { class: 'list__sub', text: sub })]),
+    pille(rechts),
+    el('span', { class: 'tue__pfeil', text: '›', attrs: { 'aria-hidden': 'true' } }),
+  ]),
+  auf && el('div', { class: 'tue__detail' }, detail),
+]);

@@ -1,6 +1,6 @@
-// Innenansicht eines Bereichs (Kosmos, Bereichs-Kugel in der Mitte antippen): Glas-Fläche (glas-flaeche.js)
+// Innenansicht eines Bereichs (Startseite, Bereichs-Kachel antippen): Glas-Fläche (glas-flaeche.js)
 // mit Suchfeld, allen Einträgen des Bereichs als Glas-Karten und Anlegen.
-// Eintrag antippen → Mindmap mit ihm in der Mitte (bei Regionen als Lernpfad, lernpfad.js).
+// Eintrag antippen → Punkt-Ansicht (Overlay) mit ihm.
 import { el } from '../../ui/dom.js';
 import { on } from '../../core/events.js';
 import { art as artVon } from './arten.js';
@@ -28,7 +28,7 @@ export function oeffneTiefe({ art, ausBubble, eintraege, signal }) {
     const da = alle.find((e) => norm(e.titel) === norm(t));
     oeffne(da ?? await neuerEintrag(art, t));
   }
-  const oeffne = (e, knopf) => oeffneMindmap({ ausKnopf: knopf, signal, mitteId: e.id, lernpfad: art === 'region' });
+  const oeffne = (e, knopf) => oeffneMindmap({ ausKnopf: knopf, signal, mitteId: e.id });
 
   function zeichne() {
     const text = feld.value.trim();

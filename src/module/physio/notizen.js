@@ -1,6 +1,6 @@
-// Schnell-Notizen (Kosmos, Knopf „Notizen“ oben): Glas-Fläche mit Feld zum schnellen Notieren und allen Notizen,
+// Schnell-Notizen (Startseite, Zeile „Notizen“): Glas-Fläche mit Feld zum schnellen Notieren und allen Notizen,
 // neueste zuerst. Notizen bleiben, bis Lukas sie löscht; Text direkt bearbeitbar (speichert beim Verlassen des Felds).
-// „Im Kosmos“ → Fenster zu, Notiz schwebt klein über dem Kosmos (schweben(n), siehe schwebend.js).
+// „Schweben“ → Fenster zu, Notiz schwebt klein über der Seite (schweben(n), siehe schwebend.js).
 // Tabelle physio_notizen (text), Migration 022.
 import { el } from '../../ui/dom.js';
 import { on } from '../../core/events.js';
@@ -42,7 +42,7 @@ export function oeffneNotizen({ ausBubble, signal, schweben }) {
     });
     const weg = el('button', { class: 'bereich__knopf', text: 'Löschen', attrs: { type: 'button' } });
     weg.addEventListener('click', () => confirm('Notiz löschen?') && remove(NOTIZEN, n.id));
-    const hin = el('button', { class: 'bereich__knopf', text: 'Im Kosmos', attrs: { type: 'button' } });
+    const hin = el('button', { class: 'bereich__knopf', text: 'Schweben', attrs: { type: 'button' } });
     hin.addEventListener('click', () => { f.schliessen(); schweben({ ...n, text: t.feld.value.trim() || n.text }); });
     const fuss = el('div', { class: 'bereich__knoepfe notiz__fuss' }, [el('span', { text: datum(n.created_at) }), el('span', { class: 'bereich__knoepfe' }, [hin, weg])]);
     return el('div', { class: 'notiz' }, [t, fuss]);

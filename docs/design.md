@@ -22,7 +22,8 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - Zeitfolge: Nächstes oben (morgen, dann heute), Späteres in schmalem Balken zum Aufklappen, darunter Vergangenes.
 - Lange Listen nach Gruppen mit Anzahl; Pfeil › klappt Details auf (Zahlen, Verlauf, „Öffnen ›“).
 - Bausteine: `src/ui/zeile.js` (`zeile`, `statusKnopf`, `plaettchen`, `pille`, `DM`), Stil `zeile.css`. Gemeinsam dort auch `.tband` (dunkles Band), `.tstuecke`, `.tmehr` (Balken „N weitere ▾“), `.tzeilen-karte`.
-  Genutzt in Training, Heute, Kalender, To-dos, Routinen, Gewohnheiten.
+  `klappZeile` = Zeile mit Pfeil ›, der Details aufklappt (Stil `.tue`). Genutzt in Training, Heute, Kalender, To-dos, Routinen, Gewohnheiten,
+  Physio, Wissen-Quiz, Bücher, Visionen (Affirmationen).
 
 ## Frühere Richtungen (abgelöst)
 - „Klar“ (24.11.2026): Papier, weiße Karten ohne Unschärfe, Akzent nur sparsam – wirkte zu flach/grau. Stand im Git-Verlauf (Commits 840686b–b63cdaf).
@@ -87,7 +88,7 @@ Jede Datei liefert eine Funktion, die ein fertiges Element zurückgibt. Ansehen:
 | `kachel.js` | `kacheln([…])`, `kachel({ symbol, titel, wert, text, gross, onClick, children })` | Kacheln im 2er-Raster; klein = Symbol oben, `gross` = ganze Breite mit Symbol links; Symbol im leisen Kreis (38 px), `titel` als Label, `wert` groß (26 px, 600), `text` klein; antippbar = Schatten wächst beim Drüberfahren; Zustände `kachel--laeuft` (Symbol dreht), `kachel--warn` |
 | `chips.js` | `chips({ items, active, onChange, aktionen })` | waagrechte Kapsel-Leiste (wischbar); gewählt = Akzent gefüllt; `aktionen` = gestrichelte Chips, die nur etwas auslösen |
 | `abschnitt.js` | `abschnitt({ titel, zahl, symbol, tag })` | Abschnitts-Überschrift als schlichte Zeile (Symbol, Label, Zahl rechts), kein Kasten (`schrift.css`) |
-| `zeile.js` | `zeile({ ico \| tag, titel, sub, status, onOpen, onStatus, start, dauer, wert, klasse })`, `statusKnopf`, `plaettchen`, `pille` | Listenzeile nach den Listen-Kriterien; Kreis nur mit `onStatus`; `klasse: 'tzeile--karte tzeile--heute'` = dunkle Karte (in `.tkarten`), Zeilen in `.tzeilen` mit Trennlinie (`zeile.css`) |
+| `zeile.js` | `zeile({ ico \| tag, titel, sub, status, onOpen, onStatus, start, dauer, wert, klasse })`, `statusKnopf`, `plaettchen`, `pille`, `klappZeile` | Listenzeile nach den Listen-Kriterien; Kreis nur mit `onStatus`; `klasse: 'tzeile--karte tzeile--heute'` = dunkle Karte (in `.tkarten`), Zeilen in `.tzeilen` mit Trennlinie (`zeile.css`) |
 | `symbol.js` | `symbol(name)` | dünnes Linien-Symbol (24 px, Textfarbe), z. B. `heute`, `todos`, `einstellungen`, `mehr`, `abgleich`, `export`, `konto`, `physio`, `suche` |
 
 Navigation (`src/app/nav.js`, Stil `nav.css`): iPhone = schwebende Kapsel unten (einzige Stelle mit Unschärfe neben Fenstern/Popovern), nur Symbole.

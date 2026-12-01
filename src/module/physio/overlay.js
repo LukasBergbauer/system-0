@@ -1,7 +1,7 @@
 // Mindmap-Overlay: Vollbild-Fläche im Glas-Look, die sich aus dem angetippten Knopf heraus öffnet
 // (Kreis wächst vom Knopf aus) und beim Schließen wieder dorthin zurückschrumpft.
 // Schließen: ✕, Esc, oder Zurück-Wischen/-Taste vor dem ersten Schritt (Verlauf: mm-verlauf.js).
-// Inhalt (Suche, Fokus-Karte, Liste, Verlauf): mindmap-inhalt.js.
+// Inhalt (Suche, Punkt mit Pfad, Bearbeiten, Verlauf): mindmap-inhalt.js.
 import { el } from '../../ui/dom.js';
 import { symbol } from '../../ui/symbol.js';
 import { on } from '../../core/events.js';
@@ -14,8 +14,8 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 let offen = null; // höchstens ein Overlay gleichzeitig
 
 // ausKnopf = Element, aus dem sich das Overlay öffnet (Mittelpunkt der Animation).
-// mitteId = gleich mit der Fokus-Karte dieses Punkts starten (statt mit der Suche); lernpfad = von dort als Lernpfad.
-export function oeffneMindmap({ ausKnopf, signal, mitteId, lernpfad, ansicht } = {}) {
+// mitteId = gleich mit diesem Punkt starten (statt mit der Suche); pfad = ids bis dorthin (Startseite „Weiter ›“).
+export function oeffneMindmap({ ausKnopf, signal, mitteId, pfad, ansicht } = {}) {
   if (offen) return;
   const ende = new AbortController(); // endet beim Schließen
 
@@ -23,14 +23,14 @@ export function oeffneMindmap({ ausKnopf, signal, mitteId, lernpfad, ansicht } =
     el('button', { class: `mm__knopf ${klasse}`, attrs: { type: 'button', 'aria-label': label } }, inhalt);
   const zurueckKnopf = leistenKnopf('mm__zurueck', 'Suche');
   const sucheKnopf = leistenKnopf('mm__suchen', symbol('suche'), 'Suchen');
-  const zu = leistenKnopf('mm__zu', '✕', 'Mindmap schließen');
+  const zu = leistenKnopf('mm__zu', '✕', 'Schließen');
   zu.addEventListener('click', () => schliessen());
-  const inhalt = mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId, lernpfad, ansicht });
+  const inhalt = mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId, pfad, ansicht });
 
-  const dialog = el('dialog', { class: 'mm', attrs: { 'aria-label': 'Mindmap' } }, [
+  const dialog = el('dialog', { class: 'mm', attrs: { 'aria-label': 'Physio' } }, [
     el('div', { class: 'mm__leiste' }, [
       zurueckKnopf,
-      el('p', { class: 'marke mm__marke', text: 'Mindmap' }),
+      el('p', { class: 'marke mm__marke', text: 'Physio' }),
       el('div', { class: 'mm__rechts' }, [sucheKnopf, zu]),
     ]),
     inhalt.element,

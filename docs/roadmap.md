@@ -51,3 +51,7 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 
 ## Einzelaufgabe – To-dos, Routinen, Gewohnheiten nach Listen-Kriterien (01.12.2026)
 - [x] Muster gewählt: To-dos B, Routinen B, Gewohnheiten C. Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v177.
+
+## Einzelaufgabe – Physio, Wissen, Bücher, Affirmationen nach Listen-Kriterien (01.12.2026)
+- [x] Muster gewählt: Bücher C, Quiz A, Physio neu „Pfad + Als Nächstes“ (Kosmos entfernt), Affirmationen „Großes Zitat“ rotierend.
+      Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v178. Lukas: auf Geräten ansehen.

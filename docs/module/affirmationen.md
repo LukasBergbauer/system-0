@@ -11,6 +11,10 @@ Tabelle `affirmationen` und Migration 012 unverändert. Heute-Karte „Affirmati
 ## Stand „Klar“ (24.11.2026)
 - „Vorschlag aus dem Warum“: beginnt das Warum mit „Weil“, steht es nicht mehr doppelt („weil weil“).
 
+## Stand Affirmationen groß + rotierend (01.12.2026)
+- Visionen oben: `aff-band.js` zeigt aktive Affirmationen aktiver Schritte groß im dunklen Band (großes „““, Zeitbalken), wechselt alle 6 s, antippen = nächste.
+- In der Bereichs-Karte: Schritt als Zeile (Fortschritt % im Plättchen), Affirmationen als Zeilen, Kreis rechts = „auf Heute“ an/aus.
+
 ## Stand
 **Erste Fassung (09.11.2026).** Migration `012_affirmationen.sql`; `sw.js` `v54`.
 - Daten (`data.js`): `affirmationen` (lebensziel_id, text, aktiv, reihenfolge). Liest `lebensziele`/`ziel_bereiche` nur roh.

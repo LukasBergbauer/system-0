@@ -1,4 +1,4 @@
-// Bereiche bearbeiten (Kosmos, Kugel „Physio“ in der Mitte antippen): die Bälle, die direkt um Physio liegen.
+// Bereiche bearbeiten (Startseite, „Bereiche bearbeiten“): die Bereiche (Kacheln) von Physio.
 // Je Bereich eine Glas-Karte: Name des Balls (Mehrzahl), Name eines Eintrags (Einzahl), Felder (eine Zeile je Feld),
 // nach oben schieben, löschen (nur leere Bereiche). Unten neuen Bereich anlegen. Speichert beim Verlassen eines Felds.
 // Felder behalten ihren Schlüssel, solange die Bezeichnung gleich bleibt; Werte umbenannter Felder bleiben im Eintrag erhalten.

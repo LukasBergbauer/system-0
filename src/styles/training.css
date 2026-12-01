@@ -124,18 +124,5 @@
   text-transform: uppercase; color: var(--accent-ink); background: var(--akzent-flaeche); }
 .tplankopf__pille--aus { color: var(--text-2); background: var(--surface-2); }
 
-/* Übungen nach Gruppen (Muster A): Zeile bzw. Pfeil klappt Zahlen, Linie und „Öffnen ›“ auf */
-.tue + .tue { border-top: 1px solid var(--line, rgba(0,0,0,.07)); }
-.tue__kopf { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-2) 0; font: inherit; color: inherit;
-  text-align: left; background: none; border: 0; cursor: pointer; }
-.tue__kopf .tcock__ico { color: var(--text); background: #fff; box-shadow: var(--schatten); }
-.tue__pfeil { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: var(--fs-title);
-  color: var(--text-2); background: var(--surface-2); transition: transform var(--duration) var(--feder); }
-.tue--auf .tue__pfeil { transform: rotate(90deg); color: var(--accent-ink); background: var(--akzent-flaeche); }
-.tue__detail { display: flex; flex-direction: column; gap: var(--space-2); padding: 0 0 var(--space-3) calc(40px + var(--space-3)); }
-.tue__zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
-.tue__zahl { display: flex; flex-direction: column; min-width: 0; padding: var(--space-2); border-radius: var(--radius-klein);
-  font-size: var(--fs-label); color: var(--text-2); background: var(--surface); }
-.tue__zahl b { font-size: var(--fs-title); font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Übungen nach Gruppen (Muster A): Aufklapp-Zeile .tue steht in zeile.css */
 .tue__detail .training__linie { height: 48px; }
-.tue__oeffnen { align-self: flex-start; padding: 0; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--text); background: none; border: 0; cursor: pointer; }

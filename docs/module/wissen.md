@@ -19,6 +19,10 @@
 - Endlos: Runden à 10, Themenfilter; bevorzugt neue, falsch beantwortete kommen öfter.
 - Statistik: Trefferquote je Thema, Anzahl gesehen / gesamt. Heute: Karte „Daily-Quiz“ (offen bzw. Ergebnis + Serie).
 
+## Stand Listen-Kriterien (01.12.2026, Muster A)
+- Daily als dunkles Band (Start bzw. Ergebnis mit Stück-Balken, Serie), Endlos als Zeile mit „▶ Runde“, Themen nach Gruppen Medizin/Allgemein;
+  Pfeil › klappt gesehen/neu/richtig, Balken und „Runde nur mit diesem Thema ›“ auf (`klappZeile`). Statistik-Karte und Themen-Chips entfallen.
+
 ## Stand
 - [x] Gebaut (09.11.2026). Migration `014_wissen.sql`; `sw.js` `v59`. Router-id `quiz` (Tab „Quiz“), Ordner `src/module/wissen/`:
       `data.js` (Laden, Daily/Endlos-Auswahl, Serie, Statistik, Import), `runde.js` (Vollbild-Runde), `view.js`, `import.js`;

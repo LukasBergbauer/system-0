@@ -1,32 +1,29 @@
-// Inhalt des Mindmap-Overlays: sechs Ansichten, gesteuert über den Verlauf (mm-verlauf.js).
+// Inhalt des Physio-Overlays: fünf Ansichten, gesteuert über den Verlauf (mm-verlauf.js).
 //   suche       – Suchfeld, Treffer, Anlegen (suche.js)
-//   karte       – Fokus-Karte um den gewählten Punkt (fokus.js)
-//   liste       – alle Verknüpfungen der Mitte, wenn nicht alle auf die Karte passen
+//   karte       – ein Punkt mit Pfad, „Weiter zu“ (verknüpfte Punkte) und „Schon gesehen“ (punkt.js)
 //   verknuepfen – vorhandenen Punkt suchen oder neuen anlegen, beides wird mit der Mitte verknüpft (verknuepfen.js)
 //   eintrag     – die Mitte mit allen Feldern und Bildern, direkt bearbeitbar (eintrag.js)
 //   bild        – ein Bild der Mitte groß, mit „Als Titelbild“ und „Löschen“ (bild-gross.js)
 // Jeder Wechsel ist ein Schritt im Verlauf; „‹ Zurück“ und Zurück-Wischen gehen einen Schritt zurück.
-// const m = mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId }); m.start(); m.daten(eintraege, links, bilder);
-// mitteId (optional) = mit der Fokus-Karte dieses Punkts starten (oder gleich mit ansicht, z. B. 'eintrag'); lernpfad = dabei als Lernpfad (lernpfad.js).
-// Im Lernpfad trägt jeder Schritt pfad (ids bis zur Mitte); Antippen hängt den Punkt an, Suche beendet ihn.
+// Jeder Schritt trägt pfad (ids vom Start bis zur Mitte): antippen hängt an, Pfad-Schritt antippen kürzt, Suche beginnt neu.
+// Der Pfad wird als Einstellung `physio_pfad` gemerkt (Startseite „Dein Pfad“, auf allen Geräten).
+// const m = mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId, pfad }); m.start(); m.daten(eintraege, links, bilder);
 import { el } from '../../ui/dom.js';
-import { list } from '../../ui/list.js';
-import { nachbarn, loese } from './daten.js';
-import { suchAnsicht, trefferZeile } from './suche.js';
+import { setSetting } from '../../core/einstellungen.js';
+import { suchAnsicht } from './suche.js';
 import { verknuepfenAnsicht } from './verknuepfen.js';
 import { eintragAnsicht } from './eintrag.js';
 import { bildGross } from './bild-gross.js';
 import { bilderVon } from './bilder.js';
-import { fokusKarte } from './fokus.js';
+import { punktAnsicht } from './punkt.js';
 import { mmVerlauf } from './mm-verlauf.js';
-import { naechste, pfadLeiste } from './lernpfad.js';
 
-const MIT_MITTE = ['karte', 'liste', 'verknuepfen', 'eintrag', 'bild'];
+const MIT_MITTE = ['karte', 'verknuepfen', 'eintrag', 'bild'];
 
-export function mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId = null, lernpfad = false, ansicht = 'karte' }) {
+export function mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId = null, pfad = null, ansicht = 'karte' }) {
   // stand wird mit suche.js und verknuepfen.js geteilt (eintraege, suchtext)
   const stand = { eintraege: [], links: [], bilder: [], suchtext: '' };
-  let schritt = mitteId ? { ansicht, mitteId, pfad: lernpfad ? [mitteId] : null } : { ansicht: 'suche', mitteId: null };
+  let schritt = mitteId ? { ansicht, mitteId, pfad: pfad?.at(-1) === mitteId ? pfad : [mitteId] } : { ansicht: 'suche', mitteId: null, pfad: [] };
   const element = el('div', { class: 'mm__inhalt' });
   const verlauf = mmVerlauf((s) => { schritt = s; zeige(); });
 
@@ -36,32 +33,21 @@ export function mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId = null, lernpf
     verlauf.weiter(schritt);
     zeige();
   };
-  // Lernpfad: im Pfad hängt Antippen an, aus der Suche heraus endet er
-  const waehle = (id) => geheZu('karte', id, { pfad: schritt.pfad && schritt.ansicht !== 'suche' ? [...schritt.pfad, id] : null });
-
-  const karte = fokusKarte({
-    waehle,
-    zeigeAlle: () => geheZu('liste'),
-    verknuepfen: () => geheZu('verknuepfen'),
-    oeffnen: () => geheZu('eintrag'),
-    mitteTippen: () => geheZu('eintrag'),
-    loesen: async (mitte, nachbar) => {
-      if (confirm(`Verknüpfung lösen?\n\n${mitte.titel} – ${nachbar.titel}`)) await loese(mitte.id, nachbar.id);
-    },
-  });
+  const merke = (p) => p.length && setSetting('physio_pfad', { ids: p.slice(-8), zeit: new Date().toISOString() });
+  // Aus der Suche beginnt ein neuer Pfad; ein Punkt, der schon im Pfad ist, kürzt ihn bis dorthin.
+  const waehle = (id) => {
+    const alt = schritt.ansicht === 'suche' ? [] : schritt.pfad || [];
+    const i = alt.indexOf(id);
+    const pfad = i >= 0 ? alt.slice(0, i + 1) : [...alt, id];
+    merke(pfad);
+    geheZu('karte', id, { pfad });
+  };
 
   function leiste() {
     // unsichtbar statt entfernt, damit „Mindmap“ in der Leiste mittig bleibt
     zurueckKnopf.style.visibility = verlauf.tiefe() > 0 ? '' : 'hidden';
     zurueckKnopf.textContent = verlauf.vorher()?.ansicht === 'suche' ? 'Suche' : 'Zurück';
     sucheKnopf.style.visibility = schritt.ansicht === 'suche' ? 'hidden' : '';
-  }
-
-  function liste(mitte) {
-    return el('div', { class: 'mm-suche' }, [
-      el('p', { class: 'label', text: `Verknüpft mit ${mitte.titel}` }),
-      list(nachbarn(mitte.id, stand.eintraege, stand.links).map((e) => trefferZeile(e, waehle))),
-    ]);
   }
 
   function zeige() {
@@ -72,25 +58,17 @@ export function mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId = null, lernpf
     const bild = bilder.find((b) => b.id === schritt.bildId);
     if (ansicht === 'bild' && !bild) ansicht = 'eintrag'; // Bild inzwischen gelöscht
     leiste();
-    element.classList.toggle('mm__inhalt--karte', ansicht === 'karte');
-    element.classList.toggle('mm__inhalt--pfad', ansicht === 'karte' && Boolean(schritt.pfad));
-
+    if (ansicht !== 'karte') delete element.dataset.mitte;
     if (ansicht === 'karte') {
-      const pfad = schritt.pfad;
-      const nur = pfad && naechste(pfad, stand.eintraege, stand.links);
-      // Karte selbst nicht neu einhängen (sonst springt das Gleiten), nur die Pfad-Leiste dahinter tauschen
-      if (element.firstChild !== karte.element) element.replaceChildren(karte.element);
-      if (element.lastChild !== karte.element) element.lastChild.remove();
-      if (pfad) {
-        element.append(pfadLeiste({
-          pfad, eintraege: stand.eintraege, weiter: nur.size > 0,
-          gehe: (i) => geheZu('karte', pfad[i], { pfad: pfad.slice(0, i + 1) }),
-          beenden: () => geheZu('karte', mitte.id, { pfad: null }),
-        }));
-      }
-      karte.zeige(stand.eintraege, stand.links, mitte.id, stand.bilder, nur);
-    } else if (ansicht === 'liste') {
-      element.replaceChildren(liste(mitte));
+      const pfad = (schritt.pfad || [mitte.id]).filter((id) => stand.eintraege.some((e) => e.id === id));
+      if (element.dataset.mitte !== mitte.id) element.scrollTop = 0; // neuer Punkt: oben anfangen
+      element.dataset.mitte = mitte.id;
+      element.replaceChildren(punktAnsicht({
+        mitte, stand, pfad, waehle,
+        gehePfad: (i) => { merke(pfad.slice(0, i + 1)); geheZu('karte', pfad[i], { pfad: pfad.slice(0, i + 1) }); },
+        bearbeiten: () => geheZu('eintrag'),
+        verknuepfen: () => geheZu('verknuepfen'),
+      }));
     } else if (ansicht === 'verknuepfen') {
       // nicht neu bauen, solange man tippt (Daten können zwischendurch vom anderen Gerät kommen)
       if (element.firstChild?.dataset.mitte !== mitte.id) {
@@ -116,7 +94,7 @@ export function mindmapInhalt({ zurueckKnopf, sucheKnopf, mitteId = null, lernpf
   }
 
   zurueckKnopf.addEventListener('click', () => verlauf.zurueck());
-  sucheKnopf.addEventListener('click', () => geheZu('suche', schritt.mitteId, { pfad: null }));
+  sucheKnopf.addEventListener('click', () => geheZu('suche', schritt.mitteId));
 
   return {
     element,
