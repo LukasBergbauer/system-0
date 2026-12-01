@@ -44,3 +44,7 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 - [x] Feedback 2: Heute-Band nur bei Einheiten, Einheiten wie Plan-Zeilen, Plan-Karte mit Stück-Balken, Plan-Seite mit „Bearbeiten“ (1C · 2D · 3B). Mac + iPhone geprüft.
 - [x] Feedback 3: Texte gekürzt, Titel fett, Dauer rechts; Plan-Seite morgen/heute oben, Späteres einklappbar.
 - [x] Übungen-Tab nach Gruppen mit Pfeil zum Aufklappen (Muster A). Mac + iPhone geprüft.
+
+## Einzelaufgabe – Heute + Kalender nach Listen-Kriterien (01.12.2026)
+- [x] Bausteine nach `src/ui/zeile.js` + `zeile.css`; Training nutzt sie weiter.
+- [x] Muster gewählt: Heute B (Nächstes dunkel oben), Kalender A (Gruppen + Eingabezeile, Planen). Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v176.

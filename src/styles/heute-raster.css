@@ -29,14 +29,6 @@ button.feld-k:active { transform: scale(.985); }
 /* To-do-Liste (To-do-Feld): Haken + Titel + Fälligkeit */
 .heute-liste { display: flex; flex-direction: column; overflow: auto; }
 .heute-liste .heute-karte__kopf { position: absolute; top: 14px; right: var(--innen); margin: 0; }
-.heute-liste__zeile { display: flex; align-items: center; gap: var(--space-2); border-top: 1px solid var(--line); }
-.heute-liste__zeile:first-of-type { border-top: 0; }
-.heute-liste__titel { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; min-height: var(--tap); padding: 0; border: 0;
-  background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
-.heute-liste__titel span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.heute-liste__titel small { flex: none; color: var(--text-2); font-size: var(--fs-label); }
-.heute-liste__titel .heute-liste__warn { color: var(--warn); font-weight: 600; }
-.heute-liste .check__input:checked ~ * { opacity: .5; }
 
 /* ---------- Bearbeiten ---------- */
 .heute--bearbeiten .feld > :first-child { pointer-events: none; }
@@ -87,6 +79,10 @@ button.feld-k:active { transform: scale(.985); }
 @container (max-width: 230px) {
   .heute-kal__woche { grid-template-columns: repeat(4, 1fr); row-gap: 6px; }
   .heute-kal__datum > b { font-size: 36px; }
+  /* Zeilen schmal: kleineres Plättchen, Karte enger, Uhrzeit statt Plättchen-Fläche */
+  .heute-zeilen .tzeile { gap: var(--space-2); }
+  .heute-zeilen .tcock__ico { width: 34px; height: 34px; font-size: 11px; }
+  .heute-zeilen .tzeile--karte { padding: var(--space-2); }
+  .heute-zeilen .tstatus { width: 28px; height: 28px; font-size: 13px; }
 }
 @media (max-width: 760px) { .heute-pille__text { display: none; } }
-@container (max-width: 300px) { .heute-termin em { display: none; } }

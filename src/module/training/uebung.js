@@ -6,7 +6,7 @@ import { input } from '../../ui/input.js';
 import { list, listRow } from '../../ui/list.js';
 import { UEBUNGEN, MESSUNG, aendere, loescheUebung } from './daten.js';
 import { verlauf, bestwert, saetzeText, datumText, volumen, volumenText } from './rechnen.js';
-import { pille } from './start.js';
+import { pille } from '../../ui/zeile.js';
 import { tagISO } from './daten.js';
 
 const SVG = 'http://www.w3.org/2000/svg';

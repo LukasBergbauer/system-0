@@ -1,0 +1,36 @@
+/* Listen-Bausteine (ui/zeile.js) nach den Listen-Kriterien: Plättchen, Pille, Status-Kreis, Zeile, Zeilen-Karten. */
+.tcock__ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--radius-klein);
+  font-size: var(--fs-small); font-weight: 700; color: var(--akzent-tief); background: var(--akzent-leise); }
+.tcock__ico .symbol { width: 20px; height: 20px; }
+.tpille { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-2); border-radius: 999px; white-space: nowrap;
+  font-size: var(--fs-small); font-weight: 600; color: var(--akzent-tief); background: var(--akzent-leise); }
+.tstatus { width: 34px; height: 34px; flex: none; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; color: var(--text-3); background: none; border: 2px solid var(--text-3);
+  transition: transform var(--duration) var(--feder); }
+.tstatus:active { transform: scale(.9); }
+.tstatus--nein { border-style: dashed; }
+.tstatus--ja { border-color: transparent; color: var(--accent-ink); background: var(--akzent-flaeche);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--accent) 35%, transparent); }
+.tzeile { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.tzeilen .tzeile + .tzeile { border-top: 1px solid var(--line, rgba(0,0,0,.07)); }
+.tzeile__text { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding: 0;
+  font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.tzeile__text > span { display: block; max-width: 100%; }
+.tzeile__dauer { flex: none; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tzeile--heute .tzeile__dauer { color: inherit; opacity: .75; }
+.tzeile--nein .tzeile__text, .tzeile--nein .tcock__ico { opacity: .5; }
+.tzeile--nein .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.tkarten { display: flex; flex-direction: column; gap: var(--space-2); }
+.tzeile--karte { padding: var(--space-3); border-radius: var(--radius); background: rgba(255,255,255,.72);
+  border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten); }
+.tzeile--heute { color: var(--accent-ink); background: var(--akzent-flaeche); border-color: transparent; }
+.tzeile--heute .list__sub { color: inherit; opacity: .75; }
+.tzeile--heute .tcock__ico { color: #fff; background: rgba(255,255,255,.16); }
+.tzeile--ja .tcock__ico { color: var(--accent-ink); background: var(--akzent-flaeche); }
+/* Titel fett, Nebentext eine Zeile mit „…“ (läuft nie unter Kreis oder Pille) */
+.tzeile .list__title, .tzeile .list__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tzeile .list__title { font-weight: 600; }
+/* Heute-Zeile (dunkel): Knopf und Status-Kreis hell */
+.tzeile--heute .tband__start { color: var(--akzent-tief); background: #fff; }
+.tzeile--heute .tstatus { color: #fff; border-color: rgba(255,255,255,.7); }
+.tzeile--heute .tstatus--ja { color: var(--akzent-tief); background: #fff; box-shadow: none; }

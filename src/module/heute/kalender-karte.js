@@ -1,6 +1,8 @@
 // Heute: Kalender-Karte – großes Tagesdatum, Wochenleiste Mo–So, bis zu 3 Termine des gewählten Tags.
-// Tag antippen = Termine dieses Tags (nur in der Karte, nichts wird gespeichert). Heute: nächster Termin „Als Nächstes“.
+// Tag antippen = Termine dieses Tags (nur in der Karte, nichts wird gespeichert). Heute: nächster Termin als dunkle Karte oben.
 import { el, append } from '../../ui/dom.js';
+import { symbol } from '../../ui/symbol.js';
+import { zeilenListe } from './zeilen.js';
 import { go } from '../../core/router.js';
 import { amTag, plusTage, tagISO } from './rechnen.js';
 
@@ -9,13 +11,29 @@ const MONAT = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' 
 const UHR = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' });
 const MAX = 3;
 
-function terminZeile(t, naechster) {
-  return el('button', { class: 'heute-termin', attrs: { type: 'button' }, on: { click: () => go('kalender') } }, [
-    el('time', { text: t.ganztaegig ? 'ganzt.' : UHR.format(new Date(t.start)) }),
-    el('span', { class: 'heute-termin__strich' }),
-    el('span', { class: 'heute-termin__text' }, [el('b', { text: t.titel || 'Termin' }), t.ort && el('small', { text: t.ort })]),
-    naechster && el('em', { text: 'Als Nächstes' }),
-  ]);
+// „Als Nächstes · in 40 min“ bzw. „läuft gerade“
+function bald(t, jetzt) {
+  const min = Math.round((Date.parse(t.start) - jetzt) / 60000);
+  return min <= 0 ? 'läuft gerade' : min < 60 ? `in ${min} min` : `in ${Math.round(min / 60)} Std.`;
+}
+
+// Zeile: Uhrzeit-Plättchen (ganztägig = Symbol), Titel, Ort und Ende; vorbei = erledigt (Plättchen voll, unten).
+function eintrag(t, jetzt, naechster) {
+  const vorbei = !t.ganztaegig && Date.parse(t.ende || t.start) <= +jetzt;
+  const sub = [t.ort, !t.ganztaegig && t.ende && `bis ${UHR.format(new Date(t.ende))}`].filter(Boolean).join(' · ') || (t.ganztaegig ? 'ganztägig' : '');
+  return {
+    ico: t.ganztaegig ? symbol('kalender') : UHR.format(new Date(t.start)), titel: t.titel || 'Termin', sub,
+    status: vorbei ? 'ja' : 'offen', onOpen: () => go('kalender'),
+    oben: naechster && { sub: ['Als Nächstes', bald(t, jetzt), t.ort].filter(Boolean).join(' · ') },
+  };
+}
+
+// Nächster (nur heute) als dunkle Karte, dann Offenes, Vorbei unten; höchstens MAX
+function liste(termine, naechster, jetzt) {
+  const alle = termine.map((t) => eintrag(t, jetzt, t === naechster));
+  const oben = alle[termine.indexOf(naechster)] ?? null;
+  const reihe = [oben, ...alle.filter((x) => x !== oben && x.status !== 'ja'), ...alle.filter((x) => x.status === 'ja')].filter(Boolean);
+  return zeilenListe(reihe.slice(0, MAX), { oben });
 }
 
 export function kalenderKarte(termine, jetzt = new Date()) {
@@ -45,7 +63,7 @@ export function kalenderKarte(termine, jetzt = new Date()) {
       })),
     );
     append(karte, [
-      n ? amTagListe.slice(0, MAX).map((t) => terminZeile(t, t === naechster))
+      n ? liste(amTagListe, naechster, jetzt)
         : el('p', { class: 'heute-leer', text: istHeute ? 'Heute keine Termine.' : 'Keine Termine an diesem Tag.' }),
       n > MAX && el('button', { class: 'heute-mehr', text: `+ ${n - MAX} weitere`, attrs: { type: 'button' }, on: { click: () => go('kalender') } }),
     ]);

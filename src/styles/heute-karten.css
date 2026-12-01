@@ -18,17 +18,6 @@
 .heute-kal__tag--an { background: var(--akzent-flaeche); color: #fff; box-shadow: 0 6px 14px -8px var(--accent); }
 .heute-kal__tag--an:hover { background: var(--akzent-flaeche); }
 .heute-kal__tag--an small { color: rgba(255,255,255,.8); }
-.heute-termin { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: 10px var(--space-3); margin-top: var(--space-2);
-  border: 0; border-radius: var(--radius-klein); background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer;
-  transition: background var(--duration); }
-.heute-termin:hover { background: var(--surface-2); }
-.heute-termin time { flex: none; width: 40px; font-size: 12px; font-weight: 600; color: var(--text-2); }
-.heute-termin__strich { width: 3px; align-self: stretch; border-radius: 2px; background: var(--bereich); }
-.heute-termin__text { min-width: 0; }
-.heute-termin b { display: block; font-size: var(--fs-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.heute-termin small { font-size: var(--fs-label); color: var(--text-2); }
-.heute-termin em { margin-left: auto; flex: none; font-style: normal; font-size: 10px; font-weight: 600; color: var(--bereich);
-  background: color-mix(in oklch, var(--bereich) 14%, white); padding: 3px var(--space-2); border-radius: 999px; }
 .heute-mehr { margin-top: var(--space-2); border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; color: var(--bereich); cursor: pointer; }
 
 /* Routinen-Leiste: ganze Breite, eine Pille je Routine, Füllung = Anteil geschafft */
@@ -49,3 +38,7 @@
 .heute-absatz__quelle { align-self: flex-start; padding: var(--space-1) 0; border: 0; background: none; font: inherit; font-size: var(--fs-label);
   color: var(--text-2); cursor: pointer; }
 .heute-absatz__quelle:hover { color: var(--text); }
+
+/* Listen in Feldern (zeilen.js): dunkle Karte oben, Zeilen darunter */
+.heute-zeilen { display: flex; flex-direction: column; margin-top: var(--space-2); }
+.heute-zeilen > .tkarten { margin-bottom: var(--space-1); }

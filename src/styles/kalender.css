@@ -1,4 +1,4 @@
-/* Modul „Kalender“ (Glas, 25.11.2026): Gruppen wie bei den To-dos, links die Uhrzeit. Nur Werte aus tokens.css. */
+/* Modul „Kalender“ (Glas, 25.11.2026): Gruppen als Glaskarten. Zeilen der Liste: kalender-liste.css. Nur Werte aus tokens.css. */
 .termin-schnell {
   display: flex;
   flex-direction: column;
@@ -30,20 +30,6 @@
 }
 .termin-gruppe > .abschnitt {
   margin-bottom: var(--space-1);
-}
-.termin-gruppe .list__title {
-  font-size: var(--fs-normal);
-}
-/* Uhrzeit links, feste Breite, damit die Titel bündig stehen */
-.termin-zeit {
-  display: inline-block;
-  min-width: 64px;
-  font-size: var(--fs-normal);
-  color: var(--accent);
-}
-.termin-zeit--ganz {
-  font-size: var(--fs-small);
-  color: var(--text-2);
 }
 /* Beginn/Ende: Tag und Uhrzeit nebeneinander */
 .termin-zeitpunkt {
@@ -84,11 +70,6 @@
   margin: var(--space-2) 0 0;
   color: var(--text-2);
 }
-/* Google-Termine: nur lesen, gedämpft */
-.termin--google .list__title,
-.termin--google .termin-zeit {
-  color: var(--text-2);
-}
 /* Wiederholen im Termin-Modal */
 .termin-wdh {
   display: flex;
@@ -100,10 +81,6 @@
 }
 .termin-wdh .chips {
   flex-wrap: wrap;
-}
-/* To-dos im Kalender: Haken-Kreis statt Uhrzeit */
-.termin--todo .termin-zeit {
-  color: var(--text-2);
 }
 /* Monatsansicht: Glas-Raster */
 .monat__raster {

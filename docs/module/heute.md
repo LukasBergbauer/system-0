@@ -22,6 +22,12 @@ Liest nur Daten der anderen Module über `core/`, speichert selbst nichts.
   Einzel-Felder `gewohnheit`/`routine`/`ziel`/`absatz` mit `ref`. `STANDARD` (`layout.js`): To-dos 2×2, Kalender 1×2, Pyramide 1×2, dann der Rest.
 - Stil: Glas-Karten mit Unschärfe, heben sich beim Drüberfahren; Symbole, große Zahlen, Ringe in Akzent; gewählter Tag / fertige Routine = Akzent-Fläche.
 
+## Listen (01.12.2026, Muster B)
+- Felder Kalender, To-dos, Routinen, Training mit `ui/zeile.js` über `zeilen.js`: Nächstes offenes als dunkle Karte oben
+  (Termin „Als Nächstes · in 40 min“, Routine/Training mit „▶ Start“), Rest als Zeilen, Erledigtes/Vorbei unten.
+- Status-Kreis von Hand: To-do abhaken, Routine fertig (`routine_logs`), Training absolviert (`einheiten`). Termine ohne Kreis.
+- Schmale Felder (< 230 px): kleineres Plättchen und Kreis (`heute-raster.css`).
+
 ## Bearbeiten-Modus (seit 10.11.2026)
 - Raster: Mac 4 Spalten, iPhone 2 (breitere Felder dort 2 breit), `grid-auto-flow: dense` (`heute-raster.css`).
 - Layout = Einstellung `heute_layout` (synchronisiert): `[{ typ, ref?, w, h }]`, `layout.js` (prüfen, `STANDARD`).

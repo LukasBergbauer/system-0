@@ -12,7 +12,7 @@ import { aendere, tagISO } from './daten.js';
 import { PLAENE, TAGE, setzeAktiv, loeschePlan, neuePlanEinheit, giltAm, planStatus, planTag, umschalten } from './plan-daten.js';
 import { namenText, fortschritt, stueckBalken } from './plaene.js';
 import { datumText } from './rechnen.js';
-import { zeile, DM } from './start.js';
+import { zeile, DM } from '../../ui/zeile.js';
 
 export function planSeite(id, { daten, zurueck, oeffne, starte, merk, neuZeichnen }) {
   const plan = daten.plaene.find((p) => p.id === id);

@@ -4,6 +4,8 @@ import { el } from '../../ui/dom.js';
 import { symbol } from '../../ui/symbol.js';
 import { go } from '../../core/router.js';
 import { tagISO, plusTage } from './rechnen.js';
+import { save } from '../../core/store.js';
+import { zeilenListe, startKnopf } from './zeilen.js';
 
 // Wie im Training (absolviert): von Hand gesetzt gilt; aus Plan erst mit abgehaktem Satz bzw. Dauer/Gefühl/Notiz,
 // frei mit Inhalt (Sätze oder Dauer/Gefühl/Belastung/Notiz).
@@ -19,7 +21,8 @@ export function rechneTraining({ einheiten: alle, saetze, plaene, planEinheiten 
   const aktiv = plaene.find((p) => p.aktiv);
   const geplant = aktiv ? planEinheiten.filter((pe) => pe.plan_id === aktiv.id && (pe.datum ? pe.datum === h : pe.wochentag === tag))
     .sort((a, b) => a.reihenfolge - b.reihenfolge)
-    .map((pe) => ({ ...pe, fertig: einheiten.some((e) => e.plan_einheit_id === pe.id && e.datum === h) })) : [];
+    .map((pe) => ({ ...pe, fertig: einheiten.some((e) => e.plan_einheit_id === pe.id && e.datum === h),
+      einheit: alle.find((e) => e.plan_einheit_id === pe.id && e.datum === h) })) : [];
   const offen = geplant.find((pe) => !pe.fertig);
   const zahl = einheiten.filter((e) => e.datum >= mo && e.datum <= h).length;
   return {
@@ -31,17 +34,23 @@ export function rechneTraining({ einheiten: alle, saetze, plaene, planEinheiten 
   };
 }
 
+// Status-Kreis von Hand (wie im Training): ohne Einheit eine als absolviert anlegen, sonst absolviert umschalten.
+const umschalten = (pe) => (pe.einheit
+  ? save('einheiten', { id: pe.einheit.id, absolviert: !pe.fertig })
+  : save('einheiten', { datum: tagISO(new Date()), art: pe.art, titel: pe.titel, notiz: '', plan_einheit_id: pe.id, absolviert: true }));
+
+// Plan-Einheiten von heute: offene als dunkle Karte mit Start, erledigte darunter.
 export function trainingLeiste({ geplant }) {
   if (!geplant.length) return null;
   return el('article', { class: 'heute-karte heute-routinen' }, [
     el('div', { class: 'heute-karte__kopf' }, [el('div', {}, [el('h3', { text: 'Training' }), el('small', { text: 'heute laut Plan' })])]),
-    el('div', { class: 'heute-routinen__liste' }, geplant.map((pe) => el('button', {
-      class: `heute-routine${pe.fertig ? ' heute-routine--fertig' : ''}`,
-      attrs: { type: 'button' },
-      on: { click: () => go(`training/plan:${pe.id}`) },
-    }, [
-      el('span', { class: 'heute-kz__symbol' }, [symbol('training')]),
-      el('span', {}, [pe.titel || 'Einheit', el('small', { text: pe.fertig ? 'Erledigt ✓' : `${pe.uebungen.length} Übungen · Starten` })]),
-    ]))),
+    zeilenListe(geplant.map((pe) => {
+      const los = () => go(`training/plan:${pe.id}`);
+      return {
+        ico: symbol('training'), titel: pe.titel || 'Einheit', status: pe.fertig ? 'ja' : 'offen',
+        sub: pe.fertig ? 'absolviert' : `${pe.uebungen.length} Übungen`,
+        onOpen: los, onStatus: () => umschalten(pe), oben: { start: startKnopf('▶ Start', los) },
+      };
+    })),
   ]);
 }

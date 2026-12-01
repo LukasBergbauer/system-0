@@ -7,7 +7,8 @@ import { ARTEN, tagISO, gruppen } from './daten.js';
 import { absolviert } from './rechnen.js';
 import { planTag, planStatus, planFuerTag, umschalten, umschalteEinheit } from './plan-daten.js';
 import { namenText } from './plaene.js';
-import { heuteBand, zeile } from './start.js';
+import { heuteBand } from './start.js';
+import { zeile } from '../../ui/zeile.js';
 
 const artLabel = (id) => ARTEN.find((a) => a.id === id)?.label ?? 'Training';
 

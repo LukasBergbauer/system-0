@@ -7,7 +7,7 @@ import { erkenne } from './erkennen.js';
 import { tagText, zeitHM, letzterTag } from './zeit.js';
 
 // „Mo., 9. Nov. · 18:00–19:00 · Training“
-function vorschauText(r) {
+export function vorschauText(r) {
   const bis = letzterTag(r);
   const mehrtaegig = tagText(r.start) !== tagText(bis);
   let wann = tagText(r.start);

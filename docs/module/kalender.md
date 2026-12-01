@@ -58,6 +58,12 @@ Bild-Objekt (Vorschlag): **steinerne Sonnenuhr**. Prompt aus `design.md`, `[OBJE
 ## Offene Fragen
 - ~~Termine aus System 0 in Google eintragen?~~ Bewusst gestrichen (09.11.2026): bräuchte Google-Login mit Schreibrechten (OAuth), Google bleibt nur lesen.
 
+## Stand Listen-Kriterien (01.12.2026, Muster A)
+- Liste (`liste.js`, Stil `kalender-liste.css`): Gruppen Heute · Morgen · Diese Woche (immer da), Zeile mit Uhrzeit- bzw. Datum-Plättchen,
+  heute das Nächste als dunkle Karte. Unten je Gruppe eine Eingabezeile (Erkennung wie Schnelleingabe, Text ohne Datum = Tag der Gruppe,
+  rechts der erkannte Tag), Später im Balken zum Aufklappen, darunter „Planen“ für weiter weg. Schnelleingabe oben nur in Tag/Woche/Monat.
+- Fällige To-dos am Ende der Gruppe mit Status-Kreis (abhaken). Fokus und Text der Eingabezeile bleiben beim Neuzeichnen.
+
 ## Dateien (`src/module/kalender/`)
 | Datei | Aufgabe |
 |---|---|
@@ -65,7 +71,8 @@ Bild-Objekt (Vorschlag): **steinerne Sonnenuhr**. Prompt aus `design.md`, `[OBJE
 | `kennzahlen.js` | Kennzahlen für die Übersicht |
 | `daten.js` | Lesen/Schreiben der Tabelle `termine` über `core/store.js` |
 | `zeit.js` | Datum/Uhrzeit umrechnen, Gruppen der Liste, Texte („Heute“, „Do., 13. Nov.“) |
-| `view.js` | Knopf „+ Termin“, Liste „Nächste Termine“ in Gruppen; zeichnet bei Ereignis `daten` neu |
+| `view.js` | Umschalter, Schnelleingabe, Ansicht wählen; zeichnet bei Ereignis `daten` neu |
+| `liste.js` | Liste nach den Listen-Kriterien: Gruppen, Termin-Zeile (auch für Monat), Eingabezeile, Später, Planen |
 | `bearbeiten.js` | Modal: neu/bearbeiten/löschen, ganztägig blendet Uhrzeiten aus |
 | `erkennen.js` | Schnelleingabe verstehen: Text → Titel, Start, Ende, ganztägig (reine Funktion) |
 | `woche.js` | Wochenansicht (Zeitraster Mo–So), Pfeile ‹ ›; `navKopf` auch für Tag/Monat |

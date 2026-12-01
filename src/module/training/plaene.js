@@ -7,7 +7,7 @@ import { satzText, datumText } from './rechnen.js';
 import { tagISO } from './daten.js';
 import { symbol } from '../../ui/symbol.js';
 import { abschnitt } from '../../ui/abschnitt.js';
-import { plaettchen } from './start.js';
+import { plaettchen } from '../../ui/zeile.js';
 import { TAGE, neuerPlan, planStatus, planTag } from './plan-daten.js';
 
 // „3 × 10 × 20 kg“ – Ziel einer Übung im Plan.

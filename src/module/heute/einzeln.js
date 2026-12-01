@@ -1,12 +1,14 @@
 // Heute: Einzel-Felder aus den Leisten (eine Gewohnheit, eine Routine, ein Schritt) als Ring-Feld,
-// dazu die To-do-Liste zum Abhaken. Gelöschte Einträge → null (Feld verschwindet).
+// dazu die To-do-Liste zum Abhaken (Listen-Kriterien). Gelöschte Einträge → null (Feld verschwindet).
 import { el } from '../../ui/dom.js';
 import { go } from '../../core/router.js';
 import { gewohnheitStand } from './gewohnheiten-leiste.js';
 import { routineStand } from './routinen-leiste.js';
 import { zielStand } from './ziele-leiste.js';
 import { tagISO } from './rechnen.js';
-import { checkbox } from '../../ui/checkbox.js';
+import { symbol } from '../../ui/symbol.js';
+import { DM } from '../../ui/zeile.js';
+import { zeilenListe } from './zeilen.js';
 import { save } from '../../core/store.js';
 
 export function einzelGewohnheit({ d }, id) {
@@ -32,8 +34,8 @@ export function einzelZiel({ d }, id) {
     text: s.n && s.erledigt === s.n ? 'alles erledigt' : 'Teilschritte', klick: () => go(`ziele/${z.id}`) };
 }
 
-// To-do-Feld: Überfälliges und Heutiges zuerst, dann die nächsten nach Datum (höchstens 6), direkt abhakbar.
-// Abhaken speichert über core/store.js (wie das To-do-Modul: erledigt_am = jetzt).
+// To-do-Feld: Überfälliges und Heutiges zuerst, dann die nächsten nach Datum (höchstens 6). Das erste als dunkle Karte,
+// Status-Kreis rechts hakt ab (wie das To-do-Modul: erledigt_am = jetzt, über core/store.js).
 const KURZ = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' });
 export function todoListe(todos) {
   const h = tagISO(new Date());
@@ -41,15 +43,14 @@ export function todoListe(todos) {
     .sort((a, b) => (a.faellig_am || '9999').localeCompare(b.faellig_am || '9999') || (a.prio ?? 2) - (b.prio ?? 2));
   const faellig = offen.filter((t) => t.faellig_am && t.faellig_am <= h).length;
   const zeilen = offen.slice(0, Math.max(6, faellig));
-  const wann = (f) => !f ? '' : f < h ? 'überfällig' : f === h ? 'heute' : KURZ.format(new Date(`${f}T12:00`));
+  const wann = (f) => !f ? 'ohne Datum' : f < h ? `überfällig seit ${DM(f)}` : f === h ? 'heute' : KURZ.format(new Date(`${f}T12:00`));
   return el('article', { class: 'heute-karte heute-liste' }, [
     el('div', { class: 'heute-karte__kopf' }, [el('small', { text: faellig ? `${faellig} fällig` : offen.length ? 'als Nächstes' : 'alles erledigt' })]),
-    ...zeilen.map((t) => el('div', { class: 'heute-liste__zeile' }, [
-      checkbox({ onChange: (an) => save('todos', { id: t.id, erledigt_am: an ? new Date().toISOString() : null }) }),
-      el('button', { class: 'heute-liste__titel', attrs: { type: 'button' }, on: { click: () => go(`todos/${t.id}`) } }, [
-        el('span', { text: t.titel || 'To-do' }),
-        t.faellig_am && el('small', { class: t.faellig_am < h ? 'heute-liste__warn' : '', text: wann(t.faellig_am) }),
-      ]),
-    ])),
+    zeilen.length && zeilenListe(zeilen.map((t) => ({
+      ico: t.faellig_am && t.faellig_am < h ? '!' : t.faellig_am && t.faellig_am > h ? DM(t.faellig_am) : symbol('todos'),
+      titel: t.titel || 'To-do', sub: wann(t.faellig_am), status: 'offen',
+      onOpen: () => go(`todos/${t.id}`),
+      onStatus: () => save('todos', { id: t.id, erledigt_am: new Date().toISOString() }),
+    }))),
   ]);
 }

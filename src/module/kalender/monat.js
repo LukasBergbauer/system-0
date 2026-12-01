@@ -3,7 +3,6 @@
 // darunter, gewählten Tag nochmal antippen = Tagesansicht (onTagAnsicht).
 import { abschnitt } from '../../ui/abschnitt.js';
 import { el } from '../../ui/dom.js';
-import { list } from '../../ui/list.js';
 import { plusTage, tagISO, zeitHM } from './zeit.js';
 import { montag, navKopf } from './woche.js';
 
@@ -49,7 +48,7 @@ export function monatAnsicht({ termine, start, tag, onWechsel, onTag, onTagAnsic
     const anTag = sortiert(termine.filter((t) => amTag(t, d)));
     tagListe.replaceChildren(
       abschnitt({ titel: d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), symbol: 'kalender' }),
-      anTag.length ? list(anTag.map(zeile)) : el('p', { class: 'woche__leer', text: 'Frei.' }),
+      anTag.length ? el('div', { class: 'tzeilen' }, anTag.map(zeile)) : el('p', { class: 'woche__leer', text: 'Frei.' }),
     );
   }
   waehle(gewaehlt, zellen.find((z) => +z.datum === +gewaehlt));

@@ -8,7 +8,7 @@ import { symbol } from '../../ui/symbol.js';
 import { HYROX, tagISO } from './daten.js';
 import { verlauf, bestwert, zuletztText } from './rechnen.js';
 import { waehleUebung } from './wahl.js';
-import { plaettchen, pille } from './start.js';
+import { plaettchen, pille } from '../../ui/zeile.js';
 import { linie } from './uebung.js';
 
 const STATIONEN = HYROX.map((h) => h.name.toLowerCase()).filter((n) => n !== 'laufen');

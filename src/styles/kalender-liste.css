@@ -1,0 +1,26 @@
+/* Kalender-Liste (liste.js, Listen-Kriterien 01.12.2026): Zeilen aus ui/zeile.js, Eingabezeile, Datum-Plättchen, Balken „Später“. */
+.termin-gruppe > .tkarten { margin-bottom: var(--space-1); }
+.termin-gruppe .tkarten + .tzeile { border-top: 0; }
+/* Datum-Plättchen: Tag groß, Wochentag klein */
+.termin-tag { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.termin-tag small { font-size: 10px; font-weight: 600; opacity: .7; }
+/* Google: nur lesen, gedämpft; To-do: leises Plättchen */
+.termin--google .list__title, .termin--google .tcock__ico { color: var(--text-2); }
+.termin--google .tzeile__text { cursor: default; }
+.termin--todo .tcock__ico { color: var(--text-2); background: var(--surface); }
+.termin-frei { margin: var(--space-1) 0; color: var(--text-2); font-size: var(--fs-small); }
+/* Eingabezeile: gestricheltes „+“, Feld ohne Rahmen, rechts der erkannte Tag */
+.termin-neu { cursor: text; }
+.termin-neu .tcock__ico { font-size: var(--fs-title); font-weight: 400; color: var(--accent); background: none;
+  border: 1.5px dashed color-mix(in oklch, var(--accent) 45%, transparent); }
+.termin-neu input { flex: 1 1 0; width: 0; min-width: 0; height: var(--tap); padding: 0; font: inherit; font-size: var(--fs-normal); color: var(--text);
+  background: none; border: 0; outline: 0; }
+.termin-neu input::placeholder { color: var(--text-3); }
+.termin-neu:focus-within .tcock__ico { color: var(--accent-ink); background: var(--akzent-flaeche); border-color: transparent; }
+.termin-neu__hinweis { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--fs-label); font-weight: 600; color: var(--accent); }
+.termin-neu__hinweis:empty { display: none; }
+/* Später: schmaler Balken zum Aufklappen */
+.termin-balken { width: 100%; min-height: 40px; padding: 0 var(--space-4); border-radius: 999px; font: inherit; font-size: var(--fs-small); font-weight: 600;
+  text-align: left; color: var(--text-2); background: var(--surface); border: var(--glas-kante) solid var(--glas-rand); cursor: pointer; }
+.termin-schnell[hidden] { display: none; }

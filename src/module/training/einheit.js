@@ -9,7 +9,7 @@ import { EINHEITEN, tagISO, ladeAlles, gruppen, aendere, neuerSatz, loescheEinhe
 import { uebungBlock } from './saetze.js';
 import { waehleUebung } from './wahl.js';
 import { zuletztText, erledigt, volumen, volumenText, absolviert } from './rechnen.js';
-import { statusKnopf } from './start.js';
+import { statusKnopf } from '../../ui/zeile.js';
 import { starteDurchlauf } from './durchlauf.js';
 
 const reihe = (n, von = 1) => Array.from({ length: n }, (_, i) => ({ id: i + von, label: String(i + von) }));
