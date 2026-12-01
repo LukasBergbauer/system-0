@@ -28,7 +28,8 @@ Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migr
   antippen schaltet um (`umschalten` in plan-daten.js legt bei Bedarf eine leere Einheit an). Im Heute-Feld, in Plan-Zeilen
   (verpasste blass + durchgestrichen) und in der Einheit („Absolviert“ unter dem Datum). Heute-Feld nach Absolvieren „Ansehen“.
 - Pläne-Tab: aktiver Plan als Akzent-Karte (Fortschritt „x von y absolviert · n verpasst“), darunter „Weitere Pläne“ + „+ Neuer Plan“.
-- Offen: neues Design der Einheiten-Liste – Muster `tests/muster-einheiten.html` (A Zeitstrahl, B Wochenband, C Kacheln), Lukas wählt.
+- Einheiten-Liste „Zeitstrahl“ (aus 3 Mustern A gewählt; `zeitstrahl.js`, `sw.js` `v172`): Wochen-Karten mit Kopf „Diese Woche · x von y“,
+  Status-Kreise an senkrechter Linie; Plan-Einheiten des aktiven Plans bis heute ohne Einheit stehen mit drin (verpasst / heute offen).
 
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.
@@ -81,7 +82,7 @@ und `trainingsplaene` (Name, Titel der Plan-Einheiten). Zusatz `uebung:<id>` / `
 - Daten: Plan „HYROX Frankfurt“ (29.11.–12.12.) + 14 Ganztags-Termine per SQL (nur im Chat, nicht im Repo).
 
 ## Nächster Schritt (Plan)
-- Lukas: `033` + `034_training_absolviert.sql` ausführen; Muster für Einheiten-Liste wählen (A/B/C), dann einbauen.
+- Lukas: `033` + `034_training_absolviert.sql` ausführen, auf Mac + iPhone ansehen. Weiteres nur nach Rückmeldung.
 
 ## Wünsche für später
 - Keine offenen (Stand 09.11.2026).

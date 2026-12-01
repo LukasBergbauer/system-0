@@ -145,3 +145,16 @@
 .tplan__balken { width: 100%; height: 8px; margin-top: var(--space-1); border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
 .tplan__balken i { display: block; height: 100%; border-radius: inherit; background: #fff; }
 .tplan__zahl { font-size: var(--fs-small); font-weight: 600; }
+
+/* Einheiten als Zeitstrahl (Muster A): Linie verbindet die Status-Kreise, Lücke um jeden Kreis */
+.tzs { list-style: none; margin: 0; padding: 0; }
+.tzs__punkt { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.tzs__punkt::before, .tzs__punkt::after { content: ''; position: absolute; left: 16px; width: 2px; background: color-mix(in oklch, var(--accent) 35%, transparent); }
+.tzs__punkt::before { top: 0; height: calc(50% - 21px); }
+.tzs__punkt::after { bottom: 0; height: calc(50% - 21px); }
+.tzs__punkt:first-child::before, .tzs__punkt:last-child::after { display: none; }
+.tzs__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 0; font: inherit; color: inherit;
+  text-align: left; background: none; border: 0; cursor: pointer; }
+.tzs__datum { font-size: var(--fs-label); font-weight: 600; color: var(--text-3); letter-spacing: var(--sperrung); text-transform: uppercase; }
+.tzs--nein .tzs__text { opacity: .55; }
+.tzs--nein .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
