@@ -39,4 +39,4 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       Ausblick warnt, wenn ein Konto (ohne Kredite) ins Minus rutscht (Datum + tiefster Stand), Zeilen dann mit Kontostand in `--warn`. `sw.js` `v168`.
 - [x] Rhythmus „halbjährlich“ (`halbjahr`, Migration `032_finanzen_halbjahr.sql`). Weitere feste Ausgaben + Konto Trade Republic (freies Geld) per Daten-SQL (30.11.). `sw.js` `v169`.
       Lebenskosten (Essen usw.) fehlen noch, daher wächst die Sparkasse ab Feb. 2027 im Ausblick zu stark.
-- [ ] Nächster Schritt: nach Lukas' Test Feinschliff; Bestandsaufnahme regelmäßig (dann rechnet der Ausblick ab dort neu).
+- [ ] Nächster Schritt (01.12.): Lukas gefällt es noch nicht ganz → später gemeinsam überarbeiten (erst fragen, was stört; Design-Varianten zeigen). Offen: Lebenskosten eintragen.
