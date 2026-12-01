@@ -54,11 +54,19 @@ export function planStatus(pe, einheiten) {
   return e?.absolviert === false || planTag(pe) < tagISO() ? 'nein' : 'offen';
 }
 
-// Von Hand umschalten: absolviert ↔ nicht absolviert (legt bei Bedarf eine leere Einheit an dem Tag an).
+// Von Hand umschalten: absolviert ↔ nicht absolviert. Eine Plan-Einheit ohne Inhalt, die nur von Hand abgehakt war,
+// wird beim Zurücknehmen gelöscht (der Tag ist dann wieder offen bzw. verpasst).
+export function umschalteEinheit(e) {
+  const leer = e.plan_einheit_id && !e.saetze.length && !e.dauer && !e.gefuehl && !e.notiz;
+  if (leer && e.absolviert === true) return remove(EINHEITEN, e.id);
+  return save(EINHEITEN, { id: e.id, absolviert: !absolviert(e) });
+}
+
+// Plan-Einheit umschalten (legt bei Bedarf eine leere Einheit an ihrem Tag an).
 export function umschalten(pe, einheiten) {
   const e = einheitZu(pe, einheiten);
   if (!e) return save(EINHEITEN, { datum: planTag(pe), art: pe.art, titel: pe.titel, notiz: '', plan_einheit_id: pe.id, absolviert: true });
-  return save(EINHEITEN, { id: e.id, absolviert: !absolviert(e) });
+  return umschalteEinheit(e);
 }
 
 // Einheit aus Plan: heute schon gestartete öffnen, sonst neu anlegen, Sätze mit den Zielwerten vorbefüllt

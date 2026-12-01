@@ -3,7 +3,7 @@
 // damit Geräte die neue Fassung laden.
 // Supabase-Anfragen (Daten, Login) werden nie gecacht.
 
-const VERSION = 'v172';
+const VERSION = 'v173';
 const CACHE = `system0-${VERSION}`;
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
 // Auf dem eigenen Mac (localhost) immer zuerst das Netz fragen, damit Änderungen sofort sichtbar sind.
@@ -189,7 +189,7 @@ const APP_FILES = [
   './src/module/training/einheit.js',
   './src/module/training/saetze.js',
   './src/module/training/wahl.js',
-  './src/module/training/zeitstrahl.js',
+  './src/module/training/einheiten-liste.js',
   './src/module/training/uebung.js',
   './src/module/training/plan-daten.js',
   './src/module/training/plaene.js',

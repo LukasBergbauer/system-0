@@ -43,8 +43,6 @@
 .training__linie circle { fill: var(--accent); }
 
 .training__tag { display: flex; flex-direction: column; gap: var(--space-2); }
-.training__plan-zeile, .training__tag-kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.training__plan-zeile > div { min-width: 0; }
 .training__tag-kopf > .abschnitt { flex: 1; }
 
 /* v2: Heute-Karte, großer Start, Zuletzt, Durchlauf (Klassen .durchlauf* aus routinen.css) */
@@ -52,9 +50,6 @@
 .training__seite > .training__start, .training__start { align-self: stretch; min-height: calc(var(--tap) + var(--space-3)); font-size: var(--fs-title); }
 .training__letztes { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-klein); color: var(--text);
   font-size: var(--fs-small); font-weight: 600; background: color-mix(in oklch, var(--accent) 12%, transparent); }
-.training__plan-link { flex: 1; min-width: 0; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.training__plan-zeile .btn { flex: none; }
-.training__plan-zeile .btn:disabled { opacity: .35; }
 
 .tdl__mitte { justify-content: flex-start; gap: var(--space-4); overflow-y: auto; }
 .tdl__name { font-size: var(--fs-large); }
@@ -68,28 +63,12 @@
 .tdl__feld .chip { min-width: calc(var(--tap) + var(--space-3)); min-height: calc(var(--tap) + var(--space-2)); font-size: var(--fs-title); }
 .training__kopf .chips { flex-wrap: wrap; overflow: visible; }
 
-/* Cockpit (Variante A, 01.12.2026): Akzent-Feld oben, Plättchen + Pillen in Listen, Haken und Fortschritt in der Einheit. */
+/* Akzent-Karten (Übung, aktiver Plan), Plättchen + Pillen in Listen. */
 .tcock { display: flex; flex-direction: column; gap: var(--space-3); color: var(--accent-ink); background: var(--akzent-flaeche);
   box-shadow: 0 10px 30px color-mix(in oklch, var(--accent) 35%, transparent); }
-.tcock__oben { display: flex; align-items: flex-start; gap: var(--space-3); }
-.tcock__links { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .tcock__label { font-size: var(--fs-label); letter-spacing: var(--sperrung); text-transform: uppercase; font-weight: 600; opacity: .85; }
-.tcock__einheit { display: flex; flex-direction: column; gap: var(--space-1); }
-.tcock__einheit + .tcock__einheit { padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.25); }
 .tcock__titel { margin: 0; font-size: var(--fs-large); font-weight: 700; line-height: 1.15; }
 .tcock__sub { margin: 0; font-size: var(--fs-small); opacity: .85; }
-.tcock__start { width: 100%; min-height: calc(var(--tap) + var(--space-3)); font-size: var(--fs-title); font-weight: 600;
-  color: var(--akzent-tief); background: #fff; }
-.tcock__ring { width: 92px; height: 92px; flex: none; }
-.tcock__spur, .tcock__bogen { fill: none; stroke-width: 9; }
-.tcock__spur { stroke: rgba(255,255,255,.25); }
-.tcock__bogen { stroke: #fff; stroke-linecap: round; }
-.tcock__ring text { fill: #fff; text-anchor: middle; }
-.tcock__zahl { font-size: 22px; font-weight: 700; }
-.tcock__klein { font-size: 10px; opacity: .85; }
-.tcock__fuss { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; font-size: var(--fs-small); opacity: .9; }
-.tcock__serie { display: inline-flex; align-items: center; gap: var(--space-1); }
-.tcock__serie .symbol { width: 16px; height: 16px; }
 .tcock__ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--radius-klein);
   font-size: var(--fs-small); font-weight: 700; color: var(--akzent-tief); background: var(--akzent-leise); }
 .tcock__ico .symbol { width: 20px; height: 20px; }
@@ -113,7 +92,6 @@
 .tuebung .training__linie { margin-top: var(--space-3); height: 72px; }
 .tuebung .training__linie polyline { stroke: #fff; stroke-width: 2.5; }
 .tuebung .training__linie circle { fill: #fff; }
-.training__plan-jetzt { background: color-mix(in oklch, var(--accent) 10%, transparent); border-radius: var(--radius); }
 .tzahlen { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
 .tzahlen__feld { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-3); }
 .tzahlen__feld b { color: var(--accent); font-size: var(--fs-large); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -127,13 +105,6 @@
 .tstatus--nein { border-style: dashed; }
 .tstatus--ja { border-color: transparent; color: var(--accent-ink); background: var(--akzent-flaeche);
   box-shadow: 0 4px 12px color-mix(in oklch, var(--accent) 35%, transparent); }
-.tcock .tstatus { width: 40px; height: 40px; color: #fff; border-color: rgba(255,255,255,.7); }
-.tcock .tstatus--ja { color: var(--accent); background: #fff; box-shadow: none; }
-.tcock__einheit { flex-direction: row; align-items: center; gap: var(--space-3); }
-.tcock__einheit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
-.tcock__start--fertig { color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.5); box-shadow: none; }
-.training__plan-aus { opacity: .55; }
-.training__plan-aus .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
 .training__status { display: flex; align-items: center; gap: var(--space-2); }
 .training__status-text { padding: 0; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); background: none; border: 0; cursor: pointer; }
 
@@ -142,19 +113,58 @@
 .tplan { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); width: 100%; font: inherit; text-align: left;
   color: var(--accent-ink); background: var(--akzent-flaeche); cursor: pointer; transition: transform var(--duration) var(--feder); }
 .tplan:active { transform: scale(.98); }
-.tplan__balken { width: 100%; height: 8px; margin-top: var(--space-1); border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
-.tplan__balken i { display: block; height: 100%; border-radius: inherit; background: #fff; }
 .tplan__zahl { font-size: var(--fs-small); font-weight: 600; }
 
-/* Einheiten als Zeitstrahl (Muster A): Linie verbindet die Status-Kreise, Lücke um jeden Kreis */
-.tzs { list-style: none; margin: 0; padding: 0; }
-.tzs__punkt { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
-.tzs__punkt::before, .tzs__punkt::after { content: ''; position: absolute; left: 16px; width: 2px; background: color-mix(in oklch, var(--accent) 35%, transparent); }
-.tzs__punkt::before { top: 0; height: calc(50% - 21px); }
-.tzs__punkt::after { bottom: 0; height: calc(50% - 21px); }
-.tzs__punkt:first-child::before, .tzs__punkt:last-child::after { display: none; }
-.tzs__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 0; font: inherit; color: inherit;
+/* Heute-Band (Tab „Einheiten“): flach und dunkel, kleiner als der Seitenkopf */
+.tband { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-3);
+  color: var(--accent-ink); background: var(--akzent-flaeche); box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--accent) 45%, transparent); }
+.tband__zeile { display: flex; align-items: center; gap: var(--space-3); }
+.tband__zeile + .tband__zeile { padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.2); }
+.tband__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tband__text b { font-size: var(--fs-title); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.tband__label { font-size: var(--fs-label); letter-spacing: var(--sperrung); text-transform: uppercase; font-weight: 600; opacity: .7; }
+.tband__start { flex: none; min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: 999px; font: inherit; font-size: var(--fs-small);
+  font-weight: 600; color: var(--accent-ink); background: var(--akzent-flaeche); cursor: pointer; transition: transform var(--duration) var(--feder); }
+.tband__start:active { transform: scale(.95); }
+.tband .tband__start, .tzeile--heute .tband__start { color: var(--akzent-tief); background: #fff; }
+.tband .tstatus, .tzeile--heute .tstatus { color: #fff; border-color: rgba(255,255,255,.7); }
+.tband .tstatus--ja, .tzeile--heute .tstatus--ja { color: var(--akzent-tief); background: #fff; box-shadow: none; }
+
+/* Zeile wie in der Plan-Ansicht (Einheiten-Tab, Plan-Seite) */
+.tzeile { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.tzeilen .tzeile + .tzeile { border-top: 1px solid var(--line, rgba(0,0,0,.07)); }
+.tzeile__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 0; font: inherit; color: inherit;
   text-align: left; background: none; border: 0; cursor: pointer; }
-.tzs__datum { font-size: var(--fs-label); font-weight: 600; color: var(--text-3); letter-spacing: var(--sperrung); text-transform: uppercase; }
-.tzs--nein .tzs__text { opacity: .55; }
-.tzs--nein .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.tzeile__text .list__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tzeile--nein .tzeile__text, .tzeile--nein .tcock__ico { opacity: .5; }
+.tzeile--nein .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.tkarten { display: flex; flex-direction: column; gap: var(--space-2); }
+.tzeile--karte { padding: var(--space-3); border-radius: var(--radius); background: rgba(255,255,255,.72);
+  border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten); }
+.tzeile--karte .list__title { font-weight: 600; }
+.tzeile--heute { color: var(--accent-ink); background: var(--akzent-flaeche); border-color: transparent; }
+.tzeile--heute .list__sub { color: inherit; opacity: .75; }
+.tzeile--heute .tcock__ico { color: #fff; background: rgba(255,255,255,.16); }
+.tzeile--ja .tcock__ico { color: var(--accent-ink); background: var(--akzent-flaeche); }
+
+/* Balken in Stücken (Plan-Karte hell auf dunkel, Plan-Seite dunkel auf hell) */
+.tstuecke { display: flex; gap: 3px; width: 100%; }
+.tstuecke i { flex: 1; height: 8px; border-radius: 3px; background: var(--akzent-leise); }
+.tstuecke .tstuecke--ja { background: var(--accent); }
+.tstuecke .tstuecke--nein { background: repeating-linear-gradient(45deg, color-mix(in oklch, var(--accent) 40%, transparent) 0 3px, transparent 3px 6px); }
+.tstuecke .tstuecke--heute { outline: 1.5px solid var(--accent); outline-offset: 1px; }
+.tplan .tstuecke i { background: rgba(255,255,255,.2); }
+.tplan .tstuecke .tstuecke--ja { background: #fff; }
+.tplan .tstuecke .tstuecke--nein { background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 3px, transparent 3px 6px); }
+.tplan .tstuecke .tstuecke--heute { outline-color: #fff; }
+
+/* Plan-Seite: großer Name mit „Bearbeiten“ */
+.tplankopf { display: flex; align-items: flex-end; gap: var(--space-3); }
+.tplankopf__titel { flex: 1; min-width: 0; margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.tplankopf__edit { flex: none; min-height: 36px; padding: 0 var(--space-3); border-radius: 999px; font: inherit; font-size: var(--fs-small); font-weight: 600;
+  color: var(--text); background: var(--surface-2); border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten); cursor: pointer; }
+.tplankopf__meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: calc(var(--space-2) - var(--luft));
+  font-size: var(--fs-small); color: var(--text-2); }
+.tplankopf__pille { padding: 3px 10px; border-radius: 999px; font-size: var(--fs-label); font-weight: 700; letter-spacing: var(--sperrung);
+  text-transform: uppercase; color: var(--accent-ink); background: var(--akzent-flaeche); }
+.tplankopf__pille--aus { color: var(--text-2); background: var(--surface-2); }

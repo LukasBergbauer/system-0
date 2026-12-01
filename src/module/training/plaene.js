@@ -1,12 +1,14 @@
-// Pläne in der Training-Liste: Tab „Pläne“. Aktiver Plan als eigene Akzent-Karte (Fortschritt), darunter „Weitere Pläne“ + „Neuer Plan“.
+// Pläne in der Training-Liste: Tab „Pläne“. Aktiver Plan als Akzent-Karte (Muster 2D: Balken in Stücken je Einheit,
+// „Als Nächstes“), darunter „Weitere Pläne“ + „Neuer Plan“. fortschritt/stueckBalken nutzt auch plan.js.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { list, listRow } from '../../ui/list.js';
-import { satzText } from './rechnen.js';
+import { satzText, datumText } from './rechnen.js';
+import { tagISO } from './daten.js';
 import { symbol } from '../../ui/symbol.js';
 import { abschnitt } from '../../ui/abschnitt.js';
 import { plaettchen } from './start.js';
-import { TAGE, neuerPlan, planStatus } from './plan-daten.js';
+import { TAGE, neuerPlan, planStatus, planTag } from './plan-daten.js';
 
 // „3 × 10 × 20 kg“ – Ziel einer Übung im Plan.
 export const zielText = (z) => `${z.saetze || 1} × ${satzText(z)}`;
@@ -20,18 +22,32 @@ function planText(pes) {
   return pes.length ? `${pes.length} ${pes.length === 1 ? 'Einheit' : 'Einheiten'} · ${tage}` : 'noch leer';
 }
 
-// Aktiver Plan: Akzent-Karte mit Name, Fortschritt (datiert: alle, sonst diese Woche) und verpassten Einheiten.
-function aktivKarte(p, pes, { daten, oeffne }) {
+// Fortschritt: datierter Plan → alle datierten Einheiten, sonst diese Woche; nach Tag sortiert, dazu „noch 11 Tage“.
+export function fortschritt(pes, einheiten) {
   const datiert = pes.some((pe) => pe.datum);
-  const basis = datiert ? pes.filter((pe) => pe.datum) : pes;
-  const st = basis.map((pe) => planStatus(pe, daten.einheiten));
-  const ja = st.filter((x) => x === 'ja').length, nein = st.filter((x) => x === 'nein').length;
+  const basis = (datiert ? pes.filter((pe) => pe.datum) : [...pes])
+    .sort((a, b) => planTag(a).localeCompare(planTag(b)) || a.reihenfolge - b.reihenfolge);
+  const st = basis.map((pe) => planStatus(pe, einheiten));
+  const letzter = datiert && planTag(basis.at(-1));
+  const tage = letzter ? Math.round((new Date(`${letzter}T12:00`) - new Date(`${tagISO()}T12:00`)) / 864e5) : 0;
+  return { basis, st, ja: st.filter((x) => x === 'ja').length, datiert, rest: tage > 0 ? `noch ${tage} ${tage === 1 ? 'Tag' : 'Tage'}` : '' };
+}
+
+// Balken in Stücken: je Einheit ein Stück (voll = absolviert, schraffiert = verpasst, Rahmen = heute).
+export const stueckBalken = ({ basis, st }) => el('div', { class: 'tstuecke' },
+  basis.map((pe, i) => el('i', { class: `tstuecke--${st[i]}${planTag(pe) === tagISO() ? ' tstuecke--heute' : ''}` })));
+
+function aktivKarte(p, pes, { daten, oeffne }) {
+  const f = fortschritt(pes, daten.einheiten);
+  const naechste = f.basis.find((pe, i) => f.st[i] === 'offen');
+  const wann = naechste && (planTag(naechste) === tagISO() ? 'heute' : datumText(planTag(naechste)));
   return el('button', { class: 'card tplan', attrs: { type: 'button' }, on: { click: () => oeffne('plan', p.id) } }, [
     el('span', { class: 'tcock__label', text: 'Aktiver Plan' }),
     el('h2', { class: 'tcock__titel', text: p.name || 'Plan' }),
-    el('span', { class: 'tcock__sub', text: planText(pes) }),
-    basis.length > 0 && el('div', { class: 'tplan__balken' }, el('i', { attrs: { style: `width:${(ja / basis.length) * 100}%` } })),
-    basis.length > 0 && el('span', { class: 'tplan__zahl', text: [`${ja} von ${basis.length} absolviert${datiert ? '' : ' diese Woche'}`, nein && `${nein} verpasst`].filter(Boolean).join(' · ') }),
+    el('span', { class: 'tcock__sub', text: [planText(pes), f.rest].filter(Boolean).join(' · ') }),
+    f.basis.length > 0 && stueckBalken(f),
+    f.basis.length > 0 && el('span', { class: 'tplan__zahl',
+      text: naechste ? `Als Nächstes: ${naechste.titel || 'Einheit'} · ${wann}` : `${f.ja} von ${f.basis.length} absolviert` }),
   ]);
 }
 

@@ -41,4 +41,4 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 - [x] Variante A aus 3 Mustern gewählt und eingebaut (Startseite, Einheit, Übung, Plan); Mac + iPhone-Breite geprüft.
       Lukas: Migration 033 ausführen, auf Geräten ansehen.
 - [x] Feedback 1: Status absolviert (von Hand umschaltbar, Migration 034), aktiver Plan als eigene Karte. Mac + iPhone geprüft.
-- [x] Einheiten-Liste als Zeitstrahl (Muster A), Mac + iPhone geprüft. Lukas: 034 ausführen, auf Geräten ansehen.
+- [x] Feedback 2: Heute-Band nur bei Einheiten, Einheiten wie Plan-Zeilen, Plan-Karte mit Stück-Balken, Plan-Seite mit „Bearbeiten“ (1C · 2D · 3B). Mac + iPhone geprüft.

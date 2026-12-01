@@ -27,9 +27,15 @@ Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migr
   Woche/Serie/Heute zählen nur absolvierte. Status-Kreis `statusKnopf` (start.js): voll = absolviert, gestrichelt = nicht, Ring = offen;
   antippen schaltet um (`umschalten` in plan-daten.js legt bei Bedarf eine leere Einheit an). Im Heute-Feld, in Plan-Zeilen
   (verpasste blass + durchgestrichen) und in der Einheit („Absolviert“ unter dem Datum). Heute-Feld nach Absolvieren „Ansehen“.
-- Pläne-Tab: aktiver Plan als Akzent-Karte (Fortschritt „x von y absolviert · n verpasst“), darunter „Weitere Pläne“ + „+ Neuer Plan“.
-- Einheiten-Liste „Zeitstrahl“ (aus 3 Mustern A gewählt; `zeitstrahl.js`, `sw.js` `v172`): Wochen-Karten mit Kopf „Diese Woche · x von y“,
-  Status-Kreise an senkrechter Linie; Plan-Einheiten des aktiven Plans bis heute ohne Einheit stehen mit drin (verpasst / heute offen).
+- Pläne-Tab: aktiver Plan als Akzent-Karte, darunter „Weitere Pläne“ + „+ Neuer Plan“.
+
+**Feedback 2 (01.12.2026)**, aus je 4 Mustern 1C · 2D · 3B gewählt; `sw.js` `v173`. Cockpit mit Ring entfällt, Kopf „Training“ ist wieder am stärksten.
+- Einheiten-Tab (`einheiten-liste.js`): flaches dunkles Heute-Band (`heuteBand` in start.js, Start/„Ansehen“ + Status-Kreis) nur hier,
+  darunter alle Einheiten als Zeilen wie im Plan (`zeile`: Datum-Plättchen, rechts Status-Kreis); verpasste Plan-Einheiten stehen mit drin.
+- Pläne-Tab: Plan-Karte mit Balken in Stücken je Einheit (`stueckBalken`, `fortschritt` in plaene.js) und „Als Nächstes: …“, Zusatz „noch n Tage“.
+- Plan-Seite: großer Name + „✎ Bearbeiten“ (Name, Aktiv, Löschen nur dann; Zustand in `merk.planBearbeiten`), Pille Aktiv/Nicht aktiv,
+  „x von y absolviert · noch n Tage“, Stück-Balken; jede Einheit eigene Karte, heute dunkel mit Start.
+- Zurücknehmen eines Hakens an einer leeren, nur von Hand markierten Plan-Einheit löscht sie (`umschalteEinheit`) → Tag wieder offen.
 
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.

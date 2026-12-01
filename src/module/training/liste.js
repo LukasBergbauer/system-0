@@ -1,5 +1,5 @@
-// Startseite Training (Variante „Cockpit“, 01.12.2026): Cockpit (start.js) mit Heute, Wochenring und großem Start,
-// Umschalter Einheiten | Pläne | Übungen über die ganze Breite, darunter Zeitstrahl (zeitstrahl.js), Pläne bzw. Übungen.
+// Startseite Training: Umschalter Einheiten | Pläne | Übungen über die ganze Breite, darunter
+// Heute-Band + Einheiten (einheiten-liste.js), Pläne (plaene.js) bzw. Übungen.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { segment } from '../../ui/segment.js';
@@ -7,8 +7,8 @@ import { list, listRow } from '../../ui/list.js';
 import { verlauf, bestwert, zuletztText } from './rechnen.js';
 import { waehleUebung } from './wahl.js';
 import { plaeneListe } from './plaene.js';
-import { einheitenListe } from './zeitstrahl.js';
-import { cockpit, plaettchen, pille } from './start.js';
+import { einheitenListe } from './einheiten-liste.js';
+import { plaettchen, pille } from './start.js';
 import { symbol } from '../../ui/symbol.js';
 
 const karte = (...kinder) => el('div', { class: 'card training__liste' }, kinder);
@@ -37,7 +37,6 @@ export function listeSeite(hilfen) {
   zeige();
 
   return el('div', { class: 'training__seite' }, [
-    cockpit(hilfen),
     segment({
       items: [{ id: 'einheiten', label: 'Einheiten' }, { id: 'plaene', label: 'Pläne' }, { id: 'uebungen', label: 'Übungen' }],
       active: merk.tab,
