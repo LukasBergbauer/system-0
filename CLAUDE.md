@@ -47,6 +47,9 @@ Läuft auf Mac und iPhone als PWA (Web-App auf dem Homescreen), gleiche Daten, s
 - Browser-Vorschau: `localhost:8000`. Läuft dort nichts, per Bash im Hintergrund starten:
   `python3 -m http.server 8000 --bind 127.0.0.1` (Startbefehl in launch.json scheitert an macOS-Rechten).
 
+- Service Worker: `sw.js` nie von Hand pflegen. Einmal am Ende der Aufgabe `python3 tools/sw.py`
+  (zählt VERSION hoch, erzeugt die Dateiliste neu).
+
 ## Wegweiser
 - Aufbau & Ordner: `docs/architektur.md`
 - Datenbank & Sync: `docs/datenmodell.md`
