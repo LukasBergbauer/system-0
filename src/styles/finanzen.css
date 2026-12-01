@@ -13,7 +13,6 @@
 .fin-ring__zahl { font-size: var(--fs-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
 .fin-ring__zahl--minus { color: var(--warn); }
 .fin-ring__sub { color: var(--text-3); font-size: var(--fs-label); }
-.fin-punkt { display: block; width: 12px; height: 12px; border-radius: 4px; }
 .fin-betrag { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
 
 /* Mac: Ring links, Legende rechts */

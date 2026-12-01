@@ -4,7 +4,7 @@ import { abschnitt as kasten } from '../../ui/abschnitt.js';
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { zeigeMarkdown } from '../../ui/markdown.js';
-import { STATUS, ARTEN, ZAHLEN, label, ladePost, loeschePost } from './data.js';
+import { STATUS, ARTEN, ZAHLEN, label, rate, ladePost, loeschePost } from './data.js';
 import { postForm } from './post-form.js';
 
 const DATUM = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
@@ -17,10 +17,8 @@ function abschnitt(titel, inhalt) {
 
 function zahlenRaster(z) {
   if (!z || !Object.keys(z).length) return null;
-  const aktion = ['likes', 'kommentare', 'gespeichert', 'geteilt'].reduce((s, k) => s + (z[k] || 0), 0);
-  const basis = z.reichweite || z.aufrufe;
   const kacheln = ZAHLEN.filter((x) => z[x.id] != null).map((x) => el('div', { class: 'insta-kz' }, [el('b', { text: zahl.format(z[x.id]) }), el('small', { text: x.label })]));
-  if (basis) kacheln.push(el('div', { class: 'insta-kz' }, [el('b', { text: `${(aktion / basis * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %` }), el('small', { text: 'Interaktion' })]));
+  if (rate(z)) kacheln.push(el('div', { class: 'insta-kz' }, [el('b', { text: rate(z) }), el('small', { text: 'Interaktion' })]));
   return el('div', { class: 'insta-kz-raster' }, kacheln);
 }
 

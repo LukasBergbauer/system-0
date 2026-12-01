@@ -1,14 +1,16 @@
-// Übersicht: Ring aller Konten (Guthaben + Kredite als Minus) mit Legende, Summe Kredite, Verlauf, Knöpfe Bestandsaufnahme / + Konto.
+// Übersicht: Ring aller Konten (Guthaben + Kredite als Minus) mit Konten-Zeilen (Kürzel im Plättchen, Ringfarbe als Strich unten), Summe Kredite, Verlauf, Knöpfe Bestandsaufnahme / + Konto.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
-import { list, listRow } from '../../ui/list.js';
+import { zeile } from '../../ui/zeile.js';
+import { abschnitt } from '../../ui/abschnitt.js';
 import { KONTO_ARTEN, euro, plusMinus, datumKurz, monatKurz } from './data.js';
 import { bestand, freiAb, kreditRate } from './rechnen.js';
 import { ring, segmente } from './ring.js';
 import { verlauf } from './verlauf.js';
 import { oeffneKonto, oeffneAufnahme } from './konten.js';
 
-const punkt = (farbe) => el('span', { class: 'fin-punkt', attrs: { style: `background:${farbe}` } });
+// Kürzel fürs Plättchen: zwei Wörter → Anfangsbuchstaben, sonst die ersten zwei Buchstaben
+const kuerzel = (n = '') => { const w = n.trim().split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0, 2)).toUpperCase(); };
 
 export function uebersichtTeil(daten) {
   const { konten, staende, posten } = daten;
@@ -32,11 +34,15 @@ export function uebersichtTeil(daten) {
       ring(teile, b),
       konten.length
         ? el('div', { class: 'fin-legende' }, [
-          list(b.proKonto.map((x) => listRow({
-            title: x.k.name || artName(x.k), sub: sub(x), start: punkt(farbe.get(x.k.id) || 'var(--akzent-leise)'),
-            end: el('span', { class: `fin-betrag${x.k.art === 'kredit' ? ' fin-betrag--schuld' : ''}`, text: x.stand ? euro(x.wert) : '–' }),
-            onClick: () => oeffneKonto(x.k),
-          }))),
+          abschnitt({ titel: 'Konten', zahl: konten.length, tag: 'h3' }),
+          el('div', { class: 'tzeilen' }, b.proKonto.map((x) => {
+            const z = zeile({
+              ico: kuerzel(x.k.name || artName(x.k)), titel: x.k.name || artName(x.k), sub: sub(x), onOpen: () => oeffneKonto(x.k),
+              start: el('span', { class: `fin-betrag${x.k.art === 'kredit' ? ' fin-betrag--schuld' : ''}`, text: x.stand ? euro(x.wert) : '–' }),
+            });
+            z.firstChild.style.boxShadow = `inset 0 -3px 0 ${farbe.get(x.k.id) || 'var(--akzent-leise)'}`;
+            return z;
+          })),
           el('div', { class: 'fin-netto' }, [
             el('span', { text: b.zuletzt ? `Kredite (abzuzahlen) · Stand ${datumKurz(b.zuletzt)}` : 'Noch keine Bestandsaufnahme' }),
             el('strong', { text: euro(-b.schulden) }),

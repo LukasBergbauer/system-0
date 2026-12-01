@@ -20,6 +20,11 @@
 - Visionen oben: `aff-band.js` zeigt aktive Affirmationen aktiver Schritte groß im dunklen Band (großes „““, Zeitbalken), wechselt alle 6 s, antippen = nächste.
 - In der Bereichs-Karte: Schritt als Zeile (Fortschritt % im Plättchen), Affirmationen als Zeilen, Kreis rechts = „auf Heute“ an/aus.
 
+## Stand Listen-Kriterien (01.12.2026, Muster A „Bereichs-Karten“)
+- `karte.js`: Kopf = Bereichsname + Anzahl offener Schritte, Vision (antippen = bearbeiten). Schritte als `klappZeile`
+  (Fortschritt im Plättchen, Pille Teilschritte x/n, Unterzeile „bis …“ + „als Nächstes: …“); aufgeklappt Balken, Affirmationen (Kreis = auf Heute), „Öffnen ›“.
+  Erreichte im Balken „N erreicht ▾“. Auf-Zustand bleibt beim Neuzeichnen. `sw.js` v179.
+
 ## Stand
 **Erste Fassung (09.11.2026).** Migration `011_ziele.sql`; `sw.js` `v53`. Start leer (keine vorbefüllten Bereiche).
 - Daten (`data.js`): `ziel_bereiche` (name, vision, reihenfolge), `lebensziele` (bereich_id, titel, warum, zieldatum,

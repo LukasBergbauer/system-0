@@ -13,6 +13,7 @@ export const ARTEN = [
   { id: 'kredit', label: 'Kredit-Rate' },
   { id: 'umbuchung', label: 'Umbuchung' },
 ];
+export const ZEICHEN = { einnahme: '+', ausgabe: '−', kredit: '−', umbuchung: '→' };
 export const RHYTHMEN = [
   { id: 'monatlich', label: 'Monatlich', teiler: 1 },
   { id: 'quartal', label: 'Vierteljährlich', teiler: 3 },

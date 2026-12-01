@@ -23,7 +23,7 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - Lange Listen nach Gruppen mit Anzahl; Pfeil › klappt Details auf (Zahlen, Verlauf, „Öffnen ›“).
 - Bausteine: `src/ui/zeile.js` (`zeile`, `statusKnopf`, `plaettchen`, `pille`, `DM`), Stil `zeile.css`. Gemeinsam dort auch `.tband` (dunkles Band), `.tstuecke`, `.tmehr` (Balken „N weitere ▾“), `.tzeilen-karte`.
   `klappZeile` = Zeile mit Pfeil ›, der Details aufklappt (Stil `.tue`). Genutzt in Training, Heute, Kalender, To-dos, Routinen, Gewohnheiten,
-  Physio, Wissen-Quiz, Bücher, Visionen (Affirmationen).
+  Physio, Wissen-Quiz, Bücher, Visionen, Pyramide, Finanzen, Insta – also in allen Modulen.
 
 ## Frühere Richtungen (abgelöst)
 - „Klar“ (24.11.2026): Papier, weiße Karten ohne Unschärfe, Akzent nur sparsam – wirkte zu flach/grau. Stand im Git-Verlauf (Commits 840686b–b63cdaf).

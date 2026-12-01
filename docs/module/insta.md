@@ -53,6 +53,9 @@ Grundsatz: keine Verbindung zu Instagram. Die App ist Lukas' eigene Kopie (offli
 - [x] Migration `025_insta_upload.sql`: privater Storage-Ordner `insta-upload` (50 MB, nur MP4) – Zwischenablage für das
       automatische Posten aus dem Insta-Agent (Video liegt dort nur Minuten). Von Lukas noch auszuführen.
 - [x] Planer-Zeile zeigt nur die Überschrift („Video 01 – …“, kommt so aus dem Insta-Agent), sortiert nach Datum, dann Überschrift (`sw.js` `v124`).
+- [x] Listen-Kriterien (01.12., Muster C „Aufklapp-Zeilen“): neuer `planer.js`. Karte „Planer“ (offene Posts nach Datum, Pille = Status),
+      aufgeklappt Hook, Knopf „Als gefilmt markieren“/„✓ Gefilmt“ (Idee ↔ Gefilmt, ersetzt den Haken), „Öffnen ›“.
+      Karte „Gepostet“ (neueste zuerst, Pille = Interaktion, aufgeklappt Aufrufe/Likes/Interaktion), ab 3 Rest im Balken. `rate()` in `data.js`. `sw.js` v179.
 
 ## Nächster Schritt (Plan)
 - Claude-Agent für die Auswertung baut Lukas später separat (nicht Teil der App). Die App ist bereit: Export rein, `{"erkenntnisse":[…]}` zurück.

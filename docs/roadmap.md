@@ -55,3 +55,7 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 ## Einzelaufgabe – Physio, Wissen, Bücher, Affirmationen nach Listen-Kriterien (01.12.2026)
 - [x] Muster gewählt: Bücher C, Quiz A, Physio neu „Pfad + Als Nächstes“ (Kosmos entfernt), Affirmationen „Großes Zitat“ rotierend.
       Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v178. Lukas: auf Geräten ansehen.
+
+## Einzelaufgabe – Ziele, Pyramide, Finanzen, Insta nach Listen-Kriterien (01.12.2026)
+- [x] Muster gewählt: Ziele A (Bereichs-Karten), Pyramide A (Name + ✎, Liste), Finanzen A (Zeilen mit Plättchen), Insta C (Aufklapp-Zeilen).
+      Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v179. Damit alle Module nach Listen-Kriterien. Lukas: auf Geräten ansehen.

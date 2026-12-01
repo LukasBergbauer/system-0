@@ -30,6 +30,13 @@ export const ZAHLEN = [
 ];
 
 export const label = (liste, id) => liste.find((x) => x.id === id)?.label || '';
+// Interaktionsrate in % (Likes, Kommentare, Gespeichert, Geteilt je Reichweite bzw. Aufrufe), '' ohne Zahlen.
+export function rate(z) {
+  const basis = z && (z.reichweite || z.aufrufe);
+  if (!basis) return '';
+  const aktion = ['likes', 'kommentare', 'gespeichert', 'geteilt'].reduce((s, k) => s + (z[k] || 0), 0);
+  return `${(aktion / basis * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %`;
+}
 export const heuteISO = () => new Date().toLocaleDateString('sv');
 
 // Datum zuerst (ohne Datum ans Ende), dann neueste zuerst.

@@ -1,13 +1,12 @@
 // Feste Posten (Einnahmen, Ausgaben, Kredit-Raten, Umbuchungen) als Liste + Knöpfe „+ Buchung“ / „+ Fester Posten“.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
-import { list, listRow } from '../../ui/list.js';
+import { zeile } from '../../ui/zeile.js';
 import { abschnitt } from '../../ui/abschnitt.js';
-import { ARTEN, RHYTHMEN, euro, monatKurz } from './data.js';
+import { ARTEN, RHYTHMEN, euro, monatKurz, ZEICHEN } from './data.js';
 import { kontoName } from './felder.js';
 import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
-
 const REIHE = ['einnahme', 'ausgabe', 'kredit', 'umbuchung'];
 
 export function postenTeil({ posten, konten }, monat) {
@@ -22,10 +21,9 @@ export function postenTeil({ posten, konten }, monat) {
   return [
     posten.length > 0 && el('section', { class: 'fin-karte' }, [
       abschnitt({ titel: 'Feste Posten', zahl: posten.length }),
-      list(sortiert.map((p) => listRow({
-        title: p.titel || 'Ohne Namen', sub: sub(p),
-        end: el('span', { class: `fin-betrag fin-betrag--${p.art}`, text: euro(p.betrag) }),
-        onClick: () => oeffnePosten(p, konten),
+      el('div', { class: 'tzeilen' }, sortiert.map((p) => zeile({
+        ico: ZEICHEN[p.art], titel: p.titel || 'Ohne Namen', sub: sub(p), onOpen: () => oeffnePosten(p, konten),
+        start: el('span', { class: `fin-betrag fin-betrag--${p.art}`, text: euro(p.betrag) }),
       }))),
     ]),
     el('div', { class: 'fin-knoepfe' }, [
