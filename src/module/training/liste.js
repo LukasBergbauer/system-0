@@ -1,33 +1,10 @@
 // Startseite Training: Umschalter Einheiten | Pläne | Übungen über die ganze Breite, darunter
-// Heute-Band + Einheiten (einheiten-liste.js), Pläne (plaene.js) bzw. Übungen.
+// Heute-Band + Einheiten (einheiten-liste.js), Pläne (plaene.js) bzw. Übungen nach Gruppen (uebungen-liste.js).
 import { el } from '../../ui/dom.js';
-import { button } from '../../ui/button.js';
 import { segment } from '../../ui/segment.js';
-import { list, listRow } from '../../ui/list.js';
-import { verlauf, bestwert, zuletztText } from './rechnen.js';
-import { waehleUebung } from './wahl.js';
 import { plaeneListe } from './plaene.js';
 import { einheitenListe } from './einheiten-liste.js';
-import { plaettchen, pille } from './start.js';
-import { symbol } from '../../ui/symbol.js';
-
-const karte = (...kinder) => el('div', { class: 'card training__liste' }, kinder);
-
-function uebungenListe({ daten, oeffne }) {
-  const alle = [...daten.uebungen.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  const neu = button({ text: '+ Übung', variant: 'ghost', onClick: async () => {
-    const u = await waehleUebung(daten);
-    if (u) oeffne('uebung', u.id);
-  } });
-  if (!alle.length) return karte(el('p', { class: 'app__note', text: 'Noch keine Übungen.' }), neu);
-  return karte(list(alle.map((u) => listRow({
-    title: u.name,
-    sub: zuletztText(u.id, daten.einheiten) || 'noch nie gemacht',
-    start: plaettchen(symbol('training')),
-    end: pille(bestwert(verlauf(u, daten.einheiten).flatMap((x) => x.saetze), u.messung)?.text),
-    onClick: () => oeffne('uebung', u.id),
-  }))), neu);
-}
+import { uebungenListe } from './uebungen-liste.js';
 
 export function listeSeite(hilfen) {
   const { merk } = hilfen;

@@ -13,7 +13,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const zahlFeld = (zahl, text) => el('div', { class: 'card tzahlen__feld' }, [el('b', { text: zahl }), el('span', { text })]);
 
 // Linie der Bestwerte je Einheit (älteste links), ab 2 Punkten.
-function linie(punkte) {
+export function linie(punkte) {
   if (punkte.length < 2) return null;
   const werte = punkte.map((p) => p.wert);
   const min = Math.min(...werte), max = Math.max(...werte), spanne = max - min || 1;

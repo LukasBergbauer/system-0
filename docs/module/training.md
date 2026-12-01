@@ -42,7 +42,9 @@ Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migr
   Dauer rechts neben dem Status-Kreis (`zeile({ dauer })`), Gefühl nicht mehr in der Liste.
 - Plan-Seite (datiert): absteigend – oben morgen („Morgen“), dann heute, darunter Vergangenes; alles nach morgen im schmalen Balken
   „n weitere Einheiten bis …“ (`.tmehr`, aufklappbar, `merk.planSpaeter`).
-- Offen: Übungen-Tab organisiert + Pfeil zum Aufklappen – Muster `tests/muster-uebungen.html` (A Gruppen, B Akkordeon, C A–Z, D Kacheln), Lukas wählt.
+- Übungen-Tab (Muster A „Gruppen“, `uebungen-liste.js`, `sw.js` `v175`): Gruppen Kraft · HYROX-Stationen · Laufen & Ausdauer · Körpergewicht ·
+  Halten & Mobilität · Physio (`gruppeVon`: Physio-Verweis, HYROX-Name, dann Messung/Name). Zeile bzw. Pfeil klappt auf
+  (Bestwert, Einheiten, letzte 30 Tage, Linie, „Öffnen ›“), gemerkt in `merk.uebungAuf`.
 
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.
