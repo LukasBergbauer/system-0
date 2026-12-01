@@ -29,9 +29,9 @@ function eintrag(x, { daten, oeffne }) {
   const pe = x.pe || (e.plan_einheit_id && daten.planEinheiten.find((p) => p.id === e.plan_einheit_id));
   const namen = (e && gruppen(e).map((g) => daten.uebungen.get(g.uebung_id)?.name).filter(Boolean).join(', ')) || (pe ? namenText(pe, daten.uebungen) : '');
   const sub = st === 'nein' ? 'nicht absolviert'
-    : [namen, e?.dauer && `${e.dauer} min`, e?.gefuehl && `Gefühl ${e.gefuehl}/5`].filter(Boolean).join(' · ') || 'keine Übungen';
+    : namen || 'keine Übungen';
   return zeile({
-    tag: x.tag, sub, status: st,
+    tag: x.tag, sub, status: st, dauer: st !== 'nein' && e?.dauer,
     titel: (e ? e.titel || artLabel(e.art) : pe.titel) || 'Einheit',
     onOpen: () => (e ? oeffne('einheit', e.id) : oeffne('plan-einheit', pe.id)),
     onStatus: () => (e ? umschalteEinheit(e) : umschalten(pe, daten.einheiten)),

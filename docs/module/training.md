@@ -37,6 +37,13 @@ Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migr
   „x von y absolviert · noch n Tage“, Stück-Balken; jede Einheit eigene Karte, heute dunkel mit Start.
 - Zurücknehmen eines Hakens an einer leeren, nur von Hand markierten Plan-Einheit löscht sie (`umschalteEinheit`) → Tag wieder offen.
 
+**Feedback 3 (01.12.2026)**, `sw.js` `v174`.
+- Überall im Training: Titel fett, Nebentext eine Zeile mit „…“ (läuft nie unter Kreis/Pille). Einheiten-Zeile: nur Übungen als Text,
+  Dauer rechts neben dem Status-Kreis (`zeile({ dauer })`), Gefühl nicht mehr in der Liste.
+- Plan-Seite (datiert): absteigend – oben morgen („Morgen“), dann heute, darunter Vergangenes; alles nach morgen im schmalen Balken
+  „n weitere Einheiten bis …“ (`.tmehr`, aufklappbar, `merk.planSpaeter`).
+- Offen: Übungen-Tab organisiert + Pfeil zum Aufklappen – Muster `tests/muster-uebungen.html` (A Gruppen, B Akkordeon, C A–Z, D Kacheln), Lukas wählt.
+
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.
 **Erste Fassung gebaut (09.11.2026)**, Plan a)–d) mit Lukas abgestimmt. Migration `008_training.sql`; `sw.js` `v47`.

@@ -16,14 +16,15 @@ export const statusKnopf = (status, onClick) => el('button', {
 export const plaettchen = (inhalt) => el('span', { class: 'tcock__ico' }, inhalt);
 export const pille = (text) => text && el('span', { class: 'tpille', text });
 
-// Zeile: Datum-Plättchen, Titel + Text (antippen öffnet), rechts optional Start und der Status-Kreis.
-export function zeile({ tag, titel, sub, status, onOpen, onStatus, start, klasse = '' }) {
+// Zeile: Datum-Plättchen, Titel + Text (eine Zeile, sonst „…“; antippen öffnet), rechts optional Dauer, Start und Status-Kreis.
+export function zeile({ tag, titel, sub, status, onOpen, onStatus, start, dauer, klasse = '' }) {
   return el('div', { class: `tzeile tzeile--${status} ${klasse}`.trim() }, [
     plaettchen(DM(tag)),
     el('button', { class: 'tzeile__text', attrs: { type: 'button' }, on: { click: onOpen } }, [
       el('span', { class: 'list__title', text: titel }),
       el('span', { class: 'list__sub', text: sub }),
     ]),
+    dauer && el('span', { class: 'tzeile__dauer', text: `${dauer} min` }),
     start,
     statusKnopf(status, onStatus),
   ]);

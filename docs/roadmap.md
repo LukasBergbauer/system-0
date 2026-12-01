@@ -42,3 +42,5 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
       Lukas: Migration 033 ausführen, auf Geräten ansehen.
 - [x] Feedback 1: Status absolviert (von Hand umschaltbar, Migration 034), aktiver Plan als eigene Karte. Mac + iPhone geprüft.
 - [x] Feedback 2: Heute-Band nur bei Einheiten, Einheiten wie Plan-Zeilen, Plan-Karte mit Stück-Balken, Plan-Seite mit „Bearbeiten“ (1C · 2D · 3B). Mac + iPhone geprüft.
+- [x] Feedback 3: Texte gekürzt, Titel fett, Dauer rechts; Plan-Seite morgen/heute oben, Späteres einklappbar.
+- [ ] Übungen-Tab neu: Muster `tests/muster-uebungen.html` (A–D) – Lukas wählt. [Sonnet, mittel]
