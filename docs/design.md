@@ -13,6 +13,16 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - **Training** (01.12.2026): flaches dunkles Heute-Band nur im Tab Einheiten, Zeilen mit Datum-Plättchen + Status-Kreis, Plan-Seite mit großem Namen und „Bearbeiten“.
 - **Bewegung:** Seiteninhalt blendet 360 ms ein, Heute-Felder leicht gestaffelt (≤ 120 ms).
 
+## Listen-Kriterien (aus Training, 01.12.2026) – gelten für alle Module
+- Seiten-Überschrift bleibt am prägnantesten; Plan-/Detailseiten: großer Name, daneben Knopf „✎ Bearbeiten“ (Felder nur dann sichtbar).
+- Zeile: Plättchen links (Datum oder Symbol), Titel fett, Unterzeile nur Beschreibung; Werte (Dauer, Zahl) rechts.
+  Text immer einzeilig mit „…“, läuft nie unter Kreis/Pille (`flex:1 1 0; width:0; overflow:hidden`).
+- Status sichtbar und von Hand umschaltbar: Kreis rechts – voll ✓ erledigt, gestrichelt ✕ nicht erledigt, leer offen.
+- Aktives/Wichtiges als eigene Karte oben, Inaktives und „+ Neu“ weiter unten. Einzelne Einträge als Karten mit Kontrast, „heute“ dunkel.
+- Zeitfolge: Nächstes oben (morgen, dann heute), Späteres in schmalem Balken zum Aufklappen, darunter Vergangenes.
+- Lange Listen nach Gruppen mit Anzahl; Pfeil › klappt Details auf (Zahlen, Verlauf, „Öffnen ›“).
+- Bausteine dazu liegen noch in `src/module/training/start.js` (`zeile`, `statusKnopf`, `plaettchen`, `pille`) und `training.css`.
+
 ## Frühere Richtungen (abgelöst)
 - „Klar“ (24.11.2026): Papier, weiße Karten ohne Unschärfe, Akzent nur sparsam – wirkte zu flach/grau. Stand im Git-Verlauf (Commits 840686b–b63cdaf).
 - „Glas-Dashboard“ (08.–23.11.2026): Vorlage Reel „Glassy Dashboard“, Farbband-Kopf mit Muster je Bereich, Hero „Woche“ auf Heute.
