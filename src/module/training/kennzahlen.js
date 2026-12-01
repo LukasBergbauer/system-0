@@ -3,7 +3,7 @@ import { dieseWoche, wochenSerie, montag } from './rechnen.js';
 import { tagISO, ladeAlles } from './daten.js';
 
 export async function kennzahlen() {
-  const alle = (await ladeAlles()).einheiten; // mit Sätzen, sonst zählt zaehlt() sie nicht
+  const alle = (await ladeAlles()).einheiten; // mit Sätzen, sonst zählt absolviert() sie nicht
   const mo = montag(tagISO());
   const minuten = alle.filter((e) => e.datum >= mo && e.datum <= tagISO()).reduce((s, e) => s + (e.dauer || 0), 0);
   const serie = wochenSerie(alle);

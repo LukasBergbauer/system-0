@@ -1,14 +1,15 @@
-// Seite „Einheit“: Kopf (Datum, Titel), „Durchlauf starten“, Übungen mit Sätzen, „Wie war's?“ (Gefühl, Dauer, Notiz).
+// Seite „Einheit“: Kopf (Titel, Datum, Status absolviert – von Hand umschaltbar), „Durchlauf starten“, Übungen mit Sätzen, „Wie war's?“ (Gefühl, Dauer, Notiz).
 // Autospeichern je Feld. Zeichnet nur die Übungen neu (nach + Satz / + Übung / Löschen), damit der Fokus bleibt.
 // ende(): beim Verlassen leere Einheit wegräumen.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { input } from '../../ui/input.js';
 import { chips } from '../../ui/chips.js';
-import { EINHEITEN, ladeAlles, gruppen, aendere, neuerSatz, loescheEinheit, aufraeumen } from './daten.js';
+import { EINHEITEN, tagISO, ladeAlles, gruppen, aendere, neuerSatz, loescheEinheit, aufraeumen } from './daten.js';
 import { uebungBlock } from './saetze.js';
 import { waehleUebung } from './wahl.js';
-import { zuletztText, erledigt, volumen, volumenText } from './rechnen.js';
+import { zuletztText, erledigt, volumen, volumenText, absolviert } from './rechnen.js';
+import { statusKnopf } from './start.js';
 import { starteDurchlauf } from './durchlauf.js';
 
 const reihe = (n, von = 1) => Array.from({ length: n }, (_, i) => ({ id: i + von, label: String(i + von) }));
@@ -35,6 +36,13 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
   notiz.addEventListener('change', () => speichere({ notiz: notiz.value.trim() }));
 
   const uebungenBox = el('div', { class: 'training__uebungen' });
+  const statusBox = el('div', { class: 'training__status' });
+  function zeigeStatus() {
+    const st = absolviert(e) ? 'ja' : e.absolviert === false || e.datum < tagISO() ? 'nein' : 'offen';
+    const um = async () => { await speichere({ absolviert: !absolviert(e) }); zeigeStatus(); };
+    statusBox.replaceChildren(statusKnopf(st, um),
+      el('button', { class: 'training__status-text', text: { ja: 'Absolviert', nein: 'Nicht absolviert', offen: 'Noch offen' }[st], attrs: { type: 'button' }, on: { click: um } }));
+  }
   let alles = daten;
 
   async function neu() {
@@ -56,6 +64,7 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
   }
 
   function zeigeUebungen() {
+    zeigeStatus();
     const vorher = alles.einheiten.filter((x) => x.id !== id && x.datum <= e.datum);
     uebungenBox.replaceChildren(fortschritt() || '', ...gruppen(e).map((g) => {
       const uebung = alles.uebungen.get(g.uebung_id) ?? { id: g.uebung_id, name: 'Gelöschte Übung', messung: ['wdh', 'gewicht'] };
@@ -88,6 +97,7 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
       textFeld('Titel', 'titel', { placeholder: 'Titel, z. B. Oberkörper' }),
       textFeld('Datum', 'datum', { type: 'date', lesen: (v) => v || e.datum }),
     ]),
+    statusBox,
     planNotiz && el('p', { class: 'training__letztes', text: planNotiz }),
     uebungenBox,
     e.saetze.length > 0 && el('button', { class: 'btn btn--primary training__start', text: '▶ Durchlauf', attrs: { type: 'button' }, on: { click: los } }),

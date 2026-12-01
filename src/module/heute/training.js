@@ -5,10 +5,13 @@ import { symbol } from '../../ui/symbol.js';
 import { go } from '../../core/router.js';
 import { tagISO, plusTage } from './rechnen.js';
 
-// Wie im Training: eine Einheit zählt nur mit Inhalt (Sätze oder Dauer/Gefühl/Belastung/Notiz).
+// Wie im Training (absolviert): von Hand gesetzt gilt; aus Plan erst mit abgehaktem Satz bzw. Dauer/Gefühl/Notiz,
+// frei mit Inhalt (Sätze oder Dauer/Gefühl/Belastung/Notiz).
 export function rechneTraining({ einheiten: alle, saetze, plaene, planEinheiten }, jetzt = new Date()) {
   const mitSatz = new Set(saetze.map((s) => s.einheit_id));
-  const einheiten = alle.filter((e) => mitSatz.has(e.id) || e.dauer || e.gefuehl || e.belastung || e.notiz);
+  const mitHaken = new Set(saetze.filter((s) => s.fertig || s.rir != null).map((s) => s.einheit_id));
+  const einheiten = alle.filter((e) => e.absolviert ?? (e.plan_einheit_id ? !!(mitHaken.has(e.id) || e.dauer || e.gefuehl || e.notiz)
+    : !!(mitSatz.has(e.id) || e.dauer || e.gefuehl || e.belastung || e.notiz)));
   const heute = plusTage(jetzt, 0);
   const h = tagISO(heute);
   const tag = ((heute.getDay() + 6) % 7) + 1;

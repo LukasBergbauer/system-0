@@ -3,6 +3,7 @@
 // datum gesetzt → gilt nur an diesem Tag (statt jede Woche). hinweis landet in saetze.hinweis (Durchlauf zeigt ihn).
 import { save, remove } from '../../core/store.js';
 import { EINHEITEN, SAETZE, tagISO } from './daten.js';
+import { absolviert, montag } from './rechnen.js';
 
 export const PLAENE = 'trainingsplaene';
 export const PLAN_EINHEITEN = 'plan_einheiten';
@@ -37,11 +38,36 @@ export function planFuerTag({ plaene, planEinheiten }, d = new Date()) {
 // Heute schon aus dieser Plan-Einheit gestartet?
 export const gestartet = (pe, einheiten) => einheiten.find((e) => e.plan_einheit_id === pe.id && e.datum === tagISO());
 
-// Einheit aus Plan: heute schon gestartete öffnen, sonst neu anlegen, Sätze mit den Zielwerten vorbefüllt.
+// Tag einer Plan-Einheit: ihr Datum oder ihr Wochentag in dieser Woche.
+export function planTag(pe) {
+  if (pe.datum) return pe.datum;
+  const d = new Date(`${montag(tagISO())}T12:00`);
+  d.setDate(d.getDate() + pe.wochentag - 1);
+  return tagISO(d);
+}
+const einheitZu = (pe, einheiten) => einheiten.find((e) => e.plan_einheit_id === pe.id && e.datum === planTag(pe));
+
+// 'ja' (absolviert), 'nein' (Tag vorbei oder von Hand „nicht absolviert“), 'offen' (heute/später).
+export function planStatus(pe, einheiten) {
+  const e = einheitZu(pe, einheiten);
+  if (e && absolviert(e)) return 'ja';
+  return e?.absolviert === false || planTag(pe) < tagISO() ? 'nein' : 'offen';
+}
+
+// Von Hand umschalten: absolviert ↔ nicht absolviert (legt bei Bedarf eine leere Einheit an dem Tag an).
+export function umschalten(pe, einheiten) {
+  const e = einheitZu(pe, einheiten);
+  if (!e) return save(EINHEITEN, { datum: planTag(pe), art: pe.art, titel: pe.titel, notiz: '', plan_einheit_id: pe.id, absolviert: true });
+  return save(EINHEITEN, { id: e.id, absolviert: !absolviert(e) });
+}
+
+// Einheit aus Plan: heute schon gestartete öffnen, sonst neu anlegen, Sätze mit den Zielwerten vorbefüllt
+// (auch in eine von Hand markierte Einheit ohne Sätze; die Markierung fällt dann weg, es zählen die Haken).
 export async function starte(pe, einheiten) {
   const da = gestartet(pe, einheiten);
-  if (da) return da;
-  const e = await save(EINHEITEN, { datum: tagISO(), art: pe.art, titel: pe.titel, notiz: '', plan_einheit_id: pe.id });
+  if (da?.saetze.length) return da;
+  if (da) await save(EINHEITEN, { id: da.id, absolviert: null });
+  const e = da || await save(EINHEITEN, { datum: tagISO(), art: pe.art, titel: pe.titel, notiz: '', plan_einheit_id: pe.id });
   let r = Date.now();
   for (const z of pe.uebungen) {
     for (let i = 0; i < Math.max(1, z.saetze || 1); i++) {

@@ -62,14 +62,19 @@ export function montag(tag) {
 // Zählt nur, wenn etwas drinsteht (Sätze oder Dauer/Gefühl/Belastung/Notiz) – alles entfernt → zählt nicht mehr.
 export const zaehlt = (e) => !!(e.saetze?.length || e.dauer || e.gefuehl || e.belastung || e.notiz);
 
+// Absolviert? Von Hand gesetzt (einheiten.absolviert) gilt; sonst aus Plan gestartet → erst mit abgehaktem Satz bzw.
+// Dauer/Gefühl/Notiz (vorbefüllte Sätze allein reichen nicht), freie Einheit → zaehlt().
+export const absolviert = (e) => e.absolviert ?? (e.plan_einheit_id
+  ? !!(e.saetze.some(erledigt) || e.dauer || e.gefuehl || e.notiz) : zaehlt(e));
+
 export function dieseWoche(einheiten) {
   const mo = montag(tagISO());
-  return einheiten.filter((e) => zaehlt(e) && e.datum >= mo && e.datum <= tagISO()).length;
+  return einheiten.filter((e) => absolviert(e) && e.datum >= mo && e.datum <= tagISO()).length;
 }
 
 // Wochen in Folge mit mindestens einer Einheit (aktuelle Woche zählt mit, wenn schon trainiert).
 export function wochenSerie(einheiten) {
-  const wochen = new Set(einheiten.filter(zaehlt).map((e) => montag(e.datum)));
+  const wochen = new Set(einheiten.filter(absolviert).map((e) => montag(e.datum)));
   const d = new Date(`${montag(tagISO())}T12:00`);
   if (!wochen.has(tagISO(d))) d.setDate(d.getDate() - 7);
   let n = 0;

@@ -11,6 +11,7 @@ import { plaeneListe } from './plaene.js';
 import { cockpit, plaettchen, pille } from './start.js';
 import { symbol } from '../../ui/symbol.js';
 
+const karte = (...kinder) => el('div', { class: 'card training__liste' }, kinder);
 const artLabel = (id) => ARTEN.find((a) => a.id === id)?.label ?? 'Training';
 
 const TAGKURZ = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
@@ -18,8 +19,8 @@ const KURZ = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' }
 
 function einheitenListe({ daten, oeffne, neu }) {
   const frei = button({ text: '+ Freies Training', variant: 'ghost', onClick: neu });
-  if (!daten.einheiten.length) return [el('p', { class: 'app__note', text: 'Noch keine Einheit eingetragen.' }), frei];
-  return [list(daten.einheiten.map((e) => {
+  if (!daten.einheiten.length) return karte(el('p', { class: 'app__note', text: 'Noch keine Einheit eingetragen.' }), frei);
+  return karte(list(daten.einheiten.map((e) => {
     const d = new Date(`${e.datum}T12:00`);
     const namen = gruppen(e).map((g) => daten.uebungen.get(g.uebung_id)?.name).filter(Boolean);
     return listRow({
@@ -29,7 +30,7 @@ function einheitenListe({ daten, oeffne, neu }) {
       end: e.gefuehl && pille(`${e.gefuehl}/5`),
       onClick: () => oeffne('einheit', e.id),
     });
-  })), frei];
+  })), frei);
 }
 
 function uebungenListe({ daten, oeffne }) {
@@ -38,19 +39,19 @@ function uebungenListe({ daten, oeffne }) {
     const u = await waehleUebung(daten);
     if (u) oeffne('uebung', u.id);
   } });
-  if (!alle.length) return [el('p', { class: 'app__note', text: 'Noch keine Übungen.' }), neu];
-  return [list(alle.map((u) => listRow({
+  if (!alle.length) return karte(el('p', { class: 'app__note', text: 'Noch keine Übungen.' }), neu);
+  return karte(list(alle.map((u) => listRow({
     title: u.name,
     sub: zuletztText(u.id, daten.einheiten) || 'noch nie gemacht',
     start: plaettchen(symbol('training')),
     end: pille(bestwert(verlauf(u, daten.einheiten).flatMap((x) => x.saetze), u.messung)?.text),
     onClick: () => oeffne('uebung', u.id),
-  }))), neu];
+  }))), neu);
 }
 
 export function listeSeite(hilfen) {
   const { merk } = hilfen;
-  const inhalt = el('div', { class: 'card training__liste' });
+  const inhalt = el('div', { class: 'training__inhalt' });
   const LISTEN = { einheiten: einheitenListe, plaene: plaeneListe, uebungen: uebungenListe };
   const zeige = () => inhalt.replaceChildren(...[LISTEN[merk.tab](hilfen)].flat());
   zeige();

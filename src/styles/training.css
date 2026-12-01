@@ -118,3 +118,30 @@
 .tzahlen__feld { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-3); }
 .tzahlen__feld b { color: var(--accent); font-size: var(--fs-large); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tzahlen__feld span { color: var(--text-2); font-size: var(--fs-small); }
+
+/* Status absolviert (01.12.2026): voll = absolviert, gestrichelt = nicht absolviert, leerer Ring = offen. Antippen schaltet um. */
+.tstatus { width: 34px; height: 34px; flex: none; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; color: var(--text-3); background: none; border: 2px solid var(--text-3);
+  transition: transform var(--duration) var(--feder); }
+.tstatus:active { transform: scale(.9); }
+.tstatus--nein { border-style: dashed; }
+.tstatus--ja { border-color: transparent; color: var(--accent-ink); background: var(--akzent-flaeche);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--accent) 35%, transparent); }
+.tcock .tstatus { width: 40px; height: 40px; color: #fff; border-color: rgba(255,255,255,.7); }
+.tcock .tstatus--ja { color: var(--accent); background: #fff; box-shadow: none; }
+.tcock__einheit { flex-direction: row; align-items: center; gap: var(--space-3); }
+.tcock__einheit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.tcock__start--fertig { color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.5); box-shadow: none; }
+.training__plan-aus { opacity: .55; }
+.training__plan-aus .list__title { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.training__status { display: flex; align-items: center; gap: var(--space-2); }
+.training__status-text { padding: 0; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--text-2); background: none; border: 0; cursor: pointer; }
+
+/* Pläne: aktiver Plan als Akzent-Karte, weitere darunter */
+.training__inhalt { display: flex; flex-direction: column; gap: var(--luft); }
+.tplan { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); width: 100%; font: inherit; text-align: left;
+  color: var(--accent-ink); background: var(--akzent-flaeche); cursor: pointer; transition: transform var(--duration) var(--feder); }
+.tplan:active { transform: scale(.98); }
+.tplan__balken { width: 100%; height: 8px; margin-top: var(--space-1); border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+.tplan__balken i { display: block; height: 100%; border-radius: inherit; background: #fff; }
+.tplan__zahl { font-size: var(--fs-small); font-weight: 600; }

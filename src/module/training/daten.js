@@ -1,5 +1,6 @@
 // Daten des Trainings: Lesen und Schreiben nur über core/store.js.
-// Tabellen: training_uebungen (name, physio_id, notiz, messung), einheiten (datum, titel, art, gefuehl, belastung, dauer, notiz),
+// Tabellen: training_uebungen (name, physio_id, notiz, messung), einheiten (datum, titel, art, gefuehl, belastung, dauer, notiz,
+//           absolviert true/false von Hand, leer = automatisch),
 //           saetze (einheit_id, uebung_id, reihenfolge, wdh, gewicht, zeit, distanz, rir 1–4).
 // Physio-Übungen werden nur gelesen (Tabelle physio_eintraege, art 'uebung'), nie kopiert.
 import { getAll, save, remove } from '../../core/store.js';
@@ -67,9 +68,9 @@ export async function loescheEinheit(e) {
   await remove(EINHEITEN, e.id);
 }
 
-// Leere Einheit (keine Sätze, kein Text) beim Verlassen wegräumen.
+// Leere Einheit (keine Sätze, kein Text, nicht von Hand markiert) beim Verlassen wegräumen.
 export async function aufraeumen(e) {
-  if (!e.saetze.length && !e.titel && !e.notiz && !e.gefuehl && !e.belastung && !e.dauer) await remove(EINHEITEN, e.id);
+  if (e.absolviert == null && !e.saetze.length && !e.titel && !e.notiz && !e.gefuehl && !e.belastung && !e.dauer) await remove(EINHEITEN, e.id);
 }
 
 // Neuer Satz; übernimmt die Werte von vorlage (letzter Satz), RIR nicht.

@@ -22,6 +22,14 @@ Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migr
   (Zeile getönt), sonst Pille „✓ erledigt“.
 - Kopf-Kennzahlen zählen jetzt mit Sätzen (vorher fehlten Einheiten nur mit Sätzen).
 
+**Feedback 1 (01.12.2026).** Migration `034_training_absolviert.sql` (`einheiten.absolviert`, leer = automatisch); `sw.js` `v171`.
+- Absolviert: `absolviert()` in rechnen.js (von Hand gilt; aus Plan erst mit Haken bzw. Dauer/Gefühl/Notiz, frei = `zaehlt`);
+  Woche/Serie/Heute zählen nur absolvierte. Status-Kreis `statusKnopf` (start.js): voll = absolviert, gestrichelt = nicht, Ring = offen;
+  antippen schaltet um (`umschalten` in plan-daten.js legt bei Bedarf eine leere Einheit an). Im Heute-Feld, in Plan-Zeilen
+  (verpasste blass + durchgestrichen) und in der Einheit („Absolviert“ unter dem Datum). Heute-Feld nach Absolvieren „Ansehen“.
+- Pläne-Tab: aktiver Plan als Akzent-Karte (Fortschritt „x von y absolviert · n verpasst“), darunter „Weitere Pläne“ + „+ Neuer Plan“.
+- Offen: neues Design der Einheiten-Liste – Muster `tests/muster-einheiten.html` (A Zeitstrahl, B Wochenband, C Kacheln), Lukas wählt.
+
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.
 **Erste Fassung gebaut (09.11.2026)**, Plan a)–d) mit Lukas abgestimmt. Migration `008_training.sql`; `sw.js` `v47`.
@@ -73,7 +81,7 @@ und `trainingsplaene` (Name, Titel der Plan-Einheiten). Zusatz `uebung:<id>` / `
 - Daten: Plan „HYROX Frankfurt“ (29.11.–12.12.) + 14 Ganztags-Termine per SQL (nur im Chat, nicht im Repo).
 
 ## Nächster Schritt (Plan)
-- Lukas: `033_training_fertig.sql` ausführen, Cockpit auf Mac + iPhone ansehen. Weiteres nur nach Rückmeldung.
+- Lukas: `033` + `034_training_absolviert.sql` ausführen; Muster für Einheiten-Liste wählen (A/B/C), dann einbauen.
 
 ## Wünsche für später
 - Keine offenen (Stand 09.11.2026).

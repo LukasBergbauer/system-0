@@ -40,3 +40,5 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 ## Einzelaufgabe – Training-Design „Cockpit“ (01.12.2026)
 - [x] Variante A aus 3 Mustern gewählt und eingebaut (Startseite, Einheit, Übung, Plan); Mac + iPhone-Breite geprüft.
       Lukas: Migration 033 ausführen, auf Geräten ansehen.
+- [x] Feedback 1: Status absolviert (von Hand umschaltbar, Migration 034), aktiver Plan als eigene Karte. Mac + iPhone geprüft.
+- [ ] Einheiten-Liste neu: Muster `tests/muster-einheiten.html` (A Zeitstrahl, B Wochenband, C Kacheln) – Lukas wählt. [Sonnet, mittel]
