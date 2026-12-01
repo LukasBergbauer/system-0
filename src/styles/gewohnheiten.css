@@ -7,26 +7,15 @@
 .gew { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--innen); border-radius: var(--radius-gross);
   background: var(--glas-verlauf); border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(160%); backdrop-filter: blur(var(--blur)) saturate(160%); }
-.gew__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.gew__name { display: flex; align-items: center; gap: var(--space-3); flex: 1 1 120px; min-width: 0; padding: 0; font: inherit; color: inherit;
-  text-align: left; background: none; border: 0; cursor: pointer; }
-.gew__name > span:last-child { display: flex; flex-direction: column; min-width: 0; }
-.gew__name strong { font-size: var(--fs-normal); font-weight: 650; letter-spacing: -.01em; line-height: 1.25; overflow-wrap: break-word; }
-.gew__name small { font-size: var(--fs-label); color: var(--text-2); }
-.gew__symbol { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--radius-klein);
-  color: var(--g); background: color-mix(in srgb, var(--g) 14%, transparent); }
-.gew__symbol .symbol { width: 18px; height: 18px; }
-
-.gew-pille { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 var(--space-3);
-  font: inherit; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); border-radius: 999px;
-  background: var(--surface-2); border: 0; }
-button.gew-pille { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-@media (pointer: coarse) { button.gew-pille { min-height: var(--tap); } }
-.gew-pille__kreis { width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed currentColor; }
-.gew-pille__kreis.an { border: 0; background: var(--g); }
-.gew-pille--fertig { color: var(--g); }
-.gew-pille--serie { color: var(--g); background: color-mix(in srgb, var(--g) 12%, var(--surface)); }
-.gew-pille .symbol { width: 14px; height: 14px; }
+/* Kopf = Standard-Zeile (zeile.css), eingefärbt mit --g */
+.gew > .tzeile { padding: 0; }
+.gew .tcock__ico { color: var(--g); background: color-mix(in srgb, var(--g) 14%, transparent); }
+.gew .tzeile--ja .tcock__ico { color: #fff; background: var(--g); }
+.gew .tzeile__dauer { color: var(--g); }
+.gew .tstatus--ja { background: var(--g); box-shadow: none; }
+.gew .tstatus { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gew-rueckfall { flex: none; min-height: 34px; padding: 0 var(--space-3); border: 0; border-radius: 999px; font: inherit; font-size: var(--fs-small);
+  font-weight: 600; color: var(--text-2); background: var(--surface-2); cursor: pointer; }
 
 /* Jahres-Raster */
 .raster { --zelle: 11px; --luecke: 3px; display: flex; gap: var(--space-2); font-size: 10px; color: var(--text-3); }

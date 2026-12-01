@@ -21,7 +21,8 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - Aktives/Wichtiges als eigene Karte oben, Inaktives und „+ Neu“ weiter unten. Einzelne Einträge als Karten mit Kontrast, „heute“ dunkel.
 - Zeitfolge: Nächstes oben (morgen, dann heute), Späteres in schmalem Balken zum Aufklappen, darunter Vergangenes.
 - Lange Listen nach Gruppen mit Anzahl; Pfeil › klappt Details auf (Zahlen, Verlauf, „Öffnen ›“).
-- Bausteine: `src/ui/zeile.js` (`zeile`, `statusKnopf`, `plaettchen`, `pille`, `DM`), Stil `zeile.css`. Genutzt in Training, Heute, Kalender.
+- Bausteine: `src/ui/zeile.js` (`zeile`, `statusKnopf`, `plaettchen`, `pille`, `DM`), Stil `zeile.css`. Gemeinsam dort auch `.tband` (dunkles Band), `.tstuecke`, `.tmehr` (Balken „N weitere ▾“), `.tzeilen-karte`.
+  Genutzt in Training, Heute, Kalender, To-dos, Routinen, Gewohnheiten.
 
 ## Frühere Richtungen (abgelöst)
 - „Klar“ (24.11.2026): Papier, weiße Karten ohne Unschärfe, Akzent nur sparsam – wirkte zu flach/grau. Stand im Git-Verlauf (Commits 840686b–b63cdaf).
@@ -102,7 +103,7 @@ Seitenkopf: siehe Richtung „Glas, kräftig“ oben (Kennzahlen aus `bereich.ke
 Karten-/Fenstertitel 650, `--fs-title`, eng;
 Karten auf Heute mit kleinem Bereichs-Symbol im Titel.
 Ein `bild` wird zurzeit nicht übergeben (`shell.js`), die Bereiche behalten ihre Bildlisten für später.
-Listen-Gruppen in To-dos und Kalender (`.todo-gruppe`, `.termin-gruppe`) sind weiße Karten mit `abschnitt`-Zeile als Kopf.
+Listen-Gruppen im Kalender (`.termin-gruppe`) sind weiße Karten mit `abschnitt`-Zeile als Kopf.
 
 ## Apple-Feinschliff (22.11.2026)
 Übernommen:

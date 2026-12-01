@@ -21,6 +21,8 @@
 - Karten weiß, Pillen ohne Rand. Farbe je Gewohnheit bleibt (Wunsch Lukas 22.11.).
 
 ## Stand
+- [x] Listen-Kriterien (01.12.2026, Muster C): Karte bleibt mit Jahres-Raster, Kopf = `ui/zeile.js` (Plättchen in Gewohnheits-Farbe,
+      Serie · Summe, Wert heute rechts, Kreis = abhaken/+1, lang drücken = zurück; Abbauen: Knopf „Rückfall“). `sw.js` v177.
 - [x] Gebaut (09.11.2026). Migration `013_gewohnheiten.sql`: `gewohnheiten` (art auf/ab, messart, ziel, seit),
       `gewohnheit_logs` (tag, wert; höchster Wert je Tag zählt), `rueckfaelle` (tag, ausloeser jsonb, notiz).
       Dateien `src/module/gewohnheiten/`: `data.js`, `view.js`, `karte-auf.js`, `karte-ab.js`, `bearbeiten.js`, `rueckfall.js`;

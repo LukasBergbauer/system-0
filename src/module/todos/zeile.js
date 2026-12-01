@@ -1,48 +1,23 @@
-// Eine To-do-Zeile: Checkbox links, daneben Titel und darunter Datum/Bereich, rechts ein Punkt für die Priorität
-// (hoch = Elfenbein, mittel = grau, niedrig = kein Punkt).
-// Checkbox = abhaken, Rest der Zeile antippen = Bearbeiten öffnen.
+// Eine To-do-Zeile nach den Listen-Kriterien (ui/zeile.js): Plättchen mit Datum (ohne Datum: Symbol, überfällig rot),
+// Titel fett, darunter Bereich · Notiz, rechts „Hoch“ und Status-Kreis. Kreis = abhaken, Rest der Zeile = Bearbeiten.
+// In ein <div> gepackt, damit wischen.js Flächen dahinter legen kann.
 import { el } from '../../ui/dom.js';
-import { listItem } from '../../ui/list.js';
-import { checkbox } from '../../ui/checkbox.js';
-import { datumText, istUeberfaellig } from './sortierung.js';
+import { symbol } from '../../ui/symbol.js';
+import { zeile, pille, DM } from '../../ui/zeile.js';
+import { istUeberfaellig } from './sortierung.js';
 
-// So lange darf der Haken animieren, bevor die Zeile in die andere Liste wandert.
-const HAKEN_MS = 350;
-
-function unterzeile(todo, bereichName) {
-  const teile = [];
-  if (todo.faellig_am) {
-    const warn = istUeberfaellig(todo);
-    teile.push(el('span', { class: warn ? 'todo-zeile__warn' : '', text: datumText(todo.faellig_am) }));
-  }
-  if (bereichName) teile.push(el('span', { text: bereichName }));
-  if (!teile.length) return null;
-  const mitPunkten = teile.flatMap((t, i) => (i ? [' · ', t] : [t]));
-  return el('span', { class: 'list__sub' }, mitPunkten);
-}
-
-export function todoZeile(todo, { bereichName, onToggle, onOpen }) {
+export function todoZeile(todo, { bereichName, onToggle, onOpen, klasse = '' }) {
   const erledigt = Boolean(todo.erledigt_am);
-  const haken = checkbox({
-    checked: erledigt,
-    onChange: (an) => setTimeout(() => onToggle(todo, an), HAKEN_MS),
+  const notiz = todo.notiz?.split('\n')[0].trim();
+  const z = zeile({
+    ico: todo.faellig_am ? DM(todo.faellig_am) : symbol('todos'),
+    titel: todo.titel,
+    sub: [bereichName, notiz].filter(Boolean).join(' · ') || null,
+    status: erledigt ? 'ja' : 'offen',
+    start: !erledigt && todo.prio === 1 && pille('Hoch'),
+    onStatus: () => onToggle(todo, !erledigt),
+    onOpen: () => onOpen(todo),
+    klasse: `todo-zeile ${istUeberfaellig(todo) ? 'todo-zeile--alt' : ''} ${klasse}`,
   });
-  haken.querySelector('input').setAttribute('aria-label', `${todo.titel} ${erledigt ? 'wieder öffnen' : 'abhaken'}`);
-
-  const text = el(
-    'button',
-    { class: 'list__inner list__inner--tap', attrs: { type: 'button' }, on: { click: () => onOpen(todo) } },
-    [
-      el('span', { class: 'list__text' }, [
-        el('span', { class: 'list__title', text: todo.titel }),
-        unterzeile(todo, bereichName),
-      ]),
-      !erledigt && todo.prio !== 3 && el('span', {
-        class: `todo-prio todo-prio--${todo.prio === 1 ? 'hoch' : 'mittel'}`,
-        attrs: { title: todo.prio === 1 ? 'Priorität hoch' : 'Priorität mittel' },
-      }),
-    ]
-  );
-
-  return listItem(el('div', { class: `todo-zeile${erledigt ? ' todo-zeile--erledigt' : ''}` }, [haken, text]));
+  return el('div', {}, [z]);
 }

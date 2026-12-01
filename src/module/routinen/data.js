@@ -112,3 +112,10 @@ export function setzeAus(routine) {
   const alt = logAm(routine);
   return save(LOGS, { ...(alt ? { id: alt.id } : { routine_id: routine.id, tag: tagISO(), geschafft: 0, fertig_am: null }), ausgesetzt: true });
 }
+
+// Von Hand umschalten (Status-Kreis): an = heute fertig, aus = heute wieder offen.
+export function setzeFertig(routine, an) {
+  const alt = logAm(routine);
+  return save(LOGS, { ...(alt ? { id: alt.id } : {}), routine_id: routine.id, tag: tagISO(),
+    geschafft: an ? routine.schritte.length : 0, fertig_am: an ? new Date().toISOString() : null });
+}

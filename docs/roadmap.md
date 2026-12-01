@@ -48,3 +48,6 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 ## Einzelaufgabe – Heute + Kalender nach Listen-Kriterien (01.12.2026)
 - [x] Bausteine nach `src/ui/zeile.js` + `zeile.css`; Training nutzt sie weiter.
 - [x] Muster gewählt: Heute B (Nächstes dunkel oben), Kalender A (Gruppen + Eingabezeile, Planen). Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v176.
+
+## Einzelaufgabe – To-dos, Routinen, Gewohnheiten nach Listen-Kriterien (01.12.2026)
+- [x] Muster gewählt: To-dos B, Routinen B, Gewohnheiten C. Eingebaut, Mac + iPhone-Breite geprüft. `sw.js` v177.

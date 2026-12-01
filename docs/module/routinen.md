@@ -26,6 +26,8 @@ Für das ganze iPhone wäre die iOS-Funktion „Bildschirmzeit“ zuständig.
 - Eine Kartenreihe statt Abschnitte Morgen/Abend/Weitere (halbleere Reihen fielen weg); Art steht klein über dem Namen. Karten weiß.
 
 ## Stand
+- [x] Listen-Kriterien (01.12.2026, Muster B): nächste offene Routine als dunkles Band (Start/Weiter, Schritte als Stücke, Woche, Serie),
+      übrige als Zeilen unter „Weitere“ mit ▶ und Kreis (von Hand fertig/offen: `setzeFertig` in `data.js`). Name/Zeile = bearbeiten. `sw.js` v177.
 - [x] Grundfunktion gebaut (09.11.2026). Migration `006_routinen.sql` (Tabellen in `core/tabellen.js`).
       Dateien `src/module/routinen/`: `data.js` (Laden, Stand je Tag, Serie, letzte 7 Tage), `view.js`, `karte.js`,
       `bearbeiten.js`, `durchlauf.js` (`<dialog>` als Vollbild); Stil `src/styles/routinen.css`; Symbol `routinen`.

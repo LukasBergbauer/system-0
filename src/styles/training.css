@@ -102,33 +102,12 @@
 .tplan:active { transform: scale(.98); }
 .tplan__zahl { font-size: var(--fs-small); font-weight: 600; }
 
-/* Heute-Band (Tab „Einheiten“): flach und dunkel, kleiner als der Seitenkopf */
-.tband { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-3);
-  color: var(--accent-ink); background: var(--akzent-flaeche); box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--accent) 45%, transparent); }
-.tband__zeile { display: flex; align-items: center; gap: var(--space-3); }
-.tband__zeile + .tband__zeile { padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.2); }
-.tband__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.tband__text b { font-size: var(--fs-title); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
-.tband__label { font-size: var(--fs-label); letter-spacing: var(--sperrung); text-transform: uppercase; font-weight: 600; opacity: .7; }
-.tband__start { flex: none; min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: 999px; font: inherit; font-size: var(--fs-small);
-  font-weight: 600; color: var(--accent-ink); background: var(--akzent-flaeche); cursor: pointer; transition: transform var(--duration) var(--feder); }
-.tband__start:active { transform: scale(.95); }
-.tband .tband__start { color: var(--akzent-tief); background: #fff; }
-.tband .tstatus { color: #fff; border-color: rgba(255,255,255,.7); }
-.tband .tstatus--ja { color: var(--akzent-tief); background: #fff; box-shadow: none; }
-
-
 /* Überall im Training: Titel fett, Nebentext eine Zeile mit „…“ (läuft nie unter Kreis oder Pille) */
 .training .list__title { font-weight: 600; }
 .training .list__text { overflow: hidden; }
 .training .list__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Balken in Stücken (Plan-Karte hell auf dunkel, Plan-Seite dunkel auf hell) */
-.tstuecke { display: flex; gap: 3px; width: 100%; }
-.tstuecke i { flex: 1; height: 8px; border-radius: 3px; background: var(--akzent-leise); }
-.tstuecke .tstuecke--ja { background: var(--accent); }
-.tstuecke .tstuecke--nein { background: repeating-linear-gradient(45deg, color-mix(in oklch, var(--accent) 40%, transparent) 0 3px, transparent 3px 6px); }
-.tstuecke .tstuecke--heute { outline: 1.5px solid var(--accent); outline-offset: 1px; }
 .tplan .tstuecke i { background: rgba(255,255,255,.2); }
 .tplan .tstuecke .tstuecke--ja { background: #fff; }
 .tplan .tstuecke .tstuecke--nein { background: repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 3px, transparent 3px 6px); }
@@ -144,8 +123,6 @@
 .tplankopf__pille { padding: 3px 10px; border-radius: 999px; font-size: var(--fs-label); font-weight: 700; letter-spacing: var(--sperrung);
   text-transform: uppercase; color: var(--accent-ink); background: var(--akzent-flaeche); }
 .tplankopf__pille--aus { color: var(--text-2); background: var(--surface-2); }
-.tmehr { min-height: 30px; padding: 0 var(--space-3); border-radius: 999px; font: inherit; font-size: var(--fs-small); font-weight: 600;
-  color: var(--text-2); background: var(--surface); border: var(--glas-kante) solid var(--glas-rand); cursor: pointer; }
 
 /* Übungen nach Gruppen (Muster A): Zeile bzw. Pfeil klappt Zahlen, Linie und „Öffnen ›“ auf */
 .tue + .tue { border-top: 1px solid var(--line, rgba(0,0,0,.07)); }

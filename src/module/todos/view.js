@@ -1,34 +1,28 @@
-// Ansicht „To-dos“: Bereichs-Filter oben, Schnelleingabe, dann Überfällig · Heute · Morgen · Diese Woche · Später · Ohne Datum
-// (nur Gruppen mit Einträgen) und „Erledigt“ (eingeklappt).
-// Zeichnet sich neu, sobald sich To-dos oder Bereiche ändern (auch durch das andere Gerät).
-import { abschnitt } from '../../ui/abschnitt.js';
+// Ansicht „To-dos“ (Listen-Kriterien, Muster B 01.12.2026): Bereichs-Filter, Schnelleingabe, dann das Nächste als dunkle Karte,
+// darunter Überfällig · Heute · Morgen als Zeilen in einer Karte, Diese Woche · Später · Ohne Datum im schmalen Balken
+// zum Aufklappen, unten „Erledigt“ (eingeklappt). Zeichnet sich neu, sobald sich To-dos oder Bereiche ändern.
 import { el } from '../../ui/dom.js';
-import { list } from '../../ui/list.js';
+import { DM } from '../../ui/zeile.js';
 import { on } from '../../core/events.js';
 import { zusatzNehmen } from '../../core/router.js';
 import { TODOS, BEREICHE, ladeTodos, ladeBereiche, setzeErledigt, loescheTodo, holeZurueck } from './data.js';
 import { wischbar, rueckgaengig } from './wischen.js';
 import { sortiereOffene, sortiereErledigte } from './sortierung.js';
-import { gruppiereNachZeit } from './gruppen.js';
+import { gruppiereNachZeit, mehrBalken } from './gruppen.js';
 import { ALLE, OHNE, gemerkterFilter, gueltigerFilter, passt, filterLeiste } from './filter.js';
 import { todoZeile } from './zeile.js';
 import { schnelleingabe } from './schnelleingabe.js';
 import { oeffneBearbeiten } from './bearbeiten.js';
 import { erledigtAbschnitt } from './erledigt.js';
 
-// Gruppen in dieser Reihenfolge, je mit Symbol; Überfällig ist rot markiert.
-const GRUPPEN = [['alt', 'Überfällig', 'kalender'], ['heute', 'Heute', 'heute'], ['morgen', 'Morgen', 'morgen'],
-  ['woche', 'Diese Woche', 'kalender'], ['spaeter', 'Später', 'kalender'], ['ohne', 'Ohne Datum', 'todos']];
-
-function gruppe(fach, titel, symbol, todos, zeile) {
-  return el('section', { class: `todo-gruppe todo-gruppe--${fach}` }, [abschnitt({ titel, zahl: todos.length, symbol }), list(todos.map(zeile))]);
-}
+const karte = (zeilen) => zeilen.length > 0 && el('section', { class: 'card tzeilen-karte' }, [el('div', { class: 'tzeilen' }, zeilen)]);
 
 export function todosAnsicht({ signal }) {
   const leiste = el('div');
   const inhalt = el('div', { class: 'todo-liste' });
   let filter = gemerkterFilter();
   let erledigtOffen = false;
+  let spaeterOffen = false;
   let aeltereZeigen = false; // Erledigte älter als 30 Tage
   let stand = 0; // nur das Ergebnis des neuesten Zeichnens zählt
   // Zusatz von außen: 'neu' = Fokus in die Schnelleingabe, sonst die id eines To-dos (Suche) = gleich bearbeiten
@@ -49,13 +43,14 @@ export function todosAnsicht({ signal }) {
       if (gesucht) oeffneBearbeiten(gesucht, bereiche);
     }
 
+    const mitBereich = (todo, klasse) => ({
+      // Bereichsname nur, wenn „Alle“ gewählt ist; sonst steht er schon im Chip.
+      bereichName: filter === ALLE ? namen.get(todo.bereich_id) : null, klasse,
+      onToggle: (t, an) => setzeErledigt(t.id, an),
+      onOpen: (t) => oeffneBearbeiten(t, bereiche),
+    });
     const zeile = (todo) => wischbar(
-      todoZeile(todo, {
-        // Bereichsname nur, wenn „Alle“ gewählt ist; sonst steht er schon im Chip.
-        bereichName: filter === ALLE ? namen.get(todo.bereich_id) : null,
-        onToggle: (t, an) => setzeErledigt(t.id, an),
-        onOpen: (t) => oeffneBearbeiten(t, bereiche),
-      }),
+      todoZeile(todo, mitBereich(todo)),
       {
         erledigt: !!todo.erledigt_am,
         onHaken: () => setzeErledigt(todo.id, !todo.erledigt_am),
@@ -90,11 +85,20 @@ export function todosAnsicht({ signal }) {
         zeichne();
       },
     });
-    const gruppen = GRUPPEN.filter(([fach]) => g[fach].length).map(([fach, titel, sym]) => gruppe(fach, titel, sym, g[fach], zeile));
+    // Nächstes zuerst: Überfällig (älteste), Heute, Morgen; erst danach Späteres.
+    const bald = [...g.alt, ...g.heute, ...g.morgen];
+    const spaeter = [...g.woche, ...g.spaeter, ...g.ohne];
+    const [erst, ...rest] = [...bald, ...spaeter];
+    const restSpaeter = rest.filter((t) => spaeter.includes(t));
+    const bis = restSpaeter.map((t) => t.faellig_am).filter(Boolean).sort().at(-1);
     inhalt.replaceChildren(...[
-      ...gruppen,
-      !gruppen.length && el('p', { class: 'todo-leer', text: alleErledigten.length ? 'Alles erledigt.' : 'Noch keine To-dos. Oben eintippen und Enter.' }),
-      erledigt,
+      erst && el('div', { class: 'tkarten' }, [todoZeile(erst, mitBereich(erst, 'tzeile--karte tzeile--heute'))]),
+      karte(rest.filter((t) => bald.includes(t)).map(zeile)),
+      restSpaeter.length > 0 && mehrBalken(spaeterOffen ? 'Spätere ausblenden ▴' : `${restSpaeter.length} weitere${bis ? ` bis ${DM(bis)}` : ''} ▾`,
+        spaeterOffen, () => { spaeterOffen = !spaeterOffen; zeichne(); }),
+      spaeterOffen && karte(restSpaeter.map(zeile)),
+      !erst && el('p', { class: 'todo-leer', text: alleErledigten.length ? 'Alles erledigt.' : 'Noch keine To-dos. Oben eintippen und Enter.' }),
+      ...(erledigt || []),
     ].filter(Boolean));
   }
 

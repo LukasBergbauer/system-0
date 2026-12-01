@@ -46,6 +46,9 @@ Eine Sitzung, Teile a → b, nach jedem Teil kurz prüfen.
   darin sortiert nach Priorität und Datum; „Ohne Bereich“ zuletzt). Gewählte Ansicht merken (lokal reicht).
 
 ## Stand
+- [x] Listen-Kriterien (01.12.2026, Muster B): Nächstes (Überfällig → Heute → Morgen) als dunkle Karte oben, übrige davon als Zeilen
+      in einer Karte, Diese Woche · Später · Ohne Datum im Balken „N weitere bis … ▾“, Erledigt als Balken. Zeile = `ui/zeile.js`
+      (Datum-Plättchen, überfällig rot, „Hoch“-Pille, Kreis = abhaken); wischen bleibt (nicht auf der dunklen Karte). `sw.js` v177.
 - [x] Phase 7.3 (10.11.2026): oben Glas-Boxen „Heute“ + „Morgen“ (`.todo-oben`, iPhone untereinander; morgige rutschen am Folgetag
       von selbst nach Heute), dann Diese Woche · Später · Ohne Datum · Erledigt, ganz unten „Nicht erledigt“ (vergangene Tage,
       jüngste zuerst, mit Datum). Strich im Kopf weg (`kopf-muster.css`). Bereich-Knopf unter „Neues To-do“ weg (neues To-do

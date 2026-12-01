@@ -1,7 +1,11 @@
-/* Modul „Routinen“: Karten je Routine und Durchlauf als Vollbild. Nur Werte aus tokens.css. */
+/* Modul „Routinen“: nächste als Band, übrige als Zeilen (zeile.css), Durchlauf als Vollbild; .routine-Karte nutzen Ziele/Wissen. Nur Werte aus tokens.css. */
 .routinen { display: flex; flex-direction: column; align-items: flex-start; gap: var(--luft); }
-.routinen__raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--luft); width: 100%; }
-@media (max-width: 760px) { .routinen__raster { grid-template-columns: 1fr; } }
+.routinen > .card, .routinen__weitere { width: 100%; }
+.routinen__weitere { display: flex; flex-direction: column; gap: var(--space-2); }
+/* Nächste Routine (dunkles Band, zeile.css): Name antippen = bearbeiten, Woche hell */
+.routine-band__name { padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.routine-band .routine__tage span { color: rgba(255,255,255,.75); background: rgba(255,255,255,.14); }
+.routine-band .routine__tage span.an { color: var(--akzent-tief); background: #fff; }
 
 .routine { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--innen); border-radius: var(--radius-gross);
   background: var(--glas-verlauf); border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten);
@@ -12,8 +16,6 @@
 .routine__stand { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
 .routine__balken { height: 8px; border-radius: 999px; background: var(--akzent-leise); overflow: hidden; }
 .routine__balken i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--akzent-hell), var(--accent)); box-shadow: 0 0 8px color-mix(in oklch, var(--accent) 45%, transparent); transition: width var(--duration) var(--ease); }
-.routine__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
-.routine__fuss .btn { margin-left: auto; }
 .routine__tage { display: flex; gap: var(--space-1); }
 .routine__tage span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 10px;
   color: var(--text-3); background: var(--surface-2); }
