@@ -76,3 +76,12 @@ export function wochenSerie(einheiten) {
   while (wochen.has(tagISO(d))) { n++; d.setDate(d.getDate() - 7); }
   return n;
 }
+
+// Satz erledigt: abgehakt oder (ältere Einträge) mit RIR.
+export const erledigt = (s) => !!(s.fertig || s.rir != null);
+
+// Bewegtes Gewicht (Wdh × kg) einer Liste von Sätzen.
+export const volumen = (saetze) => saetze.reduce((v, s) => v + (s.wdh || 0) * (s.gewicht || 0), 0);
+
+// Volumen als Text: „840 kg“ bzw. ab 1000 kg „5,9 t“.
+export const volumenText = (kg) => (kg >= 1000 ? `${zahl(Math.round(kg / 100) / 10)} t` : `${Math.round(kg).toLocaleString('de-DE')} kg`);

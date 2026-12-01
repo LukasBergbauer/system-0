@@ -1,6 +1,5 @@
 /* Modul „Training“: Liste, Einheit mit Sätzen, Übung mit Verlauf. Nur Werte aus tokens.css. */
 .training__seite { display: flex; flex-direction: column; align-items: stretch; gap: var(--luft); }
-.training__leiste { display: flex; align-items: center; gap: var(--space-3); }
 .training__seite > .btn { align-self: flex-start; }
 .training__liste { padding-top: var(--space-2); padding-bottom: var(--space-2); }
 .training__kopf { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -22,11 +21,18 @@
 
 .saetze { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .satz { display: flex; align-items: center; gap: var(--space-2); }
-.satz__nr { width: var(--space-5); flex: none; color: var(--text-3); font-size: var(--fs-small); font-weight: 600; text-align: center; }
+.satz__nr { width: var(--space-5); height: var(--tap); flex: none; padding: 0; font: inherit; color: var(--text-3); font-size: var(--fs-small);
+  font-weight: 600; text-align: center; background: none; border: 0; cursor: pointer; }
 .satz__feld { flex: 1; width: 0; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.saetze .satz__feld { height: 48px; font-size: var(--fs-title); font-weight: 600; }
 .satz--kopf .satz__feld { color: var(--text-3); }
+.satz__haken { width: var(--tap); height: var(--tap); flex: none; border-radius: 50%; font-size: var(--fs-normal); font-weight: 700;
+  color: var(--text-3); background: var(--surface); border: 0; cursor: pointer; transition: transform var(--duration) var(--feder); }
+.satz__haken[aria-pressed="true"] { color: var(--accent-ink); background: var(--akzent-flaeche); box-shadow: 0 4px 12px color-mix(in oklch, var(--accent) 35%, transparent); }
+.satz__haken:active { transform: scale(.9); }
 .satz__weg { width: var(--tap); height: var(--tap); flex: none; font-size: var(--fs-title); color: var(--text-3); background: none; border: 0; cursor: pointer; }
-.satz--kopf .satz__weg { visibility: hidden; height: auto; }
+.satz--kopf .satz__haken { visibility: hidden; height: auto; }
+.satz--fertig .satz__feld { color: var(--akzent-tief); background: var(--akzent-leise); }
 
 .training-wahl { display: flex; flex-direction: column; gap: var(--space-1); }
 .training-wahl__titel { margin: var(--space-3) 0 0; }
@@ -36,15 +42,13 @@
   stroke-linejoin: round; stroke-linecap: round; }
 .training__linie circle { fill: var(--accent); }
 
-.training__plan-heute, .training__tag { display: flex; flex-direction: column; gap: var(--space-2); }
+.training__tag { display: flex; flex-direction: column; gap: var(--space-2); }
 .training__plan-zeile, .training__tag-kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .training__plan-zeile > div { min-width: 0; }
 .training__tag-kopf > .abschnitt { flex: 1; }
 
 /* v2: Heute-Karte, großer Start, Zuletzt, Durchlauf (Klassen .durchlauf* aus routinen.css) */
 .training__zahlen { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
-.training__heute { display: flex; flex-direction: column; gap: var(--space-2); }
-.training__heute + .training__heute { padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .training__seite > .training__start, .training__start { align-self: stretch; min-height: calc(var(--tap) + var(--space-3)); font-size: var(--fs-title); }
 .training__letztes { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-klein); color: var(--text);
   font-size: var(--fs-small); font-weight: 600; background: color-mix(in oklch, var(--accent) 12%, transparent); }
@@ -63,3 +67,54 @@
 .tdl__feld .chips { justify-content: center; }
 .tdl__feld .chip { min-width: calc(var(--tap) + var(--space-3)); min-height: calc(var(--tap) + var(--space-2)); font-size: var(--fs-title); }
 .training__kopf .chips { flex-wrap: wrap; overflow: visible; }
+
+/* Cockpit (Variante A, 01.12.2026): Akzent-Feld oben, Plättchen + Pillen in Listen, Haken und Fortschritt in der Einheit. */
+.tcock { display: flex; flex-direction: column; gap: var(--space-3); color: var(--accent-ink); background: var(--akzent-flaeche);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--accent) 35%, transparent); }
+.tcock__oben { display: flex; align-items: flex-start; gap: var(--space-3); }
+.tcock__links { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.tcock__label { font-size: var(--fs-label); letter-spacing: var(--sperrung); text-transform: uppercase; font-weight: 600; opacity: .85; }
+.tcock__einheit { display: flex; flex-direction: column; gap: var(--space-1); }
+.tcock__einheit + .tcock__einheit { padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.25); }
+.tcock__titel { margin: 0; font-size: var(--fs-large); font-weight: 700; line-height: 1.15; }
+.tcock__sub { margin: 0; font-size: var(--fs-small); opacity: .85; }
+.tcock__start { width: 100%; min-height: calc(var(--tap) + var(--space-3)); font-size: var(--fs-title); font-weight: 600;
+  color: var(--akzent-tief); background: #fff; }
+.tcock__ring { width: 92px; height: 92px; flex: none; }
+.tcock__spur, .tcock__bogen { fill: none; stroke-width: 9; }
+.tcock__spur { stroke: rgba(255,255,255,.25); }
+.tcock__bogen { stroke: #fff; stroke-linecap: round; }
+.tcock__ring text { fill: #fff; text-anchor: middle; }
+.tcock__zahl { font-size: 22px; font-weight: 700; }
+.tcock__klein { font-size: 10px; opacity: .85; }
+.tcock__fuss { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; font-size: var(--fs-small); opacity: .9; }
+.tcock__serie { display: inline-flex; align-items: center; gap: var(--space-1); }
+.tcock__serie .symbol { width: 16px; height: 16px; }
+.tcock__ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--radius-klein);
+  font-size: var(--fs-small); font-weight: 700; color: var(--akzent-tief); background: var(--akzent-leise); }
+.tcock__ico .symbol { width: 20px; height: 20px; }
+.tpille { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-2); border-radius: 999px; white-space: nowrap;
+  font-size: var(--fs-small); font-weight: 600; color: var(--akzent-tief); background: var(--akzent-leise); }
+.training__liste > .btn { width: 100%; }
+
+.training__ekopf { display: flex; flex-direction: column; gap: 0; }
+.training__ekopf .field__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.training__ekopf .field__input { padding: 0; min-height: 0; height: auto; border: 0; background: none; box-shadow: none; }
+.training__ekopf .field:first-child .field__input { font-size: var(--fs-large); font-weight: 700; }
+.training__ekopf .field:last-child .field__input { color: var(--text-2); font-size: var(--fs-small); width: 160px; max-width: 100%; }
+.training__fortschritt { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.training__fortschritt-zeile { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-small); color: var(--text-2); }
+.training__fortschritt-zeile b { color: var(--accent); }
+.training__balken { height: 6px; border-radius: 999px; background: var(--akzent-leise); overflow: hidden; }
+.training__balken i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width var(--duration) var(--ease); }
+
+.tuebung { gap: var(--space-1); }
+.tuebung__best { margin: var(--space-1) 0 0; font-size: 48px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tuebung .training__linie { margin-top: var(--space-3); height: 72px; }
+.tuebung .training__linie polyline { stroke: #fff; stroke-width: 2.5; }
+.tuebung .training__linie circle { fill: #fff; }
+.training__plan-jetzt { background: color-mix(in oklch, var(--accent) 10%, transparent); border-radius: var(--radius); }
+.tzahlen { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
+.tzahlen__feld { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-3); }
+.tzahlen__feld b { color: var(--accent); font-size: var(--fs-large); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tzahlen__feld span { color: var(--text-2); font-size: var(--fs-small); }

@@ -1,8 +1,9 @@
-// Block einer Übung in der Einheit: Name (→ Übungsseite), „Zuletzt“, Satz-Zeilen (Felder je Messung, RIR bei Wdh), „+ Satz“.
-// Jedes Feld speichert beim Verlassen (change). Neu/Löschen ruft danach neu() auf.
+// Block einer Übung in der Einheit: Name (→ Übungsseite), „Zuletzt“, Satz-Zeilen (Felder je Messung, RIR bei Wdh, Haken), „+ Satz“.
+// Jedes Feld speichert beim Verlassen (change). Haken, Neu und Löschen (Tippen auf die Satz-Nummer) rufen danach neu() auf.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { SAETZE, MESSUNG, aendere, neuerSatz, loescheSatz, zeitText, zeitLesen } from './daten.js';
+import { erledigt } from './rechnen.js';
 
 const zahlLesen = (t) => {
   const n = parseFloat(String(t).replace(',', '.'));
@@ -29,11 +30,13 @@ function satzZeile(satz, i, messung, neu) {
     f.value = zeigen(key, satz[key]);
     return f;
   });
-  return el('li', { class: 'satz' }, [
-    el('span', { class: 'satz__nr', text: i + 1 }),
+  const fertig = erledigt(satz);
+  return el('li', { class: `satz${fertig ? ' satz--fertig' : ''}` }, [
+    el('button', { class: 'satz__nr', text: i + 1, attrs: { type: 'button', 'aria-label': `Satz ${i + 1} löschen` },
+      on: { click: async () => { if (confirm(`Satz ${i + 1} löschen?`)) { await loescheSatz(satz.id); neu(); } } } }),
     ...felder,
-    el('button', { class: 'satz__weg', text: '×', attrs: { type: 'button', 'aria-label': `Satz ${i + 1} löschen` },
-      on: { click: async () => { await loescheSatz(satz.id); neu(); } } }),
+    el('button', { class: 'satz__haken', text: '✓', attrs: { type: 'button', 'aria-pressed': String(fertig), 'aria-label': `Satz ${i + 1} fertig` },
+      on: { click: async () => { await aendere(SAETZE, { id: satz.id, fertig: !fertig, ...(fertig ? { rir: null } : {}) }); neu(); } } }),
   ]);
 }
 
@@ -50,7 +53,7 @@ export function uebungBlock({ uebung, saetze, einheit_id, letztes, zuletzt, oeff
     saetze.length > 0 && el('div', { class: 'satz satz--kopf', attrs: { 'aria-hidden': 'true' } }, [
       el('span', { class: 'satz__nr' }),
       ...spalten(messung).map((key) => el('span', { class: 'satz__feld label', text: label(key) })),
-      el('span', { class: 'satz__weg' }),
+      el('span', { class: 'satz__haken' }),
     ]),
     el('ol', { class: 'saetze' }, saetze.map((s, i) => satzZeile(s, i, messung, neu))),
     button({ text: '+ Satz', variant: 'ghost', onClick: async () => {

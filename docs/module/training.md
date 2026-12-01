@@ -7,8 +7,20 @@
 - Übungen direkt aus Physio übernehmen (Verweis, keine Kopie, damit Änderungen überall gelten) und mit eigener Notiz versehen
 - Verlauf und Fortschritt pro Übung
 
-## Stand „Klar“ (24.11.2026)
-- Startseite: eine Zeile mit Umschalter Einheiten | Pläne | Übungen (Segment) und dunklem „+ Training“; Spalte so breit wie die App.
+## Stand „Cockpit“ (01.12.2026)
+Lukas wollte: Startseite übersichtlicher, Einheit/Sätze und Plan/Übung schöner; motivierend, schnell im Gym, mehr Überblick.
+Aus 3 Mustern (Cockpit, Wochenleiste, Fokus dunkel) **A Cockpit** gewählt. Migration `033_training_fertig.sql` (`saetze.fertig`); `sw.js` `v170`.
+- Startseite: `start.js` = Akzent-Feld „Heute“ (Plan-Einheit(en) mit weißem „▶ Start“, sonst Ruhetag/„+ Freies Training“),
+  Wochenring (Einheiten / geplant diese Woche, ohne Plan Ziel 3), Wochen in Folge, Countdown bis letztes Datum des aktiven Plans.
+  Darunter Umschalter über die ganze Breite; Listen mit Plättchen (Wochentag/Symbol) und Pillen (Gefühl, Bestwert, aktiv).
+- Einheit: Titel groß ohne Kasten, Fortschritt („x von y Sätzen“, bewegtes Gewicht, Balken), Satzfelder 48 px, Haken je Satz
+  (`fertig`, erledigt = fertig oder RIR, `erledigt()` in rechnen.js); Löschen durch Tippen auf die Satz-Nummer. „▶ Durchlauf“ unter den Übungen.
+  Durchlauf setzt `fertig` und springt zum ersten nicht erledigten Satz.
+- Übung: Akzent-Feld mit Bestwert groß + weißer Verlauf-Linie, 3 Zahlen (Einheiten, letzte 30 Tage, Volumen ab 1000 kg in t),
+  Verlauf mit Pille „Bestwert“, Einstellungen (Name/Physio, Messung, Notiz) unten.
+- Plan: Fortschritt „x von y erledigt“ (datierte Einheiten mit Sätzen), Zeilen mit Datum/Wochentag-Plättchen, „▶ Start“ nur heute
+  (Zeile getönt), sonst Pille „✓ erledigt“.
+- Kopf-Kennzahlen zählen jetzt mit Sätzen (vorher fehlten Einheiten nur mit Sätzen).
 
 ## Stand
 - Zählregel (09.11.2026): Eine Einheit zählt (Woche, Serie, Heute) nur mit Sätzen oder Dauer/Gefühl/Belastung/Notiz – `zaehlt()` in `rechnen.js`, gleiche Regel in `heute/training.js`.
@@ -61,7 +73,7 @@ und `trainingsplaene` (Name, Titel der Plan-Einheiten). Zusatz `uebung:<id>` / `
 - Daten: Plan „HYROX Frankfurt“ (29.11.–12.12.) + 14 Ganztags-Termine per SQL (nur im Chat, nicht im Repo).
 
 ## Nächster Schritt (Plan)
-- Erste Fassung fertig (v2 + Suche von Lukas geprüft). Weiteres nur nach Rückmeldung.
+- Lukas: `033_training_fertig.sql` ausführen, Cockpit auf Mac + iPhone ansehen. Weiteres nur nach Rückmeldung.
 
 ## Wünsche für später
 - Keine offenen (Stand 09.11.2026).

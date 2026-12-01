@@ -6,7 +6,7 @@ import { button } from '../../ui/button.js';
 import { chips } from '../../ui/chips.js';
 import { SAETZE, EINHEITEN, MESSUNG, gruppen, aendere } from './daten.js';
 import { zeigen, lesen, PLATZ } from './saetze.js';
-import { zuletztText } from './rechnen.js';
+import { zuletztText, erledigt } from './rechnen.js';
 
 const SCHRITT = { wdh: 1, gewicht: 2.5, distanz: 50, zeit: 5 };
 const reihe = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, label: String(i + 1) }));
@@ -19,7 +19,7 @@ export function starteDurchlauf(einheit, daten, { signal, onEnde } = {}) {
     return { satz, k: gleich.indexOf(satz), n: gleich.length, uebung_id: satz.uebung_id };
   });
   if (!schritte.length) return;
-  let i = schritte.findIndex((s) => s.satz.rir == null);
+  let i = schritte.findIndex((s) => !erledigt(s.satz));
   if (i < 0) i = schritte.length; // alles erfasst → gleich „Wie war's?“
 
   const dialog = el('dialog', { class: 'durchlauf', attrs: { 'aria-label': einheit.titel || 'Training' } });
@@ -66,9 +66,10 @@ export function starteDurchlauf(einheit, daten, { signal, onEnde } = {}) {
   async function satzFertig() {
     const { satz, uebung_id } = schritte[i];
     const { wdh = null, gewicht = null, zeit = null, distanz = null } = satz;
-    await aendere(SAETZE, { id: satz.id, wdh, gewicht, zeit, distanz, rir: satz.rir ?? null });
+    await aendere(SAETZE, { id: satz.id, wdh, gewicht, zeit, distanz, rir: satz.rir ?? null, fertig: true });
+    satz.fertig = true;
     const naechster = schritte[i + 1];
-    if (naechster?.uebung_id === uebung_id && naechster.satz.rir == null) Object.assign(naechster.satz, { wdh, gewicht, zeit, distanz });
+    if (naechster?.uebung_id === uebung_id && !erledigt(naechster.satz)) Object.assign(naechster.satz, { wdh, gewicht, zeit, distanz });
     i++;
     zeichne();
   }

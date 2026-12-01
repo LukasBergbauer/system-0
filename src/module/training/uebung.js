@@ -1,13 +1,16 @@
-// Seite „Übung“: Name (eigene) bzw. Verweis nach Physio, Messung, eigene Notiz, Bestwert, Verlauf-Linie, Liste der Einheiten.
+// Seite „Übung“ (Cockpit): Akzent-Feld mit Bestwert und Verlauf-Linie, Kacheln (Einheiten, Volumen, letzte 30 Tage),
+// Verlauf-Liste (Bestwert markiert), darunter Einstellungen: Name bzw. Verweis nach Physio, Messung, eigene Notiz.
 import { el } from '../../ui/dom.js';
 import { button } from '../../ui/button.js';
 import { input } from '../../ui/input.js';
 import { list, listRow } from '../../ui/list.js';
-import { kacheln, kachel } from '../../ui/kachel.js';
 import { UEBUNGEN, MESSUNG, aendere, loescheUebung } from './daten.js';
-import { verlauf, bestwert, saetzeText, datumText } from './rechnen.js';
+import { verlauf, bestwert, saetzeText, datumText, volumen, volumenText } from './rechnen.js';
+import { pille } from './start.js';
+import { tagISO } from './daten.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
+const zahlFeld = (zahl, text) => el('div', { class: 'card tzahlen__feld' }, [el('b', { text: zahl }), el('span', { text })]);
 
 // Linie der Bestwerte je Einheit (älteste links), ab 2 Punkten.
 function linie(punkte) {
@@ -70,22 +73,35 @@ export function uebungSeite(id, { daten, zurueck, oeffne }) {
     zurueck();
   }
 
+  const bestDa = best && v.slice().reverse().find((x) => x.best?.wert === best.wert); // erstes Mal erreicht
+  const kg = volumen(v.flatMap((x) => x.saetze));
+  const d30 = new Date(); d30.setDate(d30.getDate() - 30);
+  const zuletzt30 = v.filter((x) => x.einheit.datum >= tagISO(d30)).length;
+
   return el('div', { class: 'training__seite' }, [
     button({ text: '‹ Training', variant: 'ghost', onClick: zurueck }),
+    el('section', { class: 'card tcock tuebung' }, [
+      el('span', { class: 'tcock__label', text: `${u.name} · Bestwert` }),
+      el('p', { class: 'tuebung__best', text: best?.text ?? '–' }),
+      el('p', { class: 'tcock__sub', text: bestDa ? `am ${datumText(bestDa.einheit.datum)} · ${v.length}× gemacht` : 'Noch nichts eingetragen.' }),
+      punkte.length > 1 && linie(punkte),
+    ]),
+    el('div', { class: 'tzahlen' }, [
+      zahlFeld(String(v.length), 'Einheiten'),
+      zahlFeld(`${zuletzt30}×`, 'letzte 30 Tage'),
+      kg > 0 && zahlFeld(volumenText(kg), 'Volumen'),
+    ]),
+    v.length > 0 && el('section', { class: 'card' }, [el('h2', { class: 'card__title', text: 'Verlauf' }), list(v.map((x) => listRow({
+      title: datumText(x.einheit.datum), sub: saetzeText(x.saetze),
+      end: x === bestDa ? pille('Bestwert') : x.best?.text ?? '',
+      onClick: () => oeffne('einheit', x.einheit.id),
+    })))]),
     el('section', { class: 'card training__kopf' }, [
+      el('h2', { class: 'card__title', text: 'Einstellungen' }),
       ...kopf,
       el('div', { class: 'field' }, [el('span', { class: 'field__label', text: 'Gemessen wird' }), messungWahl(u)]),
       el('div', { class: 'field' }, [el('span', { class: 'field__label', text: 'Notiz' }), notiz]),
     ]),
-    kacheln([
-      kachel({ symbol: 'flamme', titel: 'Bestwert', wert: best?.text ?? '–' }),
-      kachel({ symbol: 'training', titel: 'Gemacht', wert: `${v.length}×` }),
-    ]),
-    punkte.length > 1 && el('section', { class: 'card' }, [el('h2', { class: 'card__title', text: 'Verlauf' }), linie(punkte)]),
-    v.length > 0 && el('section', { class: 'card' }, [list(v.map((x) => listRow({
-      title: datumText(x.einheit.datum), sub: saetzeText(x.saetze), end: x.best?.text ?? '',
-      onClick: () => oeffne('einheit', x.einheit.id),
-    })))]),
     button({ text: 'Übung löschen', variant: 'ghost', onClick: loeschen }),
   ]);
 }

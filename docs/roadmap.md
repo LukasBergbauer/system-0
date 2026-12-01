@@ -36,3 +36,7 @@ Läuft über geplante Aufgaben (je Schritt eine Sitzung, ~12 Min Abstand, Stopp 
 - [x] Plan 29.11.–12.12. übernommen: Plan-Einheiten mit Datum (Migration 027), Hinweise je Schritt, Ganztags-Termine per SQL.
       02.12. ergänzt: SkiErg 2 × 250 m, Sled Push/Pull je 4 × 12,5 m (Zusatz-SQL nach dem Daten-SQL).
       Lukas: 027 + Daten-SQL ausführen. Nach dem 12.12. alten Wochenplan wieder auf „Aktiv“ stellen.
+
+## Einzelaufgabe – Training-Design „Cockpit“ (01.12.2026)
+- [x] Variante A aus 3 Mustern gewählt und eingebaut (Startseite, Einheit, Übung, Plan); Mac + iPhone-Breite geprüft.
+      Lukas: Migration 033 ausführen, auf Geräten ansehen.

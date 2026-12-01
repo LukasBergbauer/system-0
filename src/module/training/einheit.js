@@ -8,7 +8,7 @@ import { chips } from '../../ui/chips.js';
 import { EINHEITEN, ladeAlles, gruppen, aendere, neuerSatz, loescheEinheit, aufraeumen } from './daten.js';
 import { uebungBlock } from './saetze.js';
 import { waehleUebung } from './wahl.js';
-import { zuletztText } from './rechnen.js';
+import { zuletztText, erledigt, volumen, volumenText } from './rechnen.js';
 import { starteDurchlauf } from './durchlauf.js';
 
 const reihe = (n, von = 1) => Array.from({ length: n }, (_, i) => ({ id: i + von, label: String(i + von) }));
@@ -43,9 +43,21 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
     zeigeUebungen();
   }
 
+  // Fortschritt: „5 von 9 Sätzen“, bewegtes Gewicht, Balken.
+  function fortschritt() {
+    const fertig = e.saetze.filter(erledigt).length, kg = volumen(e.saetze);
+    return e.saetze.length > 0 && el('section', { class: 'card training__fortschritt' }, [
+      el('div', { class: 'training__fortschritt-zeile' }, [
+        el('span', { text: `${fertig} von ${e.saetze.length} Sätzen` }),
+        kg > 0 && el('b', { text: `${volumenText(kg)} bewegt` }),
+      ]),
+      el('div', { class: 'training__balken' }, el('i', { attrs: { style: `width:${(fertig / e.saetze.length) * 100}%` } })),
+    ]);
+  }
+
   function zeigeUebungen() {
     const vorher = alles.einheiten.filter((x) => x.id !== id && x.datum <= e.datum);
-    uebungenBox.replaceChildren(...gruppen(e).map((g) => {
+    uebungenBox.replaceChildren(fortschritt() || '', ...gruppen(e).map((g) => {
       const uebung = alles.uebungen.get(g.uebung_id) ?? { id: g.uebung_id, name: 'Gelöschte Übung', messung: ['wdh', 'gewicht'] };
       const letztes = vorher.map((x) => x.saetze.filter((s) => s.uebung_id === g.uebung_id)).find((s) => s.length) ?? null;
       const zuletzt = zuletztText(g.uebung_id, alles.einheiten, id, e.datum);
@@ -72,13 +84,13 @@ export function einheitSeite(id, { daten, zurueck, oeffne, signal, durchlauf, ne
   const los = () => starteDurchlauf(e, alles, { signal, onEnde: neuZeichnen });
   const element = el('div', { class: 'training__seite' }, [
     button({ text: '‹ Training', variant: 'ghost', onClick: zurueck }),
-    el('section', { class: 'card training__kopf training__zeile' }, [
-      textFeld('Titel', 'titel', { placeholder: 'z. B. Oberkörper' }),
+    el('div', { class: 'training__ekopf' }, [
+      textFeld('Titel', 'titel', { placeholder: 'Titel, z. B. Oberkörper' }),
       textFeld('Datum', 'datum', { type: 'date', lesen: (v) => v || e.datum }),
     ]),
     planNotiz && el('p', { class: 'training__letztes', text: planNotiz }),
-    e.saetze.length > 0 && el('button', { class: 'btn btn--primary training__start', text: 'Start', attrs: { type: 'button' }, on: { click: los } }),
     uebungenBox,
+    e.saetze.length > 0 && el('button', { class: 'btn btn--primary training__start', text: '▶ Durchlauf', attrs: { type: 'button' }, on: { click: los } }),
     button({ text: '+ Übung', variant: 'normal', onClick: plusUebung }),
     el('section', { class: 'card training__kopf' }, [
       el('h3', { class: 'label', text: 'Wie war\u2019s?' }),

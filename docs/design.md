@@ -10,6 +10,7 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - **Seitenkopf** (`ui/kopfbild.js`, `kopfbild.css`): flaches Akzent-Band (104 px, iPhone kompakt) mit Symbol-Plättchen, Titel, rechts Kennzahlen.
 - **Heute:** festes Tagesfeld oben (`docs/module/heute.md`), darunter Glas-Felder.
 - **Eine Ebene bleibt:** Abschnitts-Überschriften sind eine Zeile ohne Kasten; Listen-Gruppen (To-dos, Kalender) sind Glaskarten.
+- **Training „Cockpit“** (01.12.2026): Akzent-Feld oben mit weißem Ring und weißem Start-Knopf, Pillen `.tpille` in Akzent-leise.
 - **Bewegung:** Seiteninhalt blendet 360 ms ein, Heute-Felder leicht gestaffelt (≤ 120 ms).
 
 ## Frühere Richtungen (abgelöst)
