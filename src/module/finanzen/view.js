@@ -1,8 +1,9 @@
 // Ansicht „Finanzen“: oben drei Kreise (Gesamt, Schulden, Geld), darunter der Voraussicht-Balken (Datum springen), dann die Einzelheiten.
 // Alles rechnet für den gewählten Tag. Auswahl, Datum-Monat und „verliehen“-Knöpfe bleiben beim Bereichswechsel erhalten.
 import { el } from '../../ui/dom.js';
-import { on } from '../../core/events.js';
+import { on, emit } from '../../core/events.js';
 import { TABELLEN, ladeAlles, heuteISO, datumPlus, datumMonate } from './data.js';
+import { stichtag, setzeStichtag } from './stichtag.js';
 import { bestand, ausblick } from './rechnen.js';
 import { kreise } from './kreise.js';
 import { vorausBalken } from './voraus.js';
@@ -15,7 +16,7 @@ import { postenTeil } from './posten.js';
 const lies = (k, std) => { try { return JSON.parse(localStorage.getItem(k)) ?? std; } catch { return std; } };
 const merke = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
 
-let datum = heuteISO();
+let datum = stichtag();
 let aktiv = lies('fin-kreis', 'gesamt');
 let verliehen = lies('fin-verliehen', {});
 let modus = lies('fin-schuld-modus', 'alle');
@@ -26,7 +27,8 @@ export function finanzenAnsicht({ signal }) {
 
   const wahl = (id) => { aktiv = id; merke('fin-kreis', id); zeichne(); };
   const umschalten = (id) => { verliehen = { ...verliehen, [id]: !verliehen[id] }; merke('fin-verliehen', verliehen); zeichne(); };
-  const springe = (art, n) => { datum = art === 'tag' ? datumPlus(datum, n) : datumMonate(datum, n); zeichne(); };
+  const setze = (d) => { datum = d; setzeStichtag(d); emit('daten', { table: 'finanz_stichtag' }); zeichne(); };
+  const springe = (art, n) => setze(art === 'tag' ? datumPlus(datum, n) : datumMonate(datum, n));
 
   async function zeichne() {
     const nr = ++stand;
@@ -47,7 +49,7 @@ export function finanzenAnsicht({ signal }) {
     }[aktiv]();
     box.replaceChildren(...[
       kreise(daten, s, b, aktiv, verliehen, wahl, umschalten),
-      vorausBalken({ datum, s, b, aktiv: aktiv === 'voraus', springe, heute: () => { datum = heuteISO(); zeichne(); }, onTermine: () => wahl(aktiv === 'voraus' ? 'gesamt' : 'voraus') }),
+      vorausBalken({ datum, s, b, aktiv: aktiv === 'voraus', springe, heute: () => setze(heuteISO()), onTermine: () => wahl(aktiv === 'voraus' ? 'gesamt' : 'voraus') }),
       ...teil,
     ].filter(Boolean));
   }
