@@ -10,6 +10,7 @@ import { kontoName } from './felder.js';
 import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
 import { oeffneSchuld } from './schuld.js';
+import { monatLeiste } from './monatwahl.js';
 
 export function ausblickTeil(daten, monat, wechsleMonat) {
   const { konten } = daten;
@@ -22,11 +23,7 @@ export function ausblickTeil(daten, monat, wechsleMonat) {
   const wohin = (t) => [kontoName(konten, t.konto_id), t.nach_konto_id && kontoName(konten, t.nach_konto_id)].filter(Boolean).join(' → ');
 
   return [
-    el('div', { class: 'fin-monat' }, [
-      el('button', { class: 'fin-pfeil', text: '‹', attrs: { type: 'button', 'aria-label': 'Monat zurück' }, on: { click: () => wechsleMonat(-1) } }),
-      el('div', { class: 'fin-monat__titel' }, [el('span', { class: 'label', text: 'Ausblick' }), el('strong', { text: monatName(monat) })]),
-      el('button', { class: 'fin-pfeil', text: '›', attrs: { type: 'button', 'aria-label': 'Monat vor' }, on: { click: () => wechsleMonat(1) } }),
-    ]),
+    monatLeiste(monat, wechsleMonat, 'Ausblick'),
     kacheln([
       kachel({ titel: `Übertrag aus ${vormonat}`, wert: a.vergangen ? '–' : euro(a.anfang), text: a.vergangen ? '' : `gesamt ${euro(a.anfangNetto)}` }),
       kachel({ titel: 'Monatsende', wert: a.vergangen ? '–' : euro(a.ende), text: a.vergangen ? '' : `gesamt ${euro(a.endeNetto)}` }),

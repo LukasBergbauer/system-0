@@ -48,4 +48,6 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       Rest gilt ab `stand_am` (wird beim Ändern des Rests auf heute gesetzt). Schuld eines Kredit-Kontos = Summe der Reste (`rechnen.bestand`).
       Voraussicht rechnet Positionen mit (Zins drauf, Zahlung höchstens bis Rest 0, `freiAb` je Position). Alte Kredit-Raten (`finanz_posten` art kredit) ersetzt durch Positionen.
       `ring(teile, mitte)` mit Mitte als Parameter. Ansichten: Gesamt/Geld = Konten-Liste (`uebersicht.kontenTeil`), Voraussicht = Ausblick + feste Posten.
+- [x] (02.12.) Schulden-Kreis und -Ansicht gelten für den gewählten Monat (Stand am Monatsende, sinkt mit ‹ ›), Umschalter „Nach Schuld / Nach Konto“ (`schulden.js`).
+      „Geld“ (`geld.js`): je Konto Anfang → Ende und die Positionen des Monats getrennt in Eingänge / Schulden / Ausgaben. `monatwahl.js` = gemeinsame ‹ ›-Leiste.
 - [ ] Offen: Lebenskosten eintragen. Lukas: neues Aussehen auf Geräten ansehen.

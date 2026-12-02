@@ -3,7 +3,7 @@
 // damit Geräte die neue Fassung laden.
 // Supabase-Anfragen (Daten, Login) werden nie gecacht.
 
-const VERSION = 'v182';
+const VERSION = 'v183';
 const CACHE = `system0-${VERSION}`;
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
 // Auf dem eigenen Mac (localhost) immer zuerst das Netz fragen, damit Änderungen sofort sichtbar sind.
@@ -68,10 +68,12 @@ const APP_FILES = [
   './src/module/finanzen/buchung.js',
   './src/module/finanzen/data.js',
   './src/module/finanzen/felder.js',
+  './src/module/finanzen/geld.js',
   './src/module/finanzen/index.js',
   './src/module/finanzen/kennzahlen.js',
   './src/module/finanzen/konten.js',
   './src/module/finanzen/kreise.js',
+  './src/module/finanzen/monatwahl.js',
   './src/module/finanzen/posten.js',
   './src/module/finanzen/rechnen.js',
   './src/module/finanzen/ring.js',

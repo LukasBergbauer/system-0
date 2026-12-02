@@ -66,3 +66,4 @@
   font: inherit; font-size: var(--fs-label); cursor: pointer; min-height: 28px; }
 .fin-chip--an { background: var(--akzent-leise); color: var(--text); border-color: var(--accent); }
 .fin-kreis .fin-ring__sub { font-size: 10px; }
+.fin-teil { margin-top: var(--space-2); }

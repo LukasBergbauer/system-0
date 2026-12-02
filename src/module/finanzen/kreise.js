@@ -14,11 +14,13 @@ export function kreise(daten, monat, aktiv, verliehen, onWahl, onVerliehen) {
   // Konten-Stücke; Verliehenes nur, wenn der Knopf an ist
   const stuecke = (liste, id, nurGeld) => liste.filter((x) => (x.k.art !== 'forderung' || verliehen[id]) && (!nurGeld || x.k.art !== 'kredit'));
   const plus = (id) => (verliehen[id] ? V : 0);
-  const pos = schulden.filter((s) => s.rest > 0).map((s) => ({ k: { id: s.id, art: 'kredit' }, wert: -s.rest }));
+  // Schulden am Monatsende (sinken mit jedem Monat)
+  const pos = schulden.filter((s) => a.rest.get(s.id) > 0.005).map((s) => ({ k: { id: s.id, art: 'kredit' }, wert: -a.rest.get(s.id) }));
+  const offen = -pos.reduce((x, p) => x + p.wert, 0);
 
   const karten = {
     gesamt: { label: 'Gesamt', teile: stuecke(b.proKonto, 'gesamt'), zahl: b.netto + plus('gesamt'), sub: `verfügbar ${euro(b.guthaben + plus('gesamt'))}` },
-    schulden: { label: 'Schulden', teile: pos, zahl: -(b.schulden - plus('schulden')), sub: `${pos.length} offen` },
+    schulden: { label: 'Schulden', teile: pos, zahl: -(offen - plus('schulden')), sub: `Ende ${monatName(monat).split(' ')[0]}` },
     geld: { label: 'Geld', teile: stuecke(b.proKonto, 'geld', true), zahl: b.guthaben + plus('geld'), sub: `${konten.filter((k) => k.art !== 'kredit' && k.art !== 'forderung').length} Konten` },
     voraus: { label: 'Voraussicht', teile: stuecke(a.proKonto, 'voraus'), zahl: a.endeNetto + plus('voraus'), sub: `verfügbar ${euro(a.ende + plus('voraus'))}` },
   };

@@ -110,9 +110,10 @@ export function ausblick(daten, monat) {
   const liste = [];
   let anfang = null;
   let anfangNetto = null;
+  let anfangStand = null;
   let minus = null; // erstes Konto (ohne Kredite), das im Monat unter 0 fällt, mit tiefstem Stand
   for (let m = c.von.slice(0, 7); m <= monat; m = monatPlus(m, 1)) {
-    if (m === monat) { anfang = guthaben(); anfangNetto = netto(); }
+    if (m === monat) { anfang = guthaben(); anfangNetto = netto(); anfangStand = new Map(stand); }
     for (const t of termine(daten, m)) {
       const offen = t.datum > start;
       const gebucht = buche(c, t);
@@ -131,7 +132,7 @@ export function ausblick(daten, monat) {
   return {
     liste, rein: summe(['einnahme']), raus: summe(['ausgabe', 'kredit', 'umbuchung']),
     anfang: anfang ?? b.guthaben, ende: guthaben(), anfangNetto: anfangNetto ?? b.netto, endeNetto: netto(),
-    proKonto: konten.map((k) => ({ k, wert: stand.get(k.id) || 0 })), vergangen: anfang == null, minus,
+    proKonto: konten.map((k) => ({ k, wert: stand.get(k.id) || 0, anfang: (anfangStand || stand).get(k.id) || 0 })), rest: new Map(c.rest), vergangen: anfang == null, minus,
   };
 }
 

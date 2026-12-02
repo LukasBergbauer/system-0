@@ -7,6 +7,7 @@ import { bestand } from './rechnen.js';
 import { kreise } from './kreise.js';
 import { kontenTeil } from './uebersicht.js';
 import { schuldenTeil } from './schulden.js';
+import { geldTeil } from './geld.js';
 import { ausblickTeil } from './ausblick.js';
 import { postenTeil } from './posten.js';
 
@@ -16,6 +17,7 @@ const merke = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 let monat = new Date().getDate() >= 25 ? monatPlus(monatJetzt(), 1) : monatJetzt();
 let aktiv = lies('fin-kreis', 'gesamt');
 let verliehen = lies('fin-verliehen', {});
+let modus = lies('fin-schuld-modus', 'schuld');
 
 export function finanzenAnsicht({ signal }) {
   const box = el('div', { class: 'fin' });
@@ -29,11 +31,12 @@ export function finanzenAnsicht({ signal }) {
     const daten = await ladeAlles();
     if (nr !== stand || signal.aborted) return;
     const b = bestand(daten.konten, daten.staende, daten.schulden);
+    const wechsle = (n) => { monat = monatPlus(monat, n); zeichne(); };
     const teil = {
       gesamt: () => kontenTeil(daten, b, false),
-      geld: () => kontenTeil(daten, b, true),
-      schulden: () => schuldenTeil(daten, monat),
-      voraus: () => [...ausblickTeil(daten, monat, (n) => { monat = monatPlus(monat, n); zeichne(); }), ...postenTeil(daten, monat)],
+      geld: () => [...geldTeil(daten, monat, wechsle), ...kontenTeil(daten, b, true)],
+      schulden: () => schuldenTeil(daten, monat, wechsle, modus, (m) => { modus = m; merke('fin-schuld-modus', m); zeichne(); }),
+      voraus: () => [...ausblickTeil(daten, monat, wechsle), ...postenTeil(daten, monat)],
     }[aktiv]();
     box.replaceChildren(...[kreise(daten, monat, aktiv, verliehen, wahl, umschalten), ...teil].filter(Boolean));
   }
