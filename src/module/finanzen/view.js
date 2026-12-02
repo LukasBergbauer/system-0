@@ -1,27 +1,41 @@
-// Ansicht „Finanzen“: oben alles, was da ist (Ring aller Konten), darunter Ausblick für einen Monat, dann feste Posten.
-// Der gewählte Monat bleibt beim Bereichswechsel erhalten. Ab dem 25. zeigt der Ausblick zuerst den nächsten Monat.
+// Ansicht „Finanzen“: oben vier Kreise (Gesamt, Schulden, Geld, Voraussicht), darunter die Einzelheiten des gewählten Kreises.
+// Gewählter Kreis, Monat und „Verliehen“-Knöpfe bleiben erhalten. Ab dem 25. zeigt die Voraussicht zuerst den nächsten Monat.
 import { el } from '../../ui/dom.js';
 import { on } from '../../core/events.js';
 import { TABELLEN, ladeAlles, monatJetzt, monatPlus } from './data.js';
-import { uebersichtTeil } from './uebersicht.js';
+import { bestand } from './rechnen.js';
+import { kreise } from './kreise.js';
+import { kontenTeil } from './uebersicht.js';
+import { schuldenTeil } from './schulden.js';
 import { ausblickTeil } from './ausblick.js';
 import { postenTeil } from './posten.js';
 
+const lies = (k, std) => { try { return JSON.parse(localStorage.getItem(k)) ?? std; } catch { return std; } };
+const merke = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
+
 let monat = new Date().getDate() >= 25 ? monatPlus(monatJetzt(), 1) : monatJetzt();
+let aktiv = lies('fin-kreis', 'gesamt');
+let verliehen = lies('fin-verliehen', {});
 
 export function finanzenAnsicht({ signal }) {
   const box = el('div', { class: 'fin' });
   let stand = 0;
 
+  const wahl = (id) => { aktiv = id; merke('fin-kreis', id); zeichne(); };
+  const umschalten = (id) => { verliehen = { ...verliehen, [id]: !verliehen[id] }; merke('fin-verliehen', verliehen); zeichne(); };
+
   async function zeichne() {
     const nr = ++stand;
     const daten = await ladeAlles();
     if (nr !== stand || signal.aborted) return;
-    box.replaceChildren(...[
-      ...uebersichtTeil(daten),
-      ...ausblickTeil(daten, monat, (n) => { monat = monatPlus(monat, n); zeichne(); }),
-      ...postenTeil(daten, monat),
-    ].filter(Boolean));
+    const b = bestand(daten.konten, daten.staende, daten.schulden);
+    const teil = {
+      gesamt: () => kontenTeil(daten, b, false),
+      geld: () => kontenTeil(daten, b, true),
+      schulden: () => schuldenTeil(daten, monat),
+      voraus: () => [...ausblickTeil(daten, monat, (n) => { monat = monatPlus(monat, n); zeichne(); }), ...postenTeil(daten, monat)],
+    }[aktiv]();
+    box.replaceChildren(...[kreise(daten, monat, aktiv, verliehen, wahl, umschalten), ...teil].filter(Boolean));
   }
 
   on('daten', ({ table }) => TABELLEN.includes(table) && zeichne(), { signal });

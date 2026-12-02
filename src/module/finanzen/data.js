@@ -1,10 +1,11 @@
+// finanz_schulden (titel, konto_id = Gruppe, von_konto_id, rest, gesamt, rate, zins, tag, einmal, bis, stand_am).
 // Daten der Finanzen: nur über core/store.js.
 // finanz_posten (feste Posten: art, betrag, rhythmus, tag, konto_id, nach_konto_id, ab, bis; restschuld/zins ungenutzt seit 030),
 // finanz_konten art kredit = Schuld positiv,
 // finanz_konten (name, art), finanz_staende (konto_id, datum, betrag), finanz_buchungen (datum, titel, art, betrag, konto_id).
 import { getAll, save, remove } from '../../core/store.js';
 
-export const T = { posten: 'finanz_posten', konten: 'finanz_konten', staende: 'finanz_staende', buchungen: 'finanz_buchungen' };
+export const T = { posten: 'finanz_posten', konten: 'finanz_konten', staende: 'finanz_staende', buchungen: 'finanz_buchungen', schulden: 'finanz_schulden' };
 export const TABELLEN = Object.values(T);
 
 export const ARTEN = [
@@ -26,7 +27,9 @@ export const KONTO_ARTEN = [
   { id: 'spar', label: 'Sparkonto' },
   { id: 'depot', label: 'Depot' },
   { id: 'kredit', label: 'Kredit' },
+  { id: 'forderung', label: 'Verliehen' },
 ];
+export const istGeld = (k) => k?.art !== 'kredit' && k?.art !== 'forderung';
 
 // Kredit-Konten speichern die Schuld positiv; gerechnet wird mit Vorzeichen.
 export const wert = (konto, betrag) => (konto?.art === 'kredit' ? -betrag : betrag);
@@ -34,8 +37,11 @@ export const wert = (konto, betrag) => (konto?.art === 'kredit' ? -betrag : betr
 const zahl = (x) => Number(x) || 0;
 
 export async function ladeAlles() {
-  const [posten, konten, staende, buchungen] = await Promise.all(TABELLEN.map((t) => getAll(t)));
+  const [posten, konten, staende, buchungen, schulden] = await Promise.all(TABELLEN.map((t) => getAll(t)));
   return {
+    schulden: schulden.map((s) => ({ ...s, rate: zahl(s.rate), zins: zahl(s.zins), tag: Number(s.tag) || null,
+      rest: s.rest == null ? null : zahl(s.rest), gesamt: s.gesamt == null ? null : zahl(s.gesamt) }))
+      .sort((a, b) => (a.reihenfolge || 0) - (b.reihenfolge || 0)),
     posten: posten.map((p) => ({ ...p, betrag: zahl(p.betrag), tag: Number(p.tag) || null, rhythmus: p.rhythmus || 'monatlich' }))
       .sort((a, b) => b.betrag - a.betrag || a.reihenfolge - b.reihenfolge),
     konten: konten.sort((a, b) => a.reihenfolge - b.reihenfolge),
@@ -47,7 +53,7 @@ export async function ladeAlles() {
 
 // Posten und Konten bekommen beim Anlegen eine Reihenfolge, Stände und Buchungen haben keine.
 export const speichere = (tabelle, felder) => save(tabelle,
-  felder.id || (tabelle !== T.posten && tabelle !== T.konten) ? felder : { reihenfolge: Date.now(), ...felder });
+  felder.id || (![T.posten, T.konten, T.schulden].includes(tabelle)) ? felder : { reihenfolge: Date.now(), ...felder });
 export const loesche = (tabelle, x) => remove(tabelle, x.id);
 
 export function euro(betrag) {

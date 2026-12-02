@@ -3,7 +3,7 @@ import { ladeAlles, euro } from './data.js';
 import { bestand } from './rechnen.js';
 
 export async function kennzahlen() {
-  const { konten, staende } = await ladeAlles();
-  const b = bestand(konten, staende);
+  const { konten, staende, schulden } = await ladeAlles();
+  const b = bestand(konten, staende, schulden);
   return [{ zahl: euro(b.netto), text: 'Gesamt' }, { zahl: euro(b.guthaben), text: 'verfügbar' }];
 }

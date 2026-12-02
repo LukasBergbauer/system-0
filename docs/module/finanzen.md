@@ -41,4 +41,11 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       Lebenskosten (Essen usw.) fehlen noch, daher wächst die Sparkasse ab Feb. 2027 im Ausblick zu stark.
 - [x] Listen-Kriterien (01.12., Muster A „Zeilen mit Plättchen“): Konten als Zeilen mit Kürzel im Plättchen (Strich unten in Ringfarbe), Betrag rechts;
       Termine mit Datum im Plättchen, erledigte = Plättchen gefüllt + blass; feste Posten mit +/−/→ im Plättchen. `ZEICHEN` in `data.js`. `sw.js` v179.
+- [x] Umbau (02.12., Lukas): **vier Kreise** oben (Gesamt, Schulden, Geld, Voraussicht), antippen wählt die Ansicht darunter (`kreise.js`, `view.js`, merkt sich Auswahl).
+      **Verliehen:** Konto-Art `forderung` (Stand = verliehenes Geld); jeder Kreis hat einen Knopf „+ Verliehen“, der es in diesen Kreis rechnet (Schulden: abziehen).
+      **Schulden-Positionen** (Migration `035_finanzen_schulden.sql`, Tabelle `finanz_schulden`, `schulden.js`, `schuld.js`): je Position Rest (leer = unbekannt, Rate läuft weiter),
+      Gesamt, Rate, Zinsen/Monat, monatlich am Tag oder einmalig am Datum, bis wann, Gruppe (Kredit-Konto TF Bank/Klarna/PayPal), abgebucht von Konto.
+      Rest gilt ab `stand_am` (wird beim Ändern des Rests auf heute gesetzt). Schuld eines Kredit-Kontos = Summe der Reste (`rechnen.bestand`).
+      Voraussicht rechnet Positionen mit (Zins drauf, Zahlung höchstens bis Rest 0, `freiAb` je Position). Alte Kredit-Raten (`finanz_posten` art kredit) ersetzt durch Positionen.
+      `ring(teile, mitte)` mit Mitte als Parameter. Ansichten: Gesamt/Geld = Konten-Liste (`uebersicht.kontenTeil`), Voraussicht = Ausblick + feste Posten.
 - [ ] Offen: Lebenskosten eintragen. Lukas: neues Aussehen auf Geräten ansehen.

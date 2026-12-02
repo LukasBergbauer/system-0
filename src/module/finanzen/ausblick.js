@@ -9,6 +9,7 @@ import { ausblick } from './rechnen.js';
 import { kontoName } from './felder.js';
 import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
+import { oeffneSchuld } from './schuld.js';
 
 export function ausblickTeil(daten, monat, wechsleMonat) {
   const { konten } = daten;
@@ -43,7 +44,7 @@ export function ausblickTeil(daten, monat, wechsleMonat) {
             tag: t.datum, titel: t.titel || 'Ohne Namen', status: t.erledigt ? 'ja' : 'offen',
             sub: [wohin(t), t.erledigt ? 'erledigt' : t.konto < -0.005 ? `${kontoName(konten, t.konto_id)} danach ${euro(t.konto)}` : `danach ${euro(t.guthaben)} · gesamt ${euro(t.netto)}`].filter(Boolean).join(' · '),
             start: betrag(t.art, `${ZEICHEN[t.art]}\u00a0${euro(t.betrag)}`),
-            onOpen: () => (t.posten ? oeffnePosten(t.posten, konten) : oeffneBuchung(t.buchung, konten, monat)),
+            onOpen: () => (t.schuld ? oeffneSchuld(t.schuld, konten) : t.posten ? oeffnePosten(t.posten, konten) : oeffneBuchung(t.buchung, konten, monat)),
           });
           if (t.erledigt) z.classList.add('fin-erledigt');
           if (t.konto < -0.005) z.classList.add('fin-im-minus');

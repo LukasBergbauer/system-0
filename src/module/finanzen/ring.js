@@ -1,4 +1,4 @@
-// Ring (Variante B): alles, was Lukas hat. 100 % = Guthaben + Schulden aller Konten.
+// Ring (Variante B): 100 % = alle Stücke zusammen (Konten, Schulden-Positionen).
 // Guthaben-Konten in Akzent-Abstufungen, Kredit-Konten dunkel. Mitte: Gesamt (Kredite als Minus), darunter verfügbar.
 import { el } from '../../ui/dom.js';
 import { euro } from './data.js';
@@ -28,7 +28,8 @@ function stueck(a0, a1) {
     + `L${punkt(R_INNEN, a1)}A${R_INNEN},${R_INNEN} 0 ${gross} 0 ${punkt(R_INNEN, a0)}Z`;
 }
 
-export function ring(teile, b) {
+// mitte = { label, zahl, sub, minus } oder null (leer).
+export function ring(teile, mitte) {
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('viewBox', '0 0 200 200');
   svg.setAttribute('class', 'fin-ring__svg');
@@ -48,16 +49,12 @@ export function ring(teile, b) {
     }
   }
   svg.innerHTML = pfade;
-
-  const minus = b.netto < 0;
-  const mitte = !gesamt
-    ? [el('span', { class: 'fin-ring__label', text: 'Noch leer' })]
-    : [
-      el('span', { class: 'fin-ring__label', text: 'Gesamt' }),
-      el('strong', { class: `fin-ring__zahl${minus ? ' fin-ring__zahl--minus' : ''}`, text: euro(b.netto) }),
-      el('span', { class: 'fin-ring__sub', text: `verfügbar ${euro(b.guthaben)}` }),
-    ];
-  return el('div', { class: 'fin-ring', attrs: { role: 'img', 'aria-label': `Gesamt ${euro(b.netto)}, verfügbar ${euro(b.guthaben)}` } }, [
-    svg, el('div', { class: 'fin-ring__mitte' }, mitte),
+  return el('div', { class: 'fin-ring', attrs: { role: 'img', 'aria-label': `${mitte.label} ${mitte.zahl}` } }, [
+    svg,
+    el('div', { class: 'fin-ring__mitte' }, [
+      el('span', { class: 'fin-ring__label', text: mitte.label }),
+      el('strong', { class: `fin-ring__zahl${mitte.minus ? ' fin-ring__zahl--minus' : ''}`, text: mitte.zahl }),
+      mitte.sub && el('span', { class: 'fin-ring__sub', text: mitte.sub }),
+    ]),
   ]);
 }

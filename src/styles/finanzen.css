@@ -51,3 +51,18 @@
 .fin-warnung { align-self: stretch; margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius); font-size: var(--fs-small); font-weight: 600;
   color: var(--warn); background: color-mix(in oklch, var(--warn) 10%, transparent); border: 1px solid color-mix(in oklch, var(--warn) 30%, transparent); }
 .fin-im-minus .list__sub { color: var(--warn); }
+
+/* Vier Kreise (Gesamt, Schulden, Geld, Voraussicht) */
+.fin-kreise { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 768px) { .fin-kreise { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fin-kreis { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-gross);
+  background: var(--glas-verlauf); border: var(--glas-kante) solid var(--glas-rand); box-shadow: var(--schatten); transition: border-color var(--duration) var(--ease); }
+.fin-kreis--aktiv { border-color: var(--accent); }
+.fin-kreis__knopf { border: none; background: none; padding: 0; width: 100%; cursor: pointer; color: inherit; font: inherit; }
+.fin-kreis .fin-ring { width: 100%; }
+.fin-kreis .fin-ring__zahl { font-size: 15px; white-space: nowrap; }
+.fin-kreis .fin-ring__label, .fin-kreis .fin-ring__sub { font-size: var(--fs-label); }
+.fin-chip { border: 1px solid var(--line); border-radius: 999px; padding: var(--space-1) var(--space-3); background: transparent; color: var(--text-2);
+  font: inherit; font-size: var(--fs-label); cursor: pointer; min-height: 28px; }
+.fin-chip--an { background: var(--akzent-leise); color: var(--text); border-color: var(--accent); }
+.fin-kreis .fin-ring__sub { font-size: 10px; }
