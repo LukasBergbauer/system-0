@@ -74,3 +74,16 @@ export function monatPlus(monat, n) {
 export const monatName = (monat) => new Date(`${monat}-01T12:00:00`).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 export const monatKurz = (monat) => `${monat.slice(5, 7)}/${monat.slice(0, 4)}`;
 export const datumKurz = (tag) => (tag ? new Date(`${tag}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+
+export const euroGanz = (betrag) => euro(Math.round(betrag));
+export function datumPlus(datum, tage) {
+  const d = new Date(`${datum}T12:00:00`);
+  d.setDate(d.getDate() + tage);
+  return d.toLocaleDateString('sv');
+}
+export function datumMonate(datum, n) {
+  const m = monatPlus(datum.slice(0, 7), n);
+  const letzter = new Date(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0).getDate();
+  return `${m}-${String(Math.min(Number(datum.slice(8)), letzter)).padStart(2, '0')}`;
+}
+export const datumLang = (datum) => new Date(`${datum}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });

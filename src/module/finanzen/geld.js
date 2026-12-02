@@ -8,9 +8,8 @@ import { kontoName } from './felder.js';
 import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
 import { oeffneSchuld } from './schuld.js';
-import { monatLeiste } from './monatwahl.js';
 
-export function geldTeil(daten, monat, wechsle) {
+export function geldTeil(daten, monat, stich) {
   const { konten } = daten;
   const a = ausblick(daten, monat);
   const rein = (t, k) => t.art === 'einnahme' ? t.konto_id === k.id : t.art === 'umbuchung' && t.nach_konto_id === k.id;
@@ -32,13 +31,13 @@ export function geldTeil(daten, monat, wechsle) {
   ];
 
   return [
-    monatLeiste(monat, wechsle, 'Geld pro Konto'),
-    ...a.proKonto.filter((x) => istGeld(x.k)).map(({ k, wert, anfang }) => {
+    ...a.proKonto.filter((x) => istGeld(x.k)).map(({ k, anfang }) => {
+      const wert = stich.proKonto.find((y) => y.k.id === k.id)?.wert || 0;
       const r = a.liste.filter((t) => rein(t, k));
       const s = a.liste.filter((t) => raus(t, k) && t.art === 'kredit');
       const o = a.liste.filter((t) => raus(t, k) && t.art !== 'kredit');
       return el('section', { class: 'fin-karte' }, [
-        abschnitt({ titel: kontoName(konten, k.id), zahl: `${euro(anfang)} → ${euro(wert)}` }),
+        abschnitt({ titel: kontoName(konten, k.id), zahl: `Monatsanfang ${euro(anfang)} · am Tag ${euro(wert)}` }),
         ...[gruppe('Eingänge', r, k, true), gruppe('Schulden', s, k), gruppe('Ausgaben', o, k)].filter(Boolean).flat(),
         !r.length && !s.length && !o.length && el('p', { class: 'app__note', text: 'In diesem Monat nichts.' }),
       ]);

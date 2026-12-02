@@ -99,9 +99,9 @@ function startStand(daten) {
 }
 
 // Ausblick: ab der letzten Bestandsaufnahme alle Termine bis Ende des Monats durchrechnen.
-// Termine bis zur Aufnahme gelten als erledigt (stecken schon im Stand). Übertrag = Stand am Monatsanfang (Ende Vormonat).
+// bis (optional) = Stichtag: Stände und Reste gelten an diesem Tag. Termine bis zur Aufnahme gelten als erledigt (stecken schon im Stand). Übertrag = Stand am Monatsanfang (Ende Vormonat).
 // Kredit-Konten zählen als Minus: Netto = Guthaben − Schulden. Abbezahlte Raten fallen weg.
-export function ausblick(daten, monat) {
+export function ausblick(daten, monat, bis) {
   const { konten } = daten;
   const c = startStand(daten);
   const { b, start, stand, kredit } = c;
@@ -115,6 +115,7 @@ export function ausblick(daten, monat) {
   for (let m = c.von.slice(0, 7); m <= monat; m = monatPlus(m, 1)) {
     if (m === monat) { anfang = guthaben(); anfangNetto = netto(); anfangStand = new Map(stand); }
     for (const t of termine(daten, m)) {
+      if (bis && m === monat && t.datum > bis) continue; // Stichtag: spätere Termine noch nicht
       const offen = t.datum > start;
       const gebucht = buche(c, t);
       const betrag = offen ? gebucht : t.betrag;
@@ -126,7 +127,7 @@ export function ausblick(daten, monat) {
       liste.push({ ...t, betrag, erledigt: !offen, guthaben: guthaben(), netto: netto(), konto: offen ? konto : null });
     }
   }
-  if (anfang == null) for (const t of termine(daten, monat)) liste.push({ ...t, erledigt: true });
+  if (anfang == null) for (const t of termine(daten, monat).filter((x) => !bis || x.datum <= bis)) liste.push({ ...t, erledigt: true });
   const summe = (arten) => liste.filter((t) => arten.includes(t.art) && !(t.art === 'umbuchung' && !kredit.has(t.nach_konto_id) && t.nach_konto_id))
     .reduce((s, t) => s + t.betrag, 0);
   return {

@@ -50,4 +50,6 @@ Eigenes Modul (Lukas, 30.11.2026). Steht in der Seitenleiste unter ALLTAG. **Kei
       `ring(teile, mitte)` mit Mitte als Parameter. Ansichten: Gesamt/Geld = Konten-Liste (`uebersicht.kontenTeil`), Voraussicht = Ausblick + feste Posten.
 - [x] (02.12.) Schulden-Kreis und -Ansicht gelten für den gewählten Monat (Stand am Monatsende, sinkt mit ‹ ›), Umschalter „Nach Schuld / Nach Konto“ (`schulden.js`).
       „Geld“ (`geld.js`): je Konto Anfang → Ende und die Positionen des Monats getrennt in Eingänge / Schulden / Ausgaben. `monatwahl.js` = gemeinsame ‹ ›-Leiste.
+- [x] (02.12.) **Drei Kreise** (Gesamt, Schulden, Geld) + **Voraussicht-Balken** (`voraus.js`) mit « ‹ › » (Monat/Tag): alles rechnet für den gewählten Tag
+      (`rechnen.ausblick(daten, monat, bis)` = Stichtag). Balken-Knopf „Termine & feste Posten“ zeigt Ausblick + feste Posten. Schulden: Ansicht „Alle“ (jede Position), „Nach Schuld“, „Nach Konto“.
 - [ ] Offen: Lebenskosten eintragen. Lukas: neues Aussehen auf Geräten ansehen.

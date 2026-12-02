@@ -10,9 +10,8 @@ import { kontoName } from './felder.js';
 import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
 import { oeffneSchuld } from './schuld.js';
-import { monatLeiste } from './monatwahl.js';
 
-export function ausblickTeil(daten, monat, wechsleMonat) {
+export function ausblickTeil(daten, monat) {
   const { konten } = daten;
   const a = ausblick(daten, monat);
   const vormonat = new Date(`${monatPlus(monat, -1)}-01T12:00:00`).toLocaleDateString('de-DE', { month: 'long' });
@@ -23,7 +22,6 @@ export function ausblickTeil(daten, monat, wechsleMonat) {
   const wohin = (t) => [kontoName(konten, t.konto_id), t.nach_konto_id && kontoName(konten, t.nach_konto_id)].filter(Boolean).join(' → ');
 
   return [
-    monatLeiste(monat, wechsleMonat, 'Ausblick'),
     kacheln([
       kachel({ titel: `Übertrag aus ${vormonat}`, wert: a.vergangen ? '–' : euro(a.anfang), text: a.vergangen ? '' : `gesamt ${euro(a.anfangNetto)}` }),
       kachel({ titel: 'Monatsende', wert: a.vergangen ? '–' : euro(a.ende), text: a.vergangen ? '' : `gesamt ${euro(a.endeNetto)}` }),

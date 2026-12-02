@@ -7,14 +7,12 @@ import { zeile, DM } from '../../ui/zeile.js';
 import { abschnitt } from '../../ui/abschnitt.js';
 import { kacheln, kachel } from '../../ui/kachel.js';
 import { euro, monatKurz, monatName, datumKurz } from './data.js';
-import { ausblick, freiAb, schuldTermine } from './rechnen.js';
+import { freiAb, schuldTermine } from './rechnen.js';
 import { kontoName } from './felder.js';
 import { oeffneSchuld } from './schuld.js';
-import { monatLeiste } from './monatwahl.js';
 
-export function schuldenTeil(daten, monat, wechsle, modus, setzeModus) {
+export function schuldenTeil(daten, a, monat, modus, setzeModus) {
   const { konten, schulden } = daten;
-  const a = ausblick(daten, monat);
   const frei = freiAb(daten);
   const rest = (s) => (s.rest == null ? null : a.rest.get(s.id));
   const termine = schuldTermine(schulden, monat);
@@ -26,7 +24,8 @@ export function schuldenTeil(daten, monat, wechsle, modus, setzeModus) {
     s.rate > 0 && `${euro(s.rate)}${s.zins ? ` + ${euro(s.zins)} Zins` : ''}${s.einmal ? ' einmalig' : ' im Monat'}`,
     !s.einmal && s.bis && `bis ${datumKurz(s.bis)}`,
     !s.einmal && frei.has(s.id) && rest(s) > 0.005 && `weg ${monatKurz(frei.get(s.id))}`,
-    modus === 'schuld' ? kontoName(konten, s.von_konto_id) && `von ${kontoName(konten, s.von_konto_id)}` : kontoName(konten, s.konto_id),
+    modus !== 'konto' && kontoName(konten, s.von_konto_id) && `von ${kontoName(konten, s.von_konto_id)}`,
+    modus !== 'schuld' && kontoName(konten, s.konto_id),
   ].filter(Boolean).join(' · ');
 
   const karte = (titel, liste) => liste.length > 0 && el('section', { class: 'fin-karte' }, [
@@ -40,17 +39,16 @@ export function schuldenTeil(daten, monat, wechsle, modus, setzeModus) {
       return z;
     })),
   ]);
-  const gruppen = modus === 'schuld'
+  const gruppen = modus === 'alle' ? [karte('Alle Positionen', schulden)] : modus === 'schuld'
     ? konten.filter((k) => k.art === 'kredit').map((k) => karte(k.name || 'Kredit', schulden.filter((s) => s.konto_id === k.id)))
     : konten.filter((k) => k.art !== 'kredit' && k.art !== 'forderung').map((k) => karte(k.name || 'Konto', schulden.filter((s) => s.von_konto_id === k.id)));
 
   return [
-    monatLeiste(monat, wechsle, 'Schulden am Monatsende'),
     kacheln([
-      kachel({ titel: `Offen Ende ${monatName(monat).split(' ')[0]}`, wert: euro(gesamt), text: `${schulden.length} Positionen` }),
-      kachel({ titel: 'Raten im Monat', wert: euro(raten(schulden)) }),
+      kachel({ titel: 'Offen am gewählten Tag', wert: euro(gesamt), text: `${schulden.length} Positionen` }),
+      kachel({ titel: `Raten ${monatName(monat).split(' ')[0]}`, wert: euro(raten(schulden)) }),
     ]),
-    segment({ items: [{ id: 'schuld', label: 'Nach Schuld' }, { id: 'konto', label: 'Nach Konto' }], active: modus, onChange: setzeModus }),
+    segment({ items: [{ id: 'alle', label: 'Alle' }, { id: 'schuld', label: 'Nach Schuld' }, { id: 'konto', label: 'Nach Konto' }], active: modus, onChange: setzeModus }),
     ...gruppen,
     !schulden.length && el('p', { class: 'app__note', text: 'Noch keine Schulden eingetragen.' }),
     el('div', { class: 'fin-knoepfe' }, [button({ text: '+ Schuld', variant: 'primary', onClick: () => oeffneSchuld(null, konten) })]),
