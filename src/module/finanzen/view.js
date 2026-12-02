@@ -41,7 +41,7 @@ export function finanzenAnsicht({ signal }) {
       guthaben: s.ende, netto: s.endeNetto, schulden: s.ende - s.endeNetto, zuletzt: datum };
     const teil = {
       gesamt: () => kontenTeil(daten, bTag, false),
-      geld: () => [...geldTeil(daten, monat, s), ...kontenTeil(daten, bTag, true)],
+      geld: () => [...geldTeil(daten, monat, s, zeichne), ...kontenTeil(daten, bTag, true)],
       schulden: () => schuldenTeil(daten, s, monat, modus, (m) => { modus = m; merke('fin-schuld-modus', m); zeichne(); }),
       voraus: () => [...ausblickTeil(daten, monat), ...postenTeil(daten, monat)],
     }[aktiv]();

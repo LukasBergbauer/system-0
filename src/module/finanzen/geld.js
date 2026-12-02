@@ -1,7 +1,6 @@
 // Ansicht „Geld“: je Konto die Positionen des Monats, getrennt in Eingänge, Schulden-Zahlungen und sonstige Ausgaben, mit Stand am Anfang und Ende.
 import { el } from '../../ui/dom.js';
-import { zeile } from '../../ui/zeile.js';
-import { abschnitt } from '../../ui/abschnitt.js';
+import { zeile, klappZeile } from '../../ui/zeile.js';
 import { euro, istGeld } from './data.js';
 import { ausblick } from './rechnen.js';
 import { kontoName } from './felder.js';
@@ -9,7 +8,10 @@ import { oeffnePosten } from './bearbeiten.js';
 import { oeffneBuchung } from './buchung.js';
 import { oeffneSchuld } from './schuld.js';
 
-export function geldTeil(daten, monat, stich) {
+// Geöffnete Konten bleiben beim Neuzeichnen offen.
+const offen = new Set();
+
+export function geldTeil(daten, monat, stich, neu) {
   const { konten } = daten;
   const a = ausblick(daten, monat);
   const rein = (t, k) => t.art === 'einnahme' ? t.konto_id === k.id : t.art === 'umbuchung' && t.nach_konto_id === k.id;
@@ -31,16 +33,18 @@ export function geldTeil(daten, monat, stich) {
   ];
 
   return [
-    ...a.proKonto.filter((x) => istGeld(x.k)).map(({ k, anfang }) => {
+    el('section', { class: 'fin-karte' }, a.proKonto.filter((x) => istGeld(x.k)).map(({ k, anfang }) => {
       const wert = stich.proKonto.find((y) => y.k.id === k.id)?.wert || 0;
       const r = a.liste.filter((t) => rein(t, k));
       const s = a.liste.filter((t) => raus(t, k) && t.art === 'kredit');
       const o = a.liste.filter((t) => raus(t, k) && t.art !== 'kredit');
-      return el('section', { class: 'fin-karte' }, [
-        abschnitt({ titel: kontoName(konten, k.id), zahl: `Monatsanfang ${euro(anfang)} · am Tag ${euro(wert)}` }),
-        ...[gruppe('Eingänge', r, k, true), gruppe('Schulden', s, k), gruppe('Ausgaben', o, k)].filter(Boolean).flat(),
-        !r.length && !s.length && !o.length && el('p', { class: 'app__note', text: 'In diesem Monat nichts.' }),
-      ]);
-    }),
+      const n = r.length + s.length + o.length;
+      return klappZeile({
+        ico: kontoName(konten, k.id).slice(0, 2).toUpperCase(), titel: kontoName(konten, k.id), sub: `Monatsanfang ${euro(anfang)} · ${n} Positionen`, rechts: euro(wert),
+        auf: offen.has(k.id), onKlapp: () => { offen.has(k.id) ? offen.delete(k.id) : offen.add(k.id); neu(); },
+        detail: [...[gruppe('Eingänge', r, k, true), gruppe('Schulden', s, k), gruppe('Ausgaben', o, k)].filter(Boolean).flat(),
+          !n && el('p', { class: 'app__note', text: 'In diesem Monat nichts.' })].filter(Boolean),
+      });
+    })),
   ];
 }
