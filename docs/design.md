@@ -13,10 +13,6 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - **Training** (01.12.2026): flaches dunkles Heute-Band nur im Tab Einheiten, Zeilen mit Datum-Plättchen + Status-Kreis, Plan-Seite mit großem Namen und „Bearbeiten“.
 - **Bewegung:** Seiteninhalt blendet 360 ms ein, Heute-Felder leicht gestaffelt (≤ 120 ms).
 
-## Farbe je Bereich (Probe, 03.12.2026, „Kräftig“)
-`src/styles/bereichsfarbe.css`: Seitenkopf und Akzent-Flächen im Inhalt nehmen die Farbe des Bereichs (`.app[data-bereich]` setzt `--accent` neu),
-Listenzeilen (`.tzeilen`) = Glas + Farbstreifen links. Rückgängig: Datei aus `index.html` nehmen. Navigation und Hintergrund bleiben bei der gewählten Akzentfarbe.
-
 ## Listen-Kriterien (aus Training, 01.12.2026) – gelten für alle Module
 - Seiten-Überschrift bleibt am prägnantesten; Plan-/Detailseiten: großer Name, daneben Knopf „✎ Bearbeiten“ (Felder nur dann sichtbar).
 - Zeile: Plättchen links (Datum oder Symbol), Titel fett, Unterzeile nur Beschreibung; Werte (Dauer, Zahl) rechts.
