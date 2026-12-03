@@ -96,10 +96,10 @@ async function run() {
     await pullAlle(supabase);
     await push(supabase);
     await dateienAbgleichen(supabase); // Fehler einzelner Dateien halten den Abgleich nicht auf
-    status('ok', { at: new Date().toISOString(), pending: await countPending() });
+    status('ok', { at: new Date().toISOString(), pending: await countPending(), meldung: '' });
   } catch (err) {
     console.warn('Abgleich fehlgeschlagen:', err);
-    status(navigator.onLine ? 'fehler' : 'offline', { pending: await countPending() });
+    status(navigator.onLine ? 'fehler' : 'offline', { pending: await countPending(), meldung: [err?.code, err?.message || String(err)].filter(Boolean).join(' · ').slice(0, 160) });
   }
 }
 

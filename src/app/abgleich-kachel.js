@@ -13,12 +13,12 @@ const WERT = {
   fehler: 'Hat nicht geklappt',
 };
 
-function texte({ state, at, pending }) {
+function texte({ state, at, pending, meldung }) {
   const wartet = pending ? `${pending} ${pending === 1 ? 'Änderung wartet' : 'Änderungen warten'}` : '';
   const wert = WERT[state] ?? 'Offline';
   let unten = 'Antippen zum Abgleichen';
   if (state === 'ok') unten = `Zuletzt um ${uhr(at)}`;
-  if (state === 'fehler') unten = 'Neuer Versuch in Kürze';
+  if (state === 'fehler') unten = meldung || 'Neuer Versuch in Kürze';
   if (state === 'offline' || !WERT[state]) unten = 'Wird später hochgeladen';
   return { wert, unten: [unten, wartet].filter(Boolean).join(' · ') };
 }
