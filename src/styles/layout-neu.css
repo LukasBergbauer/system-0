@@ -29,8 +29,13 @@
   .nav-tabs .nav__text { display: inline; }
 }
 .woche__tag--gewaehlt { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Lange Leiste: alle To-dos und Termine nach Tagen, auf dem Mac in Spalten */
-.alles__spalten { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); max-height: 420px; overflow: auto; }
-.alles__tag { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
-.alles__tag--warn .label { color: var(--warn); }
+/* Lange Leiste: alle To-dos und Termine in Gruppen. Mac: schmale, mitlaufende Spalte links unter dem Tagesfeld, Raster rechts daneben */
+.alles__spalten { display: flex; flex-direction: column; gap: var(--space-2); overflow: auto; min-height: 0; }
 .tag-detail .abschnitt, .alles .abschnitt { margin-bottom: var(--space-2); }
+@media (min-width: 768px) {
+  .heute { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
+  .heute > * { grid-column: 1 / -1; }
+  .heute > .alles { order: 1; grid-column: 1; position: sticky; top: 70px; display: flex; flex-direction: column;
+    height: calc(100vh - 90px); }
+  .heute > .heute-raster { order: 1; grid-column: 2; }
+}
