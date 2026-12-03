@@ -52,6 +52,6 @@ export function rechneTag(d, jetzt = new Date()) {
   const von = Math.min(6, Math.floor(punkte[0]?.zeit ?? 6));
   const bis = Math.max(22, Math.ceil(punkte.at(-1)?.zeit ?? 22));
 
-  return { todos, termine: { n: termine.length, naechster }, routinen, gewohnheiten, training, quiz, serie: besteSerie(d, jetzt), gesamt, geschafft,
+  return { todos, termine: { n: termine.length, fertig: vorbei, naechster }, routinen, gewohnheiten, training, quiz, serie: besteSerie(d, jetzt), gesamt, geschafft,
     anteil: gesamt ? geschafft / gesamt : 1, linie: { punkte, von, bis, jetzt: stunden(jetzt) } };
 }

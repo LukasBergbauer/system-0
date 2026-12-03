@@ -13,6 +13,10 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - **Training** (01.12.2026): flaches dunkles Heute-Band nur im Tab Einheiten, Zeilen mit Datum-Plättchen + Status-Kreis, Plan-Seite mit großem Namen und „Bearbeiten“.
 - **Bewegung:** Seiteninhalt blendet 360 ms ein, Heute-Felder leicht gestaffelt (≤ 120 ms).
 
+## Neues Layout (Probe, 03.12.2026)
+`src/styles/layout-neu.css`: Mac = Pillen-Leiste oben (die Tab-Kapsel) + Seitenleiste, Heute mit Wochenleiste (`heute/woche.js`) und **Steinturm** statt Ring im Tagesfeld (`heute/steinturm.js`, ein Stein je Bereich, füllt sich einzeln). Rückgängig: Datei aus `index.html` nehmen.
+Wochenleiste antippen = Tag-Details auf Heute (`tag-detail.js`: Termine + fällige To-dos), darunter die lange Leiste `alles-leiste.js` (alle offenen To-dos und Termine der nächsten 30 Tage nach Tagen).
+
 ## Listen-Kriterien (aus Training, 01.12.2026) – gelten für alle Module
 - Seiten-Überschrift bleibt am prägnantesten; Plan-/Detailseiten: großer Name, daneben Knopf „✎ Bearbeiten“ (Felder nur dann sichtbar).
 - Zeile: Plättchen links (Datum oder Symbol), Titel fett, Unterzeile nur Beschreibung; Werte (Dauer, Zahl) rechts.

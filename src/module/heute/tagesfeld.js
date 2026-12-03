@@ -2,7 +2,8 @@
 // Kästchen je Bereich, Tageslinie (Termine, Routinen, „jetzt“) und Ring „geschafft“. Zahlen aus tag-rechnen.js.
 import { el } from '../../ui/dom.js';
 import { go } from '../../core/router.js';
-import { zahl, ring } from './bewegung.js';
+import { zahl } from './bewegung.js';
+import { steinturm } from './steinturm.js';
 
 const UHR = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' });
 const dinge = (n) => (n === 1 ? '1 Ding' : `${n} Dinge`);
@@ -79,7 +80,7 @@ export function tagesfeld(t, animiert, jetzt = new Date()) {
       el('h2', {}, [vor, el('em', { text: kursiv }), nach]),
       el('p', { text }),
     ]),
-    ring(t.anteil, el('div', {}, [zahl(prozent, { nach: ' %', animiert }), el('small', { text: 'geschafft' })]), animiert),
+    el('div', { class: 'tagesfeld__turm' }, [steinturm(t), el('div', { class: 'turm__zahl' }, [zahl(prozent, { nach: ' %', animiert }), el('small', { text: 'geschafft' })])]),
     linie(t.linie),
     werte(t),
   ]);

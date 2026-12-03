@@ -3,7 +3,7 @@
 // damit Geräte die neue Fassung laden.
 // Supabase-Anfragen (Daten, Login) werden nie gecacht.
 
-const VERSION = 'v190';
+const VERSION = 'v194';
 const CACHE = `system0-${VERSION}`;
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
 // Auf dem eigenen Mac (localhost) immer zuerst das Netz fragen, damit Änderungen sofort sichtbar sind.
@@ -93,6 +93,7 @@ const APP_FILES = [
   './src/module/gewohnheiten/view.js',
   './src/module/heute/absatz.js',
   './src/module/heute/affirmation.js',
+  './src/module/heute/alles-leiste.js',
   './src/module/heute/bearbeiten.js',
   './src/module/heute/bewegung.js',
   './src/module/heute/einzeln.js',
@@ -110,10 +111,13 @@ const APP_FILES = [
   './src/module/heute/rechnen.js',
   './src/module/heute/routinen-leiste.js',
   './src/module/heute/serien.js',
+  './src/module/heute/steinturm.js',
+  './src/module/heute/tag-detail.js',
   './src/module/heute/tag-rechnen.js',
   './src/module/heute/tagesfeld.js',
   './src/module/heute/training.js',
   './src/module/heute/view.js',
+  './src/module/heute/woche.js',
   './src/module/heute/zeilen.js',
   './src/module/heute/ziele-leiste.js',
   './src/module/insta/austausch.js',
@@ -260,6 +264,7 @@ const APP_FILES = [
   './src/styles/kalender-raster.css',
   './src/styles/kalender.css',
   './src/styles/kopfbild.css',
+  './src/styles/layout-neu.css',
   './src/styles/leiste.css',
   './src/styles/modal.css',
   './src/styles/nav.css',
