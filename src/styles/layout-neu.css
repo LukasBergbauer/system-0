@@ -1,4 +1,4 @@
-/* Neues Layout (Mac): Pillen-Leiste oben, Wochenleiste, Steinturm im Tagesfeld. Ganz zurück: Datei aus index.html nehmen. */
+/* Neues Layout (Mac): Wochenleiste, Steinturm im Tagesfeld. Ganz zurück: Datei aus index.html nehmen. */
 /* Steinturm */
 .tagesfeld__turm { align-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
 .turm__svg { width: 190px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 6px 10px rgba(40,10,0,.18)); }
@@ -22,20 +22,19 @@
 .woche__tag--heute { background: #2b1e19; border-color: transparent; }
 .woche__tag--heute small, .woche__tag--heute b { color: #fff; }
 
-/* Mac: die Tab-Kapsel als Pillen-Leiste oben in der Mitte (Seitenleiste bleibt für alles) */
-@media (min-width: 768px) {
-  .nav-tabs { display: block; bottom: auto; top: 14px; z-index: 9; }
-  .shell__main { padding-top: 62px; }
-  .nav-tabs .nav__text { display: inline; }
-}
 .woche__tag--gewaehlt { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Lange Leiste: alle To-dos und Termine in Gruppen. Mac: schmale, mitlaufende Spalte links unter dem Tagesfeld, Raster rechts daneben */
+/* Lange Leiste: alle To-dos und Termine in Gruppen. Mac: breite, mitlaufende Spalte links unter dem Tagesfeld, Raster rechts daneben */
 .alles__spalten { display: flex; flex-direction: column; gap: var(--space-2); overflow: auto; min-height: 0; }
 .tag-detail .abschnitt, .alles .abschnitt { margin-bottom: var(--space-2); }
 @media (min-width: 768px) {
-  .heute { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
+  .heute { display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
   .heute > * { grid-column: 1 / -1; }
-  .heute > .alles { order: 1; grid-column: 1; position: sticky; top: 70px; display: flex; flex-direction: column;
-    height: calc(100vh - 90px); }
+  .heute > .alles { order: 1; grid-column: 1; position: sticky; top: 16px; display: flex; flex-direction: column;
+    height: calc(100vh - 32px); }
   .heute > .heute-raster { order: 1; grid-column: 2; }
 }
+/* ruhiger: weniger Kontrast und Abstand in der langen Leiste */
+.alles { background: rgba(255,255,255,.35); box-shadow: none; }
+.alles__spalten { gap: 4px; }
+.alles .tzeilen { gap: 2px; }
+.alles .abschnitt { opacity: .9; }
