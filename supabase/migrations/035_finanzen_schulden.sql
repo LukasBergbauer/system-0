@@ -32,3 +32,4 @@ create trigger finanz_schulden_sync before insert or update on public.finanz_sch
 alter table public.finanz_schulden enable row level security;
 create policy "nur eigene Zeilen" on public.finanz_schulden for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on public.finanz_schulden to authenticated;
