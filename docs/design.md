@@ -14,7 +14,7 @@ Ziel: motivierend. Glas-Look von vorher zurück, dazu mehr Kontrast mit der Akze
 - **Bewegung:** Seiteninhalt blendet 360 ms ein, Heute-Felder leicht gestaffelt (≤ 120 ms).
 
 ## Neues Layout (Probe, 03.12.2026)
-`src/styles/layout-neu.css`: Mac = Seitenleiste (Pillen-Leiste oben entfernt), Heute mit Wochenleiste (`heute/woche.js`) und **Steinturm** statt Ring im Tagesfeld (`heute/steinturm.js`, ein Stein je Bereich, füllt sich einzeln). Rückgängig: Datei aus `index.html` nehmen.
+`src/styles/layout-neu.css`: Mac = Pillen-Leiste oben (die Tab-Kapsel) + Seitenleiste (Wochenleiste auf Heute entfernt, 03.12.), Heute mit Wochenleiste (`heute/woche.js`) und **Steinturm** statt Ring im Tagesfeld (`heute/steinturm.js`, ein Stein je Bereich, füllt sich einzeln). Rückgängig: Datei aus `index.html` nehmen.
 Wochenleiste antippen = Tag-Details auf Heute (`tag-detail.js`: Termine + fällige To-dos), die lange Leiste `alles-leiste.js` (alle offenen To-dos und Termine, Gruppen Überfällig / Heute / Morgen / Weitere Tage / Ohne Datum mit Zahl, auf-/zuklappbar per `klappZeile`). Mac: breite Spalte (600px) links, ruhig gehalten, unter dem Tagesfeld, sticky, scrollt innen; die Heute-Felder laufen rechts daneben. iPhone: Karte unter der Wochenleiste.
 
 ## Listen-Kriterien (aus Training, 01.12.2026) – gelten für alle Module

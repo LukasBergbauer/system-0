@@ -9,8 +9,6 @@ import { rechne } from './rechnen.js';
 import { aufklappen } from '../../core/wiederholung.js';
 import { kopf } from './kopf.js';
 import { tagesfeld } from './tagesfeld.js';
-import { woche } from './woche.js';
-import { tagDetail } from './tag-detail.js';
 import { allesLeiste } from './alles-leiste.js';
 import { rechneTag } from './tag-rechnen.js';
 import { rechneTraining } from './training.js';
@@ -40,7 +38,6 @@ export function heuteAnsicht({ signal }) {
   let layout = null; // [{ typ, ref?, w, h }] (layout.js)
   let bearbeiten = false;
   let d = null;
-  let gewaehlt = null; // ISO-Datum des angetippten Tages in der Wochenleiste
 
   async function zeichne(neuLaden = true) {
     if (neuLaden || !d) [d, layout] = await Promise.all([laden(), layout ? layout : layoutLaden()]);
@@ -57,8 +54,6 @@ export function heuteAnsicht({ signal }) {
     }).filter(Boolean);
     box.replaceChildren(
       kopf({ bearbeiten, umschalten, standard }),
-      woche(gewaehlt, (iso) => { gewaehlt = iso; zeichne(false); }),
-      gewaehlt && tagDetail(d, new Date(`${gewaehlt}T00:00:00`)),
       allesLeiste(d),
       tagesfeld(rechneTag(d), animiert),
       el('section', { class: 'heute-raster', attrs: { 'data-raster': '' } }, [...felder, bearbeiten && plusFeld(() => hinzufuegen(d, (e) => aendern([...layout, e])))]),
