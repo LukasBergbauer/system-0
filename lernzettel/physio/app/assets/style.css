@@ -17,6 +17,7 @@ mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
 table{border-collapse:collapse;width:100%;margin:10px 0}
 td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
 th{background:var(--card)}
+@media(max-width:480px){td,th{padding:6px;font-size:.92rem;overflow-wrap:anywhere;hyphens:auto}}
 img{max-width:100%;border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .grid a.card{text-decoration:none;color:inherit;display:block;margin:0}
@@ -61,9 +62,9 @@ summary{cursor:pointer;font-weight:600}
 h3{font-size:1.05rem;margin:1.2em 0 .2em}
 .formel{font-family:ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
 
-/* Mac breit (ab 1280 px): Lernzettel-Seiten nutzen fast die ganze Breite, Inhalt in 2 Spalten.
+/* Mac breit (ab 1100 px): Lernzettel-Seiten nutzen fast die ganze Breite, Inhalt in 2 Spalten.
    Nur Seiten mit edit.js (Lernzettel, Zusammenhänge); Quiz, Test und Startseiten bleiben schmal. iPhone unverändert. */
-@media(min-width:1280px){
+@media(min-width:1100px){
   body:has(script[src*="edit.js"]) main{max-width:min(1760px,100%);padding:var(--space-5) var(--space-7) var(--space-7);
     column-count:2;column-gap:var(--space-7);column-rule:1px solid var(--line)}
   body:has(script[src*="edit.js"]) main>h1,
