@@ -124,3 +124,6 @@ Listen-Gruppen im Kalender (`.termin-gruppe`) sind weiße Karten mit `abschnitt`
   antippbare Kacheln heben sich beim Drüberfahren (`--feder`), alles Antippbare gibt beim Drücken kurz nach.
 - Respektiert „Bewegung reduzieren“ des Geräts (`base.css`).
 - iPhone: Tippflächen mindestens 44 px, Rand um Notch/Home-Leiste beachten; oben ein dunklerer Streifen, damit die weiße Statusleiste lesbar bleibt.
+
+## Lernzettel breit auf dem Mac (04.12.2026)
+`lernzettel/physio/app/assets/style.css` lädt `tokens.css` (Abstände `--space-*`). Ab 1280 px Breite: Lernzettel- und Zusammenhänge-Seiten (die mit `edit.js`) nutzen bis 1760 px, Inhalt in 2 Spalten (`column-count`), Karten/Tabellen/Details brechen nicht auseinander. Überschriften mit Akzentbalken, Text und Listen max. 80 Zeichen breit. Quiz, Test, Startseiten und iPhone unverändert.
