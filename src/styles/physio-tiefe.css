@@ -28,6 +28,7 @@
   transform: translateY(14px) scale(.985);
   transition: opacity .3s, transform .3s;
 }
+.tief__innen--breit { max-width: 1760px; }
 .tief--da .tief__innen {
   opacity: 1;
   transform: none;

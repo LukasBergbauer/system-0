@@ -45,7 +45,7 @@ export function oeffneDatenbank({ ausBubble, signal }) {
 
   async function zeigeZettel(z) {
     const zurueck = el('button', { class: 'chip lernzettel__zurueck', text: '‹ Alle Lernzettel', attrs: { type: 'button' } });
-    zurueck.addEventListener('click', () => { feld.hidden = false; liste.closest('.app')?.classList.remove('app--breit'); zeichne(); });
+    zurueck.addEventListener('click', () => { feld.hidden = false; liste.closest('.tief__innen')?.classList.remove('tief__innen--breit'); zeichne(); });
     feld.hidden = true;
     liste.replaceChildren(zurueck, el('p', { class: 'tief__leer', text: 'Lädt …' }));
     try {
@@ -60,7 +60,7 @@ export function oeffneDatenbank({ ausBubble, signal }) {
   function zeigeApp(z) {
     const zurueck = el('button', { class: 'chip lernzettel__zurueck', text: '‹ Alle Lernzettel', attrs: { type: 'button' } });
     const offline = el('button', { class: 'chip', text: '⬇ Offline speichern', attrs: { type: 'button' } });
-    zurueck.addEventListener('click', () => { feld.hidden = false; liste.closest('.app')?.classList.remove('app--breit'); zeichne(); });
+    zurueck.addEventListener('click', () => { feld.hidden = false; liste.closest('.tief__innen')?.classList.remove('tief__innen--breit'); zeichne(); });
     offline.addEventListener('click', async () => {
       try {
         const dateien = await lade(`${z.html.replace(/[^/]*$/, '')}dateien.json`, 'json');
@@ -73,7 +73,7 @@ export function oeffneDatenbank({ ausBubble, signal }) {
       } catch { offline.textContent = 'Fehler – nochmal'; }
     });
     feld.hidden = true;
-    liste.closest('.app')?.classList.add('app--breit'); // Mac: breite Fläche, damit das 2-Spalten-Layout der Seiten greift (shell.js setzt die Klasse beim Seitenwechsel zurück)
+    liste.closest('.tief__innen')?.classList.add('tief__innen--breit'); // Mac: breite Fläche, damit das 2-Spalten-Layout der Seiten greift
     lernzettelBruecke();
     const rahmen = el('iframe', { class: 'lernzettel-app', attrs: { src: new URL(z.html, ORDNER).href, title: z.titel } });
     liste.replaceChildren(el('div', { class: 'lernzettel-app__leiste' }, [zurueck, offline]), rahmen);
