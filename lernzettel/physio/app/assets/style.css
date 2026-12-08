@@ -62,33 +62,21 @@ summary{cursor:pointer;font-weight:600}
 h3{font-size:1.05rem;margin:1.2em 0 .2em}
 .formel{font-family:ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
 
-/* Mac breit (ab 1100 px): Lernzettel-Seiten nutzen fast die ganze Breite, Inhalt in 2 Spalten.
+/* Mac breit (ab 1100 px): Lernzettel-Seiten nutzen fast die ganze Breite, Inhalt einspaltig untereinander, Text bis nach außen.
    Nur Seiten mit edit.js (Lernzettel, Zusammenhänge); Quiz, Test und Startseiten bleiben schmal. iPhone unverändert. */
 @media(min-width:1100px){
-  body:has(script[src*="edit.js"]) main{max-width:min(1760px,100%);padding:var(--space-5) var(--space-7) var(--space-7);
-    column-count:2;column-gap:var(--space-7);column-rule:1px solid var(--line)}
-  body:has(script[src*="edit.js"]) main>h1,
-  body:has(script[src*="edit.js"]) main>nav.top,
-  body:has(script[src*="edit.js"]) main>.quelle{column-span:all}
+  body:has(script[src*="edit.js"]) main{max-width:min(1500px,100%);padding:var(--space-5) var(--space-6) var(--space-7);font-size:18px}
   body:has(script[src*="edit.js"]) main>h1{font-size:2.1rem;margin:var(--space-2) 0 var(--space-1)}
   body:has(script[src*="edit.js"]) main>.quelle{margin:0 0 var(--space-4)}
   body:has(script[src*="edit.js"]) main h2{margin:var(--space-6) 0 var(--space-3);padding:0 0 var(--space-2) var(--space-3);
-    border-bottom:2px solid var(--line);border-left:5px solid var(--accent);break-after:avoid}
+    border-bottom:2px solid var(--line);border-left:5px solid var(--accent)}
   body:has(script[src*="edit.js"]) main>h2:first-of-type{margin-top:0}
-  body:has(script[src*="edit.js"]) main h3{margin:var(--space-5) 0 var(--space-1);break-after:avoid}
-  body:has(script[src*="edit.js"]) main p{max-width:80ch;margin:0 0 var(--space-3)}
+  body:has(script[src*="edit.js"]) main h3{margin:var(--space-5) 0 var(--space-1)}
+  body:has(script[src*="edit.js"]) main p{margin:0 0 var(--space-3)}
   body:has(script[src*="edit.js"]) main ul,
-  body:has(script[src*="edit.js"]) main ol{max-width:80ch;margin:0 0 var(--space-4);padding-left:var(--space-6)}
+  body:has(script[src*="edit.js"]) main ol{margin:0 0 var(--space-4);padding-left:var(--space-6)}
   body:has(script[src*="edit.js"]) main li{margin:0 0 var(--space-2)}
   body:has(script[src*="edit.js"]) main li>ul,
   body:has(script[src*="edit.js"]) main li>ol{margin:var(--space-2) 0 0;padding-left:var(--space-5)}
-  body:has(script[src*="edit.js"]) main .card,
-  body:has(script[src*="edit.js"]) main details,
-  body:has(script[src*="edit.js"]) main table,
-  body:has(script[src*="edit.js"]) main .pf,
-  body:has(script[src*="edit.js"]) main .formel,
-  body:has(script[src*="edit.js"]) main img{break-inside:avoid}
   body:has(script[src*="edit.js"]) main .card{padding:var(--space-4) var(--space-5);margin:var(--space-4) 0}
-  body:has(script[src*="edit.js"]) main .card p,
-  body:has(script[src*="edit.js"]) main .card li{max-width:none}
 }
