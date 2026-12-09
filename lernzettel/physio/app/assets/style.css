@@ -80,3 +80,21 @@ h3{font-size:1.05rem;margin:1.2em 0 .2em}
   body:has(script[src*="edit.js"]) main li>ol{margin:var(--space-2) 0 0;padding-left:var(--space-5)}
   body:has(script[src*="edit.js"]) main .card{padding:var(--space-4) var(--space-5);margin:var(--space-4) 0}
 }
+
+/* Begriffssuche (suche.js auf Start- und Themenseite, finde.js auf der Treffer-Seite) */
+.suche{margin:12px 0 18px}
+.suche input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+.suche input:focus{outline:none;border-color:var(--accent)}
+.suche-info{margin:6px 2px 0}
+.suche-seite{padding:12px 16px}
+.suche-titel{display:block;font-weight:700;text-decoration:none;margin-bottom:4px}
+.suche-treffer{display:block;color:inherit;text-decoration:none;padding:6px 8px;margin:0 -8px;border-radius:8px;font-size:.95rem}
+.suche-treffer:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.suche-treffer b{display:block;font-size:.8rem;color:var(--muted)}
+.suche-treffer mark{padding:0}
+::highlight(lz-treffer){background:var(--hl);color:inherit}
+::highlight(lz-jetzt){background:#ffb020;color:#000}
+#lz-finde{position:fixed;top:10px;right:12px;z-index:50;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 8px #0003;font-size:14px;max-width:92vw}
+#lz-finde span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lz-finde button{font:inherit;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer}
+#lz-finde button:hover{background:var(--line)}

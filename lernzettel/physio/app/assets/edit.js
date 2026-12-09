@@ -28,4 +28,5 @@ tools.push(B('Rückgängig',()=>document.execCommand('undo')));
 tools.push(B('↩ Original',()=>{if(confirm('Alle deine Änderungen an dieser Seite löschen?')){try{localStorage.removeItem(KEY)}catch(e){}if(S)S.loesche(PFAD);main.innerHTML=orig;main.contentEditable=false;location.reload()}}));
 tools.push(B('⬇ Sichern',()=>{const c=main.cloneNode(true);const h='<!doctype html><html lang="de"><head><meta charset="utf-8"><title>'+document.title+'</title></head><body><main>'+c.innerHTML+'</main></body></html>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=location.pathname.split('/').pop();a.click()}));
 tools.forEach(t=>t.style.display='none');
+if(/[?&]such=/.test(location.search))import(new URL('finde.js',document.currentScript.src).href); /* Treffer aus der Begriffssuche */
 })();
